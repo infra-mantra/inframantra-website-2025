@@ -1,0 +1,63 @@
+.compactHome :global(.premiumPicksContainer) {
+  padding-top: clamp(48px, 4vw, 60px);
+  padding-bottom: 4px;
+}
+
+.compactHome :global(.premiumSectionHeader) { margin-bottom: 12px; }
+.compactHome :global(.premiumHeaderRow) { margin-bottom: 18px; }
+.compactHome :global(.localityContainer) { padding-block: 26px 18px; }
+.compactHome :global(.localityContainer.home-alt-bg) { padding-block: 26px 20px; }
+.compactHome :global(.localitySectionHeader) { padding-bottom: 14px; }
+.compactHome :global(.localitySection) { margin-bottom: 26px; }
+.compactHome :global(.servicesSectionWrapper) { margin-block: 12px; padding-block: 14px; }
+.compactHome :global(.servicesSectionHeader) { padding-bottom: 10px !important; }
+.compactHome :global(.servicesSectionCardWrapperFirst) { padding-bottom: 16px; }
+.compactHome :global(.shrtSection) { padding-block: 10px 20px; }
+.compactHome :global(.shrtHead) { margin-bottom: 12px; }
+.compactHome :global(.shrtChips) { margin-bottom: 14px; }
+.compactHome :global(.blogsMediaSectionWrapper) { padding-block: clamp(22px, 2.5vw, 34px); }
+.compactHome :global(.bmHead) { margin-bottom: 20px; }
+.compactHome :global(.statisticalInsightsSectionGridContainer) { padding-block: 24px; }
+.compactHome :global(.igGallery) { padding-block: 24px 28px; }
+.compactHome :global(.igHeader) { margin-bottom: 16px; }
+.compactHome :global(.rwWall) { padding-block: 24px 28px; }
+.compactHome :global(.rwInner) { gap: 22px; }
+.compactHome :global(.ctaInner) { padding-block: clamp(28px, 3.5vw, 44px); }
+.compactHome :global(.ctaHeader) { margin-bottom: clamp(18px, 2vw, 28px); }
+
+@media (max-width: 768px) {
+  .compactHome :global(.premiumPicksContainer) { padding-top: 40px; padding-bottom: 2px; }
+  .compactHome :global(.premiumHeaderRow) { margin-bottom: 14px; }
+
+  .compactHome :global(.premiumHeaderRow .premiumCitySelectorContainer) {
+    flex: 0 0 100%;
+  }
+
+  .compactHome :global(.premiumHeaderRow .localityViewMoreButton) { display: none; }
+  .compactHome :global(.localityContainer),
+  .compactHome :global(.localityContainer.home-alt-bg) { padding-block: 20px 14px; }
+  .compactHome :global(.localitySectionHeader) { padding-top: 18px; padding-bottom: 10px; }
+  .compactHome :global(.localitySection) { margin-bottom: 20px; }
+  .compactHome :global(.servicesSectionWrapper) { margin-block: 8px; padding-block: 10px; }
+  .compactHome :global(.servicesSectionCardWrapperFirst) { padding-bottom: 12px; }
+  .compactHome :global(.shrtSection) { padding-block: 8px 16px; }
+  .compactHome :global(.shrtRail .shrtRow) { padding-left: 0; }
+  .compactHome :global(.blogsMediaSectionWrapper) { padding-block: 18px; }
+  .compactHome :global(.bmHead) { margin-bottom: 14px; }
+  .compactHome :global(.statisticalInsightsSectionGridContainer) { padding-block: 18px; }
+  .compactHome :global(.igGallery) { padding-block: 20px; }
+  .compactHome :global(.igHeader) { margin-bottom: 14px; }
+  .compactHome :global(.rwWall) { padding-block: 18px 22px; }
+  .compactHome :global(.rwInner) { gap: 14px; }
+  .compactHome :global(.ctaInner) { padding-block: 24px; }
+  .compactHome :global(.ctaHeader) { margin-bottom: 18px; }
+}
+@media (min-width: 769px) {
+  .compactHome :global(.shrtRail) {
+    padding-left: 18px;
+  }
+
+  .compactHome :global(.shrtArrowPrev) {
+    left: -30px;
+  }
+}
