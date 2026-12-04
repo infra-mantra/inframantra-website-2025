@@ -26,7 +26,7 @@
 }
 
 .heart:hover {
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .heart:active {
@@ -193,6 +193,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+:global([data-theme="onyx"]) .toast {
+  background: var(--theme-surface);
+  color: var(--theme-ink);
+  border: 1px solid var(--theme-accent);
 }
 
 .toastAction {

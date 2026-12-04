@@ -98,7 +98,7 @@
 .absStat {
   padding: 2px 10px;
   border-radius: 999px;
-  background: #fbf3e1;
+  background: var(--theme-soft, #fbf3e1);
   color: var(--color-ink);
   font-size: var(--fs-small);
 }
@@ -215,7 +215,7 @@
     padding: 16px;
     border: 1px solid #f1e3bf;
     border-radius: 12px;
-    background: #fffaf0;
+    background: var(--theme-soft, #fffaf0);
   }
 }
 

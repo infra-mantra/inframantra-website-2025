@@ -7,7 +7,7 @@
   width: 88%;
   max-width: 1720px;
   margin: 0 auto;
-  padding: clamp(40px, 5vw, 72px) 0;
+  padding: clamp(28px, 3.5vw, 48px) 0;
 }
 
 /* ---------- Section header ---------- */
@@ -67,7 +67,7 @@
   flex-direction: column;
   height: 100%; /* equal heights in a row */
   background: var(--color-surface);
-  border: 1px solid #efe9dd;
+  border: 1px solid var(--theme-border, #efe9dd);
   border-radius: 16px;
   overflow: hidden;
   text-decoration: none;
@@ -221,4 +221,9 @@
   .bmCard:hover .bmImg img {
     transform: none;
   }
+}
+
+@media (max-width: 768px) {
+  .blogsMediaSectionWrapper { padding-top: 22px; padding-bottom: 22px; }
+  .bmHead { margin-bottom: 14px; }
 }

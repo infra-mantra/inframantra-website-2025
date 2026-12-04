@@ -48,7 +48,7 @@
   padding: 0 10px;
   border: 1px solid #e5dcc6;
   border-radius: 10px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--color-ink);
   font-family: inherit;
   font-size: var(--fs-button);
@@ -62,7 +62,7 @@
   padding: 0 16px;
   border: 1px solid var(--color-gold);
   border-radius: 10px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--color-ink);
   font-family: inherit;
   font-size: var(--fs-button);
@@ -127,7 +127,7 @@
   padding: 56px 16px;
   border: 1px dashed #e5dcc6;
   border-radius: 16px;
-  background: #fcfaf5;
+  background: var(--theme-surface, #fcfaf5);
   color: var(--color-gold-dark);
   text-align: center;
 }

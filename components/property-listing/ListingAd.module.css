@@ -9,8 +9,8 @@
   aspect-ratio: 16 / 6;
   min-height: 260px;
   overflow: hidden;
-  background: var(--color-ink);
-  color: var(--color-surface);
+  background: var(--theme-dark-deep, #1a1a1a);
+  color: #fff;
   font-family: var(--font-body);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
   isolation: isolate;
@@ -64,7 +64,7 @@
   font-weight: var(--fw-semibold);
   letter-spacing: 1.2px;
   text-transform: uppercase;
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   background: var(--color-gold);
   padding: 3px 8px;
 }
@@ -85,7 +85,7 @@
   font-weight: var(--fw-semibold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
-  color: var(--color-surface);
+  color: #fff;
 }
 
 .laDev {
@@ -163,7 +163,7 @@
 .laPrimary {
   border: 0;
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
 }
 
 .laPrimary:hover {
@@ -172,7 +172,7 @@
 
 .laSecondary {
   border: 1px solid rgba(255, 255, 255, 0.7);
-  color: var(--color-surface);
+  color: #fff;
   background: transparent;
 }
 
@@ -196,7 +196,7 @@
   flex-wrap: wrap;
   margin: 4px 0 24px;
   padding: 16px 20px;
-  background: #fbf6ea;
+  background: var(--theme-soft, #fbf6ea);
   border: 1px solid rgba(231, 181, 84, 0.45);
   border-left: 4px solid var(--color-gold);
   font-family: var(--font-body);
@@ -312,7 +312,7 @@
     gap: 6px;
     padding: 14px 16px 16px;
   }
-  /* tag top-left, logo top-right on the photo — never on top of each other */
+  /* tag top-left, logo top-right on the photo â€” never on top of each other */
   .laTag {
     position: absolute;
     top: 10px;
@@ -348,7 +348,7 @@
   }
   .laBhk {
     border-color: #ecd9ac;
-    background: #fbf3e1;
+    background: var(--theme-soft, #fbf3e1);
     color: var(--color-ink);
   }
   .laPrice {

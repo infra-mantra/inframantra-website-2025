@@ -1,3 +1,4 @@
+import EditorialBrand from "../blog/EditorialBrand.jsx";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Section from "./Section.jsx";
@@ -24,7 +25,7 @@ const formatDate = (dateString) => {
   return `${monthNames[parseInt(month, 10) - 1]} ${day} ${year}`;
 };
 
-const PageHeader = ({ data }) => {
+const PageHeader = ({ data, illustration }) => {
   const { image, title, date, detailContent } = data;
   const [isDesktop, setIsDesktop] = useState(false);
 
@@ -45,7 +46,7 @@ const PageHeader = ({ data }) => {
   return (
     <Section classes="" id="" pageWidth="fluid">
       <div className={styles.blogBannerContent}>
-        {isDesktop ? (
+        {image && !illustration && (isDesktop ? (
           <div className={styles.blogBannerRow}>
             <div className={styles.blogImageWrapper}>
               <picture className={styles.blogHeaderImageContainerNews}>
@@ -74,14 +75,28 @@ const PageHeader = ({ data }) => {
               <p className={styles.blogTitle}>{title}</p>
             </div>
           </div>
-        )}
+        ))}
 
         <div className={styles.pageWidth}>
-          <p className={styles.date}>{formatDate(date)}</p>
+          <EditorialBrand />
+          {date && <p className={styles.date}>{formatDate(date)}</p>}
           <h1>{title}</h1>
           <div className={styles.blogDivider}></div>
           <Share className={styles.shareSection} content={detailContent} />
         </div>
+        {illustration && (
+          <figure className={styles.newsIllustration}>
+            <Image
+              src={illustration}
+              alt="Concept illustration of an elevated flyover above busy highway traffic in Gurugram"
+              width={1939}
+              height={811}
+              sizes="(max-width: 768px) calc(100vw - 32px), (max-width: 1344px) calc(100vw - 64px), 1280px"
+              priority
+            />
+            <figcaption>Concept illustration of the proposed flyover</figcaption>
+          </figure>
+        )}
       </div>
     </Section>
   );

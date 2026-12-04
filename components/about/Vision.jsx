@@ -13,17 +13,17 @@ const AboutVisionSection = () => {
           {/* LEFT ICON */}
           <div className={styles.aboutVisionIconBox}>
             <img
-              src="/aboutUs/visionPng.png"
+              src="/aboutUs/vision1.webp"
               alt="vision icon"
               className={styles.aboutVisionIcon}
             />
           </div>
 
           {/* RIGHT TEXT */}
-          <div className={styles.aboutVisionText}>
+          {/* <div className={styles.aboutVisionText}>
             To be the most preferred partner for all real estate stakeholders through transparency,
             simplicity, and choice.
-          </div>
+          </div> */}
         </div>
       </div>
     </section>

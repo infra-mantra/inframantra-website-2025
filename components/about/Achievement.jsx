@@ -8,7 +8,6 @@ const stats = [
   { end: 50, suffix: "+", label: "Developer partners" },
   { end: 3500, suffix: "+", label: "Happy Customers" },
   { end: 170, suffix: "+", label: "Amazing Team Members" },
-
   { end: 50, suffix: "+", label: "Awards & Recognition" },
 ];
 
@@ -35,41 +34,28 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} className={styles.hero}>
-      <div className={styles.content}>
-        <h1 className={styles.mainTitle}>Trusted Real Estate Consultancy</h1>
+    <section ref={sectionRef} className={styles.achievementSection}>
+      <div className={styles.achievementContent}>
+        <h2 className={styles.achievementTitle}>Trusted Real Estate Consultancy</h2>
 
-        <div className={styles.since}>Since 2017</div>
-        <div></div>
-        <p
-          style={{
-            color: "#fff",
-            display: "flex",
-            justifyContent: "center",
-            fontSize: "var(--fs-subtitle)",
-            alignItems: "center",
-          }}
-        >
-          <span
-            style={{
-              color: "#E7B554",
-              fontSize: "25px",
-              marginRight: "10px",
-            }}
-          >
+        <div className={styles.achievementSince}>Since 2017</div>
+
+        <div className={styles.achievementReraBadge}>
+          <span className={styles.achievementReraIcon}>
             <FcApproval />
           </span>
-          HARERA/GGM/1813/1408/2022/181
-        </p>
+          <span>HARERA/GGM/1813/1408/2022/181</span>
+        </div>
 
-        <p className={styles.description}>
+        <p className={styles.achievementDescription}>
           Powered by a customer-first approach, Inframantra connects you to prime real estate
           opportunities across India.
         </p>
 
-        <div className={styles.stats}>
+        <div className={styles.achievementStats}>
           {stats.map((stat, index) => (
-            <div key={index} className={styles.statBox}>
+            <div key={index} className={styles.achievementStatBox}>
+              <div className={styles.achievementTopAccent} />
               <h2>
                 {startCount && <CountUp start={0} end={stat.end} duration={2.5} separator="," />}
                 {stat.suffix}

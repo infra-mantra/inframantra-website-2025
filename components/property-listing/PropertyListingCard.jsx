@@ -165,6 +165,7 @@ function PropertyListingCard({
                           className={styles.propertyListingCardLeftSectionImg}
                           src={optimizedSrc(prop.imageGallery[0].url, 384)}
                           loading={index === 0 ? "eager" : "lazy"}
+                          fetchpriority={index === 0 ? "high" : "low"}
                           decoding="async"
                           alt="featured"
                         />
@@ -288,14 +289,14 @@ function PropertyListingCard({
                           <button
                             className={`${cb.cbBtn} ${cb.cbEnquire}`}
                             type="button"
-                            onClick={() => onOpenBackdrop(prop.name)}
+                            onClick={() => onOpenBackdrop(prop)}
                           >
                             Enquire Now
                           </button>
                           <button
                             className={`${cb.cbBtn} ${cb.cbBrochure}`}
                             type="button"
-                            onClick={() => onOpenBackdrop(prop.name)}
+                            onClick={() => onOpenBackdrop(prop)}
                             title="Download Brochure"
                           >
                             <svg

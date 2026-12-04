@@ -24,9 +24,9 @@
   width: 34px;
   height: 34px;
   line-height: 34px;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-size: 18px;
-  border-bottom-color: #eee;
+  border-bottom-color: var(--theme-border, #eee);
 }
 
 .lm-map-shell .leaflet-control-zoom a:hover {
@@ -53,8 +53,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #e7b554;
-  color: #1a1a1a;
+  background: var(--theme-accent, #e7b554);
+  color: var(--theme-on-accent, var(--theme-ink, #1a1a1a));
   font-size: 14px;
   box-shadow:
     0 0 0 3px #fff,
@@ -94,7 +94,7 @@
 
 .lm-property-pin svg {
   transform: rotate(45deg);
-  color: #e7b554;
+  color: var(--theme-accent-text, #e7b554);
   font-size: 18px;
 }
 
@@ -175,7 +175,7 @@
   max-width: 420px;
   padding: 10px 10px 10px 12px;
   box-sizing: border-box;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 14px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
   font-family: var(--font-body);
@@ -208,12 +208,12 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 14px;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .lm-card-body span {
   font-size: 12.5px;
-  color: #6b7280;
+  color: var(--theme-muted, #6b7280);
 }
 
 .lm-card-close {
@@ -224,7 +224,7 @@
   border: 0;
   border-radius: 50%;
   background: #f3f3f3;
-  color: #555;
+  color: var(--theme-body, #555);
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -232,7 +232,7 @@
 
 .lm-card-close:hover {
   background: #e9e9e9;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 @keyframes lmCardIn {

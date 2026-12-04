@@ -11,6 +11,24 @@
   width: 100%;
 }
 
+.newsIllustration {
+  width: min(calc(100% - 64px), 1280px);
+  margin: 20px auto 24px;
+}
+
+.newsIllustration img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+
+.newsIllustration figcaption {
+  margin-top: 6px;
+  color: var(--theme-muted, #645a4b);
+  font-size: 12px;
+}
+
 .blogBannerRow {
   display: flex;
   width: 100%;
@@ -66,12 +84,12 @@
 .blogDivider {
   width: 68%;
   height: 1px;
-  background-color: #000;
+  background-color: var(--theme-border, #000);
   margin: 10px 0;
 }
 
 p.date {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 19px;
   font-weight: 400;
@@ -79,7 +97,7 @@ p.date {
 }
 
 .blogBannerContent .pageWidth h1 {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 2rem;
   font-weight: 500;
@@ -110,6 +128,11 @@ p.date {
 
 /* Mobile */
 @media (max-width: 768px) {
+  .newsIllustration {
+    width: calc(100% - 32px);
+    margin-block: 14px 18px;
+  }
+
   .blogBannerContent .pageWidth h1 {
     font-size: 1.2rem;
   }

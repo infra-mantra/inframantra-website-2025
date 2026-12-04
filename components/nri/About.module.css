@@ -29,7 +29,7 @@
 .sectionHead > div {
   display: inline-block;
 
-  color: #222222;
+  color: var(--theme-ink, #222222);
   font-size: 13.5px;
   font-weight: 600;
   letter-spacing: 1.2px;
@@ -82,7 +82,7 @@
 }
 
 .registerBtn:hover {
-  background-color: #ffffff;
+  background-color: var(--theme-surface, #ffffff);
   color: #000000;
   transform: translateY(-2px);
 }
@@ -105,7 +105,7 @@
 }
 
 .aboutItem:hover {
-  background-color: #ffffff;
+  background-color: var(--theme-surface, #ffffff);
   border-color: #e8e8e8;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
   transform: translateY(-5px);
@@ -161,7 +161,7 @@
   .sectionHead > div {
     display: flex;
     justify-content: center;
-    background-color: #fff;
+    background-color: var(--theme-surface, #fff);
   }
   .aboutItem img {
     margin-bottom: 0px;

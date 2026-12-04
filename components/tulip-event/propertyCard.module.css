@@ -3,7 +3,7 @@
 ========================= */
 
 .r_sectionSlider {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding: 40px 20px;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.04),
@@ -79,7 +79,7 @@
 
 .r_badge {
   background: rgba(255, 255, 255, 0.95);
-  color: #111;
+  color: var(--theme-ink, #111);
   font-size: 11px;
   font-weight: 600;
   padding: 5px 12px;
@@ -96,7 +96,7 @@
 .r_badgeContainerLogo img {
   height: 34px;
   object-fit: contain;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding: 4px;
   border-radius: 6px;
 }
@@ -183,8 +183,8 @@
   width: 100%;
   border: none;
 
-  background: #dcaa4c;
-  color: #fff;
+  background: var(--theme-accent, #dcaa4c);
+  color: var(--theme-on-accent, #fff);
 
   padding: 12px;
 
@@ -238,7 +238,7 @@
 ========================================================= */
 
 .r_card_proRich {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ece7dd;
   border-radius: 14px;
   box-shadow:
@@ -301,7 +301,7 @@
 
 /* --- spec rows --- */
 .r_specs {
-  border-top: 1px solid #efe9dd;
+  border-top: 1px solid var(--theme-border, #efe9dd);
   margin-bottom: 20px;
 }
 
@@ -312,7 +312,7 @@
   gap: 16px;
 
   padding: 11px 0;
-  border-bottom: 1px solid #efe9dd;
+  border-bottom: 1px solid var(--theme-border, #efe9dd);
 }
 
 .r_specLabel {
@@ -569,7 +569,7 @@
 
 .r_btnGhost {
   border: 1px solid #d8cdb8;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: #8a6e3f;
 }
 
@@ -649,7 +649,7 @@
 .r_card_proRich {
   border: none;
   border-radius: 10px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: rgba(0, 0, 0, 0.87);
   box-shadow:
     rgba(0, 0, 0, 0.2) 0px 5px 5px -3px,
@@ -722,7 +722,7 @@
   justify-content: flex-end;
   gap: 4px;
   margin: 0;
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
   font-size: 17px;
   font-weight: 700;
 }
@@ -763,7 +763,7 @@
 
 .r_lIcon {
   flex-shrink: 0;
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
   font-size: 15px;
 }
 
@@ -829,7 +829,7 @@
 }
 
 .r_lBtnBrochure {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: #a07a2e;
   border: 1px solid #cea24b;
 }
@@ -927,7 +927,7 @@
   font-size: 23px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
 }
 
 /* hairline under the header, like the invite's gold rule */
@@ -1021,7 +1021,7 @@
 /* Brochure - outlined */
 .r_lBtnBrochure,
 .r_lBtnWrapper .r_lBtnBrochure {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: #a07a2e;
   border: 1px solid #e0cfa8;
   box-shadow: none;
@@ -1216,7 +1216,7 @@
   font-size: 15px;
   line-height: 1.9;
   font-weight: 400;
-  color: #555;
+  color: var(--theme-body, #555);
 }
 
 @media (max-width: 600px) {

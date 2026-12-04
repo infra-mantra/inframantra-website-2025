@@ -71,11 +71,18 @@ export default function ContactDrawer({ phoneLabel, telHref, whatsappHref, onAss
   const rootRef = useRef(null);
   const hoverRef = useRef(false);
 
-  // Opens by itself so people see the options, then folds closed after a few
-  // seconds (not while the pointer is over it).
-  // On every page load / refresh (the app mounts this once per load; moving
-  // between pages inside the site does not re-trigger it).
+  // Introduce the contact options automatically once per browser. After the
+  // initial visit, keep the drawer closed unless the visitor opens it.
   useEffect(() => {
+    let hasShown = false;
+    try {
+      hasShown = window.localStorage.getItem("contactDrawerAutoShown") === "1";
+      if (!hasShown) window.localStorage.setItem("contactDrawerAutoShown", "1");
+    } catch {
+      // If storage is unavailable, show it for this visit only.
+    }
+    if (hasShown) return undefined;
+
     setOpen(true);
     let t;
     const close = () => {

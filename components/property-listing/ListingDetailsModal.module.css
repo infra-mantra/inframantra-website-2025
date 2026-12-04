@@ -152,7 +152,7 @@
 .ldmPrimary {
   border: 1px solid var(--color-gold);
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
 }
 
 .ldmPrimary:hover {

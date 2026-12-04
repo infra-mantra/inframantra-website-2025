@@ -18,7 +18,7 @@
   flex-direction: column;
   min-height: 100%; /* grow to fit the action buttons instead of being clipped to the slide height */
 
-  background-color: #ffffff;
+  background-color: var(--theme-surface, #ffffff);
   border: 1px solid #eef0f2;
   border-radius: 16px;
   overflow: hidden;
@@ -127,7 +127,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e7b554;
+  background: var(--theme-accent, #e7b554);
 }
 
 .sharedPropCard .pcStatusReady::before {
@@ -142,8 +142,8 @@
   max-width: calc(100% - 18px);
   padding: 3px 10px;
   border-radius: 999px;
-  background: #e7b554;
-  color: #fff;
+  background: var(--theme-accent, #e7b554);
+  color: var(--theme-on-accent, #fff);
   font-family: var(--font-body);
   font-size: 11px;
   font-weight: 600;
@@ -168,7 +168,7 @@
 .sharedPropCard .propertyTitle {
   font-size: 15px;
   font-weight: 500;
-  color: #222;
+  color: var(--theme-ink, #222);
   margin: 0;
   font-family: var(--font-body);
   letter-spacing: 0;
@@ -190,7 +190,7 @@
 .sharedPropCard .propertyLocation {
   font-size: 13px;
   font-weight: 400;
-  color: #6b7280;
+  color: var(--theme-muted, #6b7280);
   margin: 5px 0 0 0;
   line-height: 1.4;
   font-family: var(--font-body);
@@ -214,13 +214,13 @@
 .sharedPropCard .pcPin {
   flex-shrink: 0;
   margin-top: 2px;
-  color: #d9a23c;
+  color: var(--theme-accent-text, #d9a23c);
 }
 
 .sharedPropCard .propertyConfig {
   font-size: 14px;
   font-weight: 500;
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
   margin: 5px 0 0 0;
   font-family: var(--font-body);
 }
@@ -235,7 +235,7 @@
   gap: 6px;
   font-size: 14px;
   font-weight: 400;
-  color: #707070;
+  color: var(--theme-muted, #707070);
   margin: auto 0 0 0;
   padding-top: 9px;
   border-top: 1px dashed #efe6d2;
@@ -324,15 +324,15 @@
 
 .sharedPropCard .propCardBtnSecondary:hover {
   background: #f9e9cd;
-  border-color: #e7b554;
+  border-color: var(--theme-accent, #e7b554);
 }
 
 /* Wraps to its own full-width line under the two above. */
 .sharedPropCard .propCardBtnGhost {
   flex: 1 0 100%;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   color: #8a6410;
-  border: 1px solid #e7b554;
+  border: 1px solid var(--theme-accent, #e7b554);
 }
 
 .sharedPropCard .propCardBtnGhost:hover {
@@ -340,7 +340,7 @@
 }
 
 .sharedPropCard .propCardBtnGhost svg {
-  color: #d9a23c;
+  color: var(--theme-accent-text, #d9a23c);
 }
 
 .sharedPropCard .propCardBtn:focus-visible {
@@ -499,9 +499,9 @@
   /* Brochure stays outlined — three filled buttons on one card would leave
      nothing indicating which action is the main one. */
   .sharedPropCard .propCardBtnGhost {
-    background: #ffffff;
+    background: var(--theme-surface, #ffffff);
     color: #8a6410;
-    border-color: #d9a23c;
+    border-color: var(--theme-accent, #d9a23c);
   }
 }
 
@@ -648,13 +648,13 @@
 
 /* Enquire Now: dark outline */
 .sharedPropCard .propCardBtnSecondary {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--color-ink);
   border: 1px solid #d9d4ca;
 }
 
 .sharedPropCard .propCardBtnSecondary:hover {
-  background: #faf7f2;
+  background: var(--theme-soft, #faf7f2);
   color: var(--color-ink);
   border-color: var(--color-ink);
 }
@@ -662,13 +662,13 @@
 /* Brochure: quiet full-width link-style button */
 .sharedPropCard .propCardBtnGhost {
   height: 36px;
-  background: #faf7f2;
-  color: #8a6410;
+  background: var(--theme-soft, #faf7f2);
+  color: var(--theme-accent-text, #8a6410);
   border: 1px dashed #e6d3a8;
 }
 
 .sharedPropCard .propCardBtnGhost:hover {
-  background: #fbf3e2;
+  background: var(--theme-surface, #fbf3e2);
   border-style: solid;
   border-color: var(--color-gold);
 }
@@ -690,14 +690,14 @@
     border-color: transparent;
   }
   .sharedPropCard .propCardBtnSecondary {
-    background: #fff;
+    background: var(--theme-surface, #fff);
     color: var(--color-ink);
     border-color: #d9d4ca;
   }
   .sharedPropCard .propCardBtnGhost {
     height: 38px;
-    background: #faf7f2;
-    color: #8a6410;
+    background: var(--theme-soft, #faf7f2);
+    color: var(--theme-accent-text, #8a6410);
     border-color: #e6d3a8;
   }
 }
@@ -738,4 +738,26 @@
 
 .sharedPropCard .pcStatusInlineReady::before {
   background: #22a356;
+}
+
+/* Phone cards: let content wrap naturally inside narrow carousel slides. */
+@media (max-width: 768px) {
+  .sharedPropCard .propertyContent { padding: 12px 12px 0; }
+  .sharedPropCard .propertyTitle { font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+  .sharedPropCard .propertyLocation { font-size: 12px; line-height: 1.4; }
+  .sharedPropCard .propertyLocation span { min-width: 0; overflow-wrap: anywhere; }
+  .sharedPropCard .propertyPrice { gap: 4px 6px; }
+  .sharedPropCard .pcPriceValue { font-size: 15px; }
+  .sharedPropCard .pcStatusInline { margin-left: 0; font-size: 10px; }
+  .sharedPropCard .propCardActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 12px 12px; }
+  .sharedPropCard .propCardBtn { width: 100%; min-width: 0; height: auto; min-height: 42px; padding: 6px 4px; font-size: 11px; line-height: 1.2; white-space: normal; text-align: center; }
+  .sharedPropCard .propCardBtnIcon { flex: 0 0 12px; }
+  .sharedPropCard .propCardBtnGhost { grid-column: 1 / -1; min-height: 38px; }
+}
+
+@media (max-width: 768px) {
+  .sharedPropCard > a { flex: 0 0 auto; }
+  .sharedPropCard .propertyContent { flex: 0 0 auto; }
+  .sharedPropCard .propertyPrice { margin: 0; }
+  .sharedPropCard .propCardActions { margin-top: 0; }
 }

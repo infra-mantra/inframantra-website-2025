@@ -10,7 +10,7 @@
   padding: 4px 1rem;
   overflow: hidden;
   box-shadow: -14 8px 40px rgba(0, 0, 0, 0.14);
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 .containerMap {
   max-width: 1280px;
@@ -36,7 +36,7 @@
   align-items: center;
   gap: 8px;
   padding: 10px 0px;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border-top: 1px solid #ebebeb;
   overflow-x: auto;
   flex-shrink: 0;
@@ -56,13 +56,13 @@
   padding: 8px 16px;
   border-radius: 6px;
   border: 1.5px solid #e0e0e0;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
   font-size: 13px;
   font-weight: 600;
-  color: #555;
+  color: var(--theme-body, #555);
   letter-spacing: -0.01em;
   transition:
     border-color 0.15s,

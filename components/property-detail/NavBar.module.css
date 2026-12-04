@@ -5,7 +5,7 @@
   position: sticky; /* default relative */
   top: 0px;
   z-index: 10;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   transition: all 0.3s ease;
   width: 100%;
@@ -50,7 +50,7 @@
 .section-tabs li {
   font-size: 16px;
   font-weight: 600;
-  color: #555;
+  color: var(--theme-body, #555);
   cursor: pointer;
   position: relative;
   padding: 8px 4px;
@@ -62,7 +62,7 @@
 
 /* Active tab text & transform */
 .section-tabs li.active {
-  color: #e7b554;
+  color: var(--theme-accent-text, #e7b554);
   font-weight: 700;
   transform: translateY(-1px);
 }

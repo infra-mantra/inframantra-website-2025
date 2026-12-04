@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/router";
 import Wrapper from "../components/shared/Wrapper.jsx";
 import Ajax1 from "../components/lib/ajax1.js";
 import { optimizedSrc } from "../components/lib/imageUrl.js";
@@ -402,25 +403,29 @@ function MiniHeader({ box, list, canAdd }) {
 // ---------- page ----------
 
 export default function ComparePage({ initial, apiBase }) {
+  const router = useRouter();
   const [list, setList] = useState(initial);
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [busy, setBusy] = useState(false);
   const [enquiry, setEnquiry] = useState(""); // property name whose form is open
   const [closed, setClosed] = useState({}); // collapsed sections by id
   const saved = useCompareList();
-  const firstRun = useRef(true);
+  const loadedSavedRef = useRef(false);
   const scrollerRef = useRef(null);
   const theadRef = useRef(null);
 
-  // No ?p= in the URL: show the visitor's saved compare list instead.
+  // No ?p= in the URL: load the visitor's saved compare list instead.
   useEffect(() => {
-    if (initial.length || !saved.length || !firstRun.current) return undefined;
-    firstRun.current = false;
+    if (initial.length || loadedSavedRef.current || !saved.length) return;
+    loadedSavedRef.current = true;
     let alive = true;
     setBusy(true);
     Promise.all(saved.map((s) => fetchProperty(s.slug, apiBase))).then((rows) => {
       if (!alive) return;
-      setList(rows.filter(Boolean));
+      const valid = rows.filter(Boolean);
+      if (valid.length) {
+        setList(valid);
+      }
       setBusy(false);
     });
     return () => {
@@ -430,19 +435,21 @@ export default function ComparePage({ initial, apiBase }) {
 
   // Keep the URL (shareable) and the saved list (tray) in step with the table.
   useEffect(() => {
-    if (firstRun.current && !initial.length && !list.length) return;
-    firstRun.current = false;
+    // Skip if nothing loaded yet and nothing to compare
+    if (!initial.length && !list.length) return;
+
     const url = list.length
       ? `/compare?p=${list.map((p) => encodeURIComponent(p.slug)).join(",")}`
       : "/compare";
-    try {
-      // replaceState keeps Next's router state but skips its scroll-to-top
-      window.history.replaceState({ ...window.history.state, url, as: url }, "", url);
-    } catch (err) {
-      // the table still works; only the address bar stays stale
+
+    if (router.asPath !== url) {
+      router.replace(url, undefined, { shallow: true }).catch(() => {});
     }
-    setCompareList(list.map(toCompareItem));
-  }, [list, initial.length]);
+
+    if (list.length > 0) {
+      setCompareList(list.map(toCompareItem));
+    }
+  }, [list, initial.length, router]);
 
   const remove = (slug) => setList((l) => l.filter((p) => p.slug !== slug));
   const add = async (slug) => {

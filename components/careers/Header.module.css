@@ -6,12 +6,12 @@
   align-items: center;
   align-items: stretch;
   padding: 60px 80px;
-  background: rgba(241, 211, 152, 0.25);
+  background: var(--theme-soft, rgba(241, 211, 152, 0.25));
 }
 
 /* LEFT */
 .heroLeft h1 {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 48px;
   font-weight: 400;
@@ -29,7 +29,7 @@
   margin-top: 14px;
   display: inline-block;
   border-radius: 14px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
@@ -49,7 +49,7 @@
 
 /* TEXT */
 .exlr {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 20px;
   font-weight: 400;

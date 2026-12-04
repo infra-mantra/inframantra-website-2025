@@ -1,595 +1,213 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import Link from "next/link";
 import Wrapper from "../components/shared/Wrapper.jsx";
+import BrandingBanner from "../components/shared/BrandingBanner.jsx";
 import styles from "./our-services.module.css";
 
+// Authentic Inframantra Services in Original Order with Rich Descriptive Content
+const SERVICES_DATA = [
+  {
+    id: "site-visits",
+    tag: "01 • Site Visit",
+    title: "Site Visit",
+    desc: "Explore your dream home with our property experts and understand every detail like surroundings, locality, and all the amenities of the project.",
+    features: [
+      "Guided on-ground property walkthrough with senior real estate consultants",
+      "Detailed briefing on micro-market trends, road connectivity, and upcoming infrastructure",
+      "Comprehensive inspection of project master layout, construction quality, and amenities",
+      "Comparative locality audits across top residential developments in the area",
+    ],
+    img: "/services/ai-site-visit-1280.webp",
+    alt: "Inframantra Property Site Visit Tour",
+  },
+  {
+    id: "consultancy",
+    tag: "02 • Consultancy",
+    title: "Consultancy",
+    desc: "Get valuable insights and personalised advice from our real estate consultants, who will help you out in exploring the best options, and finalise your dream home.",
+    features: [
+      "Market Analysis And Insights across prime commercial and residential corridors",
+      "Assistance with Legal and Regulatory Requirements and RERA verification",
+      "Investment Optimization Strategies tailored to budget and capital appreciation goals",
+      "Personalized Real Estate Advice centered 100% on your family's lifestyle needs",
+      "Customized Solutions for Buying, Selling, or Leasing Properties",
+    ],
+    img: "/services/ai-consultancy-1280.webp",
+    alt: "Inframantra Strategic Real Estate Consultancy",
+  },
+  {
+    id: "documentation",
+    tag: "03 • Documentation",
+    title: "Documentation",
+    desc: "Simplify your paperwork with our expert help, ensuring a smooth, hassle-free transaction at every step, so that you can experience efficiency and ease like never before.",
+    features: [
+      "End-to-end documentation handling for a smooth, hassle-free transaction at every step",
+      "Exhaustive title deed verification, encumbrance checks, and RERA approval audits",
+      "Detailed scrutiny of builder-buyer agreements to safeguard your legal interests",
+      "Seamless coordination for stamp duty, registration appointments, and official records",
+    ],
+    img: "/services/documentation-paperwork-1280.webp",
+    alt: "Inframantra Legal Documentation and Paperwork Verification",
+  },
+  {
+    id: "developer-coordination",
+    tag: "04 • Developer Coordination",
+    title: "Developer Coordination",
+    desc: "Easily connect with developers through our premium services, timely updates and smooth communication throughout your home-buying journey. We ensure a streamlined experience from start to finish!",
+    features: [
+      "Direct, single-window connection with India's leading tier-1 builders and developers",
+      "Timely construction milestone updates and transparent project delivery schedules",
+      "Preferential access to high-floor inventory, preferred layouts, and flexible payment plans",
+      "Smooth, organized communication from initial booking through final allotment",
+    ],
+    img: "/services/developer-coordination-1280.webp",
+    alt: "Inframantra Developer Coordination and Liaison",
+  },
+  {
+    id: "home-loans",
+    tag: "05 • Home Loan Assistance",
+    title: "Home Loan Assistance",
+    desc: "We offer various home loan solutions from top loan providers that are tailored to your needs, so that you can secure the best offers and terms for your home loan.",
+    features: [
+      "Tailored home loan solutions from India's premier banking and financial partners",
+      "Assistance in securing the most competitive interest rates and favorable tenure options",
+      "Doorstep documentation collection with streamlined, fast-track loan sanctioning",
+      "Transparent comparison of bank processing terms, subsidy eligibility, and pre-payment rules",
+    ],
+    img: "/services/home-loan-planning-1280.webp",
+    alt: "Inframantra Home Loan Assistance and Mortgage Solutions",
+  },
+  {
+    id: "key-handover",
+    tag: "06 • Key Handover",
+    title: "Key Handover",
+    desc: "Experience a smooth key handover, where each and every detail is managed to ensure a smooth and effortless move-in to your dream home.",
+    features: [
+      "Rigorous pre-delivery snagging inspection to verify builder commitments and finishes",
+      "Complete liaison for maintenance handoff, utility connections, and resident onboarding",
+      "Effortless, seamless move-in coordination managed with utmost care for your family",
+      "A memorable, celebratory key handover ceremony welcoming you to your new sanctuary",
+    ],
+    img: "/services/key-handover-1280.webp",
+    alt: "Inframantra Key Handover and Move-in Experience",
+  },
+  {
+    id: "resale-services",
+    tag: "07 • Resale Services",
+    title: "Resale Services",
+    desc: "Unlock your property's value with InfraMantra's premium resale services offering top-notch marketing, seamless negotiations, and full legal support. Sell faster and smarter with us!",
+    features: [
+      "Top-notch digital marketing and targeted campaigns to unlock your property's true value",
+      "Direct matching with our extensive network of pre-verified, high-intent property buyers",
+      "Seamless, expert negotiations to ensure optimal pricing and secure transaction terms",
+      "Complete legal, documentation, and registry escrow support to sell faster and smarter",
+    ],
+    img: "/services/resale-apartment-interior-1280.webp",
+    alt: "Inframantra Premium Resale and Asset Management Services",
+  },
+];
+
 function ServicesPage() {
-  const [isDesktop, setIsDesktop] = useState(true);
-  const [isMobile, setIsMobile] = useState(true);
-  const checkScreenWidth = () => {
-    setIsDesktop(window.innerWidth >= 768); // You can adjust the threshold for desktop here
-    setIsMobile(window.innerWidth <= 768);
-  };
-  useEffect(() => {
-    checkScreenWidth();
-    window.addEventListener("resize", checkScreenWidth);
-
-    return () => {
-      window.removeEventListener("resize", checkScreenWidth);
-    };
-  }, []);
-
   return (
     <Wrapper
-      title={"Our Services - Home loans, Interiors, Property Buying and Management"}
-      description={
-        "INFRAMANTRA is a Real Estate Firm that helps to Build Value on Commercial and Residential properties. We work with the top Builders in Gurgaon, Pune, and Noida. "
-      }
-      keywords={"Home Loans, Home Interiors, Property Buying, Property Management"}
+      title="Our Services - Home loans, Interiors, Property Buying and Management"
+      description="INFRAMANTRA is a Real Estate Firm that helps to Build Value on Commercial and Residential properties. We work with the top Builders in Gurgaon, Pune, and Noida."
+      keywords="Home Loans, Home Interiors, Property Buying, Property Management, Real Estate Services"
     >
-      <div className={styles.servicePageWrapper}>
-        <h1 className={styles.servicePageHeader}>OUR SERVICES</h1>
-        <hr className={styles.servicePageHeaderBorderBottom} />
-        <div></div>
-        {isDesktop ? (
-          <div className={styles.servicePageFirstSalePointContainer} id="Site-Visits">
-            <div className={styles.servicePageFirstPointImgWrapper}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/siteVisit.avif"
-                alt="Inframantra Site Visit"
-              />
-              <div className={styles.servicePageFirstPointImgBgrd} />
-            </div>
-            <div className={styles.servicePageFirstPointDescriptionWrapper}>
-              <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-                <img
-                  className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/siteVisits.svg"
-                  alt="siteVisit"
-                />
-                <h4>SITE VISIT</h4>
-              </div>
-              <div className={styles.servicePageFirstPointDescriptionContentWrapper}>
-                <p>
-                  Explore your dream home with our property experts and understand every detail like
-                  surroundings, locality, and all the amenities of the project.
-                </p>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className={styles.servicePageFirstSalePointContainer} id="Site-Visits">
-            <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-              <img
-                className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/siteVisits.svg"
-                alt="siteVisit"
-              />
-              <h4>SITE VISIT</h4>
-            </div>
-            <div className={styles.servicePageFirstPointImgWrapper}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/siteVisit.avif"
-                alt="Inframantra Site Visit"
-              />
-              <div className={styles.servicePageFirstPointImgBgrd} />
-            </div>
-            <div className={styles.servicePageFirstPointDescriptionContentWrapper}>
-              <p>
-                Explore your dream home with our property experts and understand every detail like
-                surroundings, locality and all the amenities of the project.
-              </p>
-            </div>
-          </div>
-        )}
+      <div className={styles.srvPageWrapper}>
+        {/* ================= OFFICIAL BRANDING BANNER (SAME AS ABOUT US) ================= */}
+        <div className={styles.srvBrandingBannerContainer}>
+          <BrandingBanner className={styles.srvBrandingBannerImg} />
+        </div>
 
-        {isDesktop ? (
-          <>
-            <div className={styles.servicePageFirstSalePointContainer} id="Consultancy">
-              <div
-                className={`${styles.servicePageFirstPointDescriptionWrapper} ${styles.servicePageFirstPointDescriptionWrapperSecondSectionNew}`}
-              >
-                <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-                  <img
-                    className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/consultancy.svg"
-                    alt="siteVisit"
-                  />
-                  <h4>CONSULTANCY</h4>
-                </div>
-                <div className={styles.servicePageFirstPointDescriptionContentWrapper}>
-                  <p>
-                    Get valuable insights and personalised advice from our real estate consultants,
-                    who will help you out in exploring the best options, and finalise your dream
-                    home.
-                  </p>
-                </div>
-              </div>
-              <div
-                className={`${styles.servicePageFirstPointImgWrapper} ${styles.servicePageFirstPointImgWrapperSecondSectionNew}`}
-              >
-                <img
-                  className={styles.servicePageFirstPointImg}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/consultancy.avif"
-                  alt="Inframantra Consultancy"
-                />
-                <div
-                  className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdSecondSectionNew}`}
-                />
-              </div>
-            </div>
-            <div className={styles.servicePageSecondSectionIconWrapper}>
-              <div className={styles.servicePageSecondSectionIconFlexContainer}>
-                <div className={styles.servicePageSecondSectionIconFlex}>
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Market%20analysis%20and%20insights.svg"
-                    alt="Market Analysis And Insights"
-                  />
-                  <p> Market Analysis And Insights </p>
-                </div>
-                <div></div>
-              </div>
-              <div className={styles.servicePageSecondSectionIconFlexContainer}>
-                <div></div>
-                <div className={styles.servicePageSecondSectionIconFlex}>
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Assistance%20with%20legal%20and%20regulatory%20requirements.svg"
-                    alt="Market Analysis And Insights"
-                  />
-                  <p> Assistance with Legal and Regulatory Requirements</p>
-                </div>
-              </div>
-              <div className={styles.servicePageSecondSectionIconFlexContainer}>
-                <div className={styles.servicePageSecondSectionIconFlex}>
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Investment%20optimization%20strategies.svg"
-                    alt="Market Analysis And Insights"
-                  />
-                  <p> Investment Optimization Strategies</p>
-                </div>
-                <div></div>
-              </div>
-              <div className={styles.servicePageSecondSectionIconFlexContainer}>
-                <div></div>
-                <div className={styles.servicePageSecondSectionIconFlex}>
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Personalized%20real%20estate%20advice.svg"
-                    alt="Market Analysis And Insights"
-                  />
-                  <p> Personalized Real Estate Advice </p>
-                </div>
-              </div>
-              <div className={styles.servicePageSecondSectionIconFlexContainer}>
-                <div className="servicePageSecondSectionIconFlex">
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Customized%20solutions%20for%20buying,%20selling,%20or%20leasing%20properties.svg"
-                    alt="Market Analysis And Insights"
-                  />
-                  <p>Customized Solutions for Buying, Selling, or Leasing Properties</p>
-                </div>
-                <div></div>
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className={styles.servicePageFirstSalePointContainer} id="Consultancy">
-            <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-              <img
-                className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/consultancy.svg"
-                alt="consultancy"
-              />
-              <h4>CONSULTANCY</h4>
-            </div>
-            <div className={styles.servicePageFirstPointImgWrapper}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/consultancy.avif"
-                alt="Inframantra Consultancy"
-              />
-              <div
-                className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdRight}`}
-              />
-            </div>
-            <div className={styles.servicePageFirstPointDescriptionContentWrapper}>
-              <p>
-                Get valuable insights and personalised advice from our real estate consultants, who
-                will help you out in exploring the best options, and finalise your dream home.
-              </p>
-            </div>
-            <div className={styles.servicePageSecondPointIconsContainer}>
-              <div className={styles.servicePageSecondPointIconsColumnFlexContainer}>
-                <div
-                  className={`${styles.servicePageSecondPointIconFlex} ${styles.iconContentFlexStart}`}
-                >
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Market%20analysis%20and%20insights.svg"
-                    alt="Market Analysis And Insights"
-                    className={styles.servicePageSecondPointIconStyles}
-                  />
-                  <p
-                    style={{
-                      marginLeft: isDesktop ? "15px" : "10px",
-                      fontSize: isDesktop ? "auto" : "13px",
-                    }}
-                  >
-                    Market Analysis And Insights
-                  </p>
-                </div>
-                <div
-                  className={`${styles.servicePageSecondPointIconFlex} ${styles.iconContentFlexEnd} `}
-                >
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Assistance%20with%20legal%20and%20regulatory%20requirements.svg"
-                    alt="Market Analysis And Insights"
-                    className={styles.servicePageSecondPointIconStyles}
-                    style={{ marginLeft: "30%" }}
-                  />
-                  <p
-                    style={{
-                      marginLeft: isDesktop ? "15px" : "10px",
-                      fontSize: isDesktop ? "auto" : "13px",
-                    }}
-                  >
-                    Assistance with Legal and Regulatory Requirements
-                  </p>
-                </div>
-                <div className="servicePageSecondPointIconFlex iconContentFlexStart">
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Investment%20optimization%20strategies.svg"
-                    alt="Market Analysis And Insights"
-                    className={styles.servicePageSecondPointIconStyles}
-                  />
-                  <p
-                    style={{
-                      marginLeft: isDesktop ? "15px" : "10px",
-                      fontSize: isDesktop ? "auto" : "13px",
-                    }}
-                  >
-                    Investment Optimization Strategies
-                  </p>
-                </div>
-                <div
-                  className={`${styles.servicePageSecondPointIconFlex} ${styles.iconContentFlexEnd}`}
-                >
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Personalized%20real%20estate%20advice.svg"
-                    alt="Market Analysis And Insights"
-                    className={styles.servicePageSecondPointIconStyles}
-                  />
-                  <p
-                    style={{
-                      marginLeft: isDesktop ? "15px" : "10px",
-                      fontSize: isDesktop ? "auto" : "13px",
-                    }}
-                  >
-                    Personalized Real Estate Advice
-                  </p>
-                </div>
-                <div
-                  className={`${styles.servicePageSecondPointIconFlex} ${styles.iconContentFlexStart}`}
-                >
-                  <img
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/Customized%20solutions%20for%20buying,%20selling,%20or%20leasing%20properties.svg"
-                    alt="Market Analysis And Insights"
-                    className={styles.servicePageSecondPointIconStyles}
-                  />
-                  <p
-                    style={{
-                      marginLeft: isDesktop ? "15px" : "10px",
-                      fontSize: isDesktop ? "auto" : "13px",
-                      width: "70%",
-                    }}
-                  >
-                    Customized Solutions for Buying, Selling, or Leasing Properties
-                  </p>
-                </div>
-              </div>
-            </div>
+        {/* ================= INTRO INFO SECTION (TEXT ONLY, NO IMAGE) ================= */}
+        <div className={styles.srvInfoContainer}>
+          <div>
+            <h1 className={styles.srvInfoTitle}>OUR SERVICES</h1>
           </div>
-        )}
+          <p className={styles.srvInfoText}>
+            INFRAMANTRA is a Real Estate Firm that helps to Build Value on Commercial and Residential
+            properties. We work with the top Builders in Gurgaon, Pune, and Noida.
+          </p>
 
-        {isDesktop ? (
-          <div className={styles.servicePageThirdSalePointContainer} id="Hand-Holding">
-            <div className={styles.servicePageThirdSalePointDescriptionHeaderFlex}>
-              <img
-                className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/handHolding.svg"
-                alt="hand holding"
-              />
-              <h2>Seamless Assistance</h2>
-            </div>
-            <p className={styles.servicePageThirdSalePointDescription}>
-              From home assistance to key handover, we ensure a seamless and a hassle-free
-              experience, letting you settle into your new home with ease.
-            </p>
-            <div className={styles.servicePageFirstSalePointContainer}>
-              <div className={styles.servicePageFirstPointImgWrapper}>
-                <img
-                  className={styles.servicePageFirstPointImg}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/paperWork.avif"
-                  alt="Inframantra Documentation"
-                />
-                <div className={styles.servicePageFirstPointImgBgrd} />
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionWrapper}>
-                <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                  <p className={styles.servicePageHandHoldingPointers}>01</p>
-                </div>
-                <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                  <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                    DOCUMENTATION
-                  </h4>
-                  <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                    Simplify your paperwork with our expert help, ensuring a smooth, hassle-free
-                    transaction at every step, so that you can experience efficiency and ease like
-                    never before.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className={styles.servicePageFirstSalePointContainer}>
-              <div className={styles.servicePageFirstPointImgWrapper}>
-                <img
-                  className={styles.servicePageFirstPointImg}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/developerCordination.avif"
-                  alt="Inframantra Developer coordination"
-                />
-                <div
-                  className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdRight}`}
-                />
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionWrapper}>
-                <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                  <p className={styles.servicePageHandHoldingPointers}>02</p>
-                </div>
-                <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                  <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                    DEVELOPER COORDINATION
-                  </h4>
-                  <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                    Easily connect with developers through our premium services, timely updates and
-                    smooth communication throughout your home-buying journey. We ensure a
-                    streamlined experience from start to finish!
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className={styles.servicePageFirstSalePointContainer}>
-              <div className={styles.servicePageFirstPointImgWrapper}>
-                <img
-                  className={styles.servicePageFirstPointImg}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/homeAssisstance.avif"
-                  alt="aHome Loan"
-                />
-                <div className={styles.servicePageFirstPointImgBgrd} />
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionWrapper}>
-                <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                  <p className={styles.servicePageHandHoldingPointers}>03</p>
-                </div>
-                <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                  <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                    HOME LOAN ASSISTANCE
-                  </h4>
-                  <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                    We offer various home loan solutions from top loan providers that are tailored
-                    to your needs, so that you can secure the best offers and terms for your home
-                    loan.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className={styles.servicePageFirstSalePointContainer}>
-              <div className={styles.servicePageFirstPointImgWrapper}>
-                <img
-                  className={styles.servicePageFirstPointImg}
-                  src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/keyHandOver.avif"
-                  alt="Key Hand Over"
-                />
-                <div
-                  className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdRight}`}
-                />
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionWrapper}>
-                <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                  <p className={styles.servicePageHandHoldingPointers}>04</p>
-                </div>
-                <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                  <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                    KEY HANDOVER
-                  </h4>
-                  <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                    Experience a smooth key handover, where each and every detail is managed to
-                    ensure a smooth and effortless move-in to your dream home.
-                  </p>
-                </div>
-              </div>
-            </div>
+          <div className={styles.srvInfoBadges}>
+            <span className={styles.srvBadgePill}>
+              <span className={styles.srvBadgeIcon}>★</span>
+              <strong>50+</strong> Developer Partners
+            </span>
+            <span className={styles.srvBadgePill}>
+              <span className={styles.srvBadgeIcon}>✔</span>
+              <strong>3,500+</strong> Happy Customers
+            </span>
+            <span className={styles.srvBadgePill}>100% RERA Approved</span>
+            <span className={styles.srvBadgePill}>Zero Advisory Brokerage</span>
           </div>
-        ) : (
-          <div
-            className={styles.servicePageFirstSalePointContainer}
-            style={{ marginTop: "25px" }}
-            id="Hand-Holding"
-          >
-            <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-              <img
-                className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/handHolding.svg"
-                alt="hand holding"
-              />
-              <h4>Seamless Assistance</h4>
-            </div>
-            <div className={styles.servicePageFirstPointDescriptionContentWrapper}>
-              <p style={{ marginBottom: "35px" }}>
-                From home assistance to key handover, we ensure a seamless and a hassle-free
-                experience, letting you settle into your new home with ease.
-              </p>
-            </div>
-            <div className={`${styles.servicePageFirstPointImgWrapper} ${styles.noBottomMargin}`}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/paperWork.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-              <div className={styles.servicePageFirstPointImgBgrd} />
-            </div>
-            <div className={styles.servicePageThirdPointDescriptionWrapper}>
-              <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                <p className={styles.servicePageHandHoldingPointers}>01</p>
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                  DOCUMENTATION
-                </h4>
-                <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                  Simplify your paperwork with our expert help, ensuring a smooth, hassle-free
-                  transaction at every step, so that you can experience efficiency and ease like
-                  never before.
-                </p>
-              </div>
-            </div>
-            <div className={`${styles.servicePageFirstPointImgWrapper} ${styles.noBottomMargin}`}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/developerCordination.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-              <div
-                className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdRight}`}
-              />
-            </div>
-            <div className={styles.servicePageThirdPointDescriptionWrapper}>
-              <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                <p className={styles.servicePageHandHoldingPointers}>02</p>
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                  DEVELOPER COORDINATION
-                </h4>
-                <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                  Easily connect with developers through our premium services, timely updates and
-                  smooth communication throughout your home-buying journey. We ensure a streamlined
-                  experience from start to finish!
-                </p>
-              </div>
-            </div>
-            <div className={`${styles.servicePageFirstPointImgWrapper} ${styles.noBottomMargin}`}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/homeAssisstance.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-              <div className={styles.servicePageFirstPointImgBgrd} />
-            </div>
-            <div className={styles.servicePageThirdPointDescriptionWrapper}>
-              <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                <p className={styles.servicePageHandHoldingPointers}>03</p>
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                  HOME LOAN ASSISTANCE
-                </h4>
-                <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                  We offer various home loan solutions from top loan providers that are tailored to
-                  your needs, so that you can secure the best offers and terms for your home loan.
-                </p>
-              </div>
-            </div>
-            <div className={`${styles.servicePageFirstPointImgWrapper} ${styles.noBottomMargin}`}>
-              <img
-                className={styles.servicePageFirstPointImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/keyHandOver.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-              <div
-                className={`${styles.servicePageFirstPointImgBgrd} ${styles.servicePageFirstPointImgBgrdRight}`}
-              />
-            </div>
-            <div className={styles.servicePageThirdPointDescriptionWrapper}>
-              <div className={styles.servicePageThirdPointDescriptionHeaderFlex}>
-                <p className={styles.servicePageHandHoldingPointers}>04</p>
-              </div>
-              <div className={styles.servicePageThirdPointDescriptionContentWrapper}>
-                <h4 className={styles.servicePageThirdPointDescriptionContentHeader}>
-                  KEY HANDOVER
-                </h4>
-                <p className={styles.servicePageThirdPointDescriptionContentHeaderData}>
-                  Experience a smooth key handover, where each and every detail is managed to ensure
-                  a smooth and effortless move-in to your dream home.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
+        </div>
 
-        {isDesktop ? (
-          <div className={styles.servicePageResaleContainer} id="Resale-Services">
-            <div className={styles.servicePageResaleDescriptionWrapper}>
-              <div className={styles.servicePageResaleDescriptionHeaderContainer}>
-                <div className={styles.servicePageResaleDescriptionHeaderContainerRight}>
-                  <img
-                    className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                    src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/resaleServices.svg"
-                    alt="resale service"
-                  />
-                </div>
-                <div className={styles.servicePageResaleDescriptionHeaderContainerLeft}>
-                  <h4>RESALE SERVICES</h4>
-                </div>
-              </div>
-              <p>
-                Unlock your property`s value with InfraMantra`s premium resale services offering
-                top-notch marketing, seamless negotiations, and full legal support. Sell faster and
-                smarter with us!
+        <div className={styles.srvContainer}>
+          {/* ================= SERVICES LIST (COMPACT CARDS, REAL IMAGES) ================= */}
+          <div className={styles.srvList}>
+            {SERVICES_DATA.map((srv, index) => {
+              const isEven = index % 2 === 1;
+              return (
+                <article
+                  key={srv.id}
+                  id={srv.id}
+                  className={`${styles.srvItem} ${isEven ? styles.srvItemReverse : ""}`}
+                >
+                  {/* Compact Media Box (Max 340px, Height 220px) */}
+                  <div className={styles.srvItemMedia}>
+                    <img
+                      className={styles.srvItemImg}
+                      src={srv.img}
+                      alt={srv.alt}
+                      width={640}
+                      height={400}
+                      loading="lazy"
+                    />
+                  </div>
+
+                  {/* Card Content with Original Text and Expanded Detail */}
+                  <div className={styles.srvItemContent}>
+                    <span className={styles.srvItemTag}>{srv.tag}</span>
+                    <h3 className={styles.srvItemTitle}>{srv.title}</h3>
+                    <p className={styles.srvItemDesc}>{srv.desc}</p>
+
+                    <ul className={styles.srvFeatureList}>
+                      {srv.features.map((feat, fIdx) => (
+                        <li key={fIdx} className={styles.srvFeatureItem}>
+                          <span className={styles.srvFeatureCheck}>✔</span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <Link href="/contact-us">
+                      <a className={styles.srvItemActionBtn}>
+                        Inquire About {srv.title} →
+                      </a>
+                    </Link>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* ================= CTA BANNER ================= */}
+          <section className={styles.srvCtaBanner}>
+            <div className={styles.srvCtaOverlay} />
+            <div className={styles.srvCtaContent}>
+              <span className={styles.srvCtaEyebrow}>Connect With Us</span>
+              <h2 className={styles.srvCtaTitle}>Ready to Find Your Dream Home?</h2>
+              <p className={styles.srvCtaText}>
+                Get valuable insights and personalised advice from our real estate consultants to finalise your dream home.
               </p>
-              <button
-                btnText="Contact Now"
-                width="250px"
-                otherStyles={{ fontSize: "20px", fontWeight: "700" }}
-                onClick={() => navigate("/contact-us")}
-              />
+              <Link href="/contact-us">
+                <a className={styles.srvCtaBtn}>Contact Now →</a>
+              </Link>
             </div>
-            <div className={styles.servicePageResaleImgWrapper}>
-              <img
-                className={styles.servicePageResaleImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/resale.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-            </div>
-          </div>
-        ) : (
-          <div className={styles.servicePageResaleContainer} id="Resale-Services">
-            <div className={styles.servicePageFirstPointDescriptionHeaderFlex}>
-              <img
-                className={styles.servicePageFirstPointDescriptionHeaderIcon}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/resaleServices.svg"
-                alt="resale service"
-              />
-              <h4>RESALE SERVICES</h4>
-            </div>
-            <div className={styles.servicePageResaleImgWrapper}>
-              <img
-                className={styles.servicePageResaleImg}
-                src="https://inframantra.blr1.cdn.digitaloceanspaces.com/servicesPage/resale.avif"
-                alt="aboutUsPageHeaderImg"
-              />
-            </div>
-            <p>
-              Unlock your property`s value with InfraMantra`s premium resale services offering
-              top-notch marketing, seamless negotiations, and full legal support. Sell faster and
-              smarter with us!
-            </p>
-            <button
-              btnText="Contact Now"
-              width="150px"
-              otherStyles={{ fontSize: "13px", fontWeight: "500" }}
-              onClick={() => navigate("/contact-us")}
-            />
-          </div>
-        )}
+          </section>
+        </div>
       </div>
     </Wrapper>
   );

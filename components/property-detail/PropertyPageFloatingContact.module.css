@@ -87,9 +87,9 @@
 .form-group-project .form-group-input input:not(:placeholder-shown) ~ label {
   top: -10px;
   left: 10px;
-  color: #333;
+  color: var(--theme-body, #333);
   font-size: 12px;
-  background: white;
+  background: var(--theme-surface, white);
   padding: 0 5px;
 }
 
@@ -183,7 +183,7 @@
   height: 20px;
   font-size: 14px;
   font-weight: 500;
-  color: #333;
+  color: var(--theme-body, #333);
   margin-top: 4px;
 }
 
@@ -207,9 +207,9 @@
 
 .imEnqForm {
   --imEnq-gold: #b8860b;
-  --imEnq-gold-strong: #9a6c14;
-  --imEnq-ink: #1c1f24;
-  --imEnq-muted: #6b7280;
+  --imEnq-gold-strong: var(--theme-accent-text, #9a6c14);
+  --imEnq-ink: var(--theme-ink, #1c1f24);
+  --imEnq-muted: var(--theme-muted, #6b7280);
   --imEnq-line: #d7dbe0;
 
   /* The close button is absolutely positioned; without this it anchors to whatever
@@ -259,7 +259,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #d9a23c;
+  color: var(--theme-accent-text, #d9a23c);
 }
 
 /* #e7b554 on white was ~1.9:1 and failed contrast. This darker gold reads at
@@ -298,7 +298,7 @@
   margin-bottom: 6px;
 }
 .imEnqLabel span {
-  color: #b3261e;
+  color: var(--theme-error, #b3261e);
   margin-left: 2px;
 }
 
@@ -310,7 +310,7 @@
   font-size: 15px;
   font-family: inherit;
   color: var(--imEnq-ink);
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid var(--imEnq-line);
   border-radius: 10px;
   outline: none;
@@ -344,7 +344,7 @@
   color: var(--imEnq-ink);
   border: 1px solid var(--imEnq-line) !important;
   border-radius: 10px !important;
-  background: #fff !important;
+  background: var(--theme-surface, #fff) !important;
   transition:
     border-color 0.15s ease,
     box-shadow 0.15s ease;
@@ -357,14 +357,14 @@
   border: 1px solid var(--imEnq-line) !important;
   border-right: 0 !important;
   border-radius: 10px 0 0 10px !important;
-  background: #fafbfc !important;
+  background: var(--theme-soft, #fafbfc) !important;
 }
 .imEnqPhone :global(.react-tel-input .selected-flag) {
   border-radius: 10px 0 0 10px !important;
 }
 .imEnqPhone :global(.react-tel-input .selected-flag:hover),
 .imEnqPhone :global(.react-tel-input .flag-dropdown.open) {
-  background: #f2f4f6 !important;
+  background: var(--theme-soft, #f2f4f6) !important;
 }
 
 .imEnqGroupLabel {
@@ -390,7 +390,7 @@
   padding: 9px 15px;
   border: 1px solid var(--imEnq-line);
   border-radius: 999px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   font-size: 14px;
   font-weight: 600;
   color: var(--imEnq-ink);
@@ -403,7 +403,7 @@
 }
 .imEnqChip:hover {
   border-color: #b9c0c8;
-  background: #fafbfc;
+  background: var(--theme-soft, #fafbfc);
 }
 .imEnqChip input {
   position: absolute;
@@ -496,8 +496,8 @@
      edge; the glyph itself was always fine at 6.75:1. */
   border: 1px solid #e3e6ea;
   border-radius: 50%;
-  background: #f3f4f6;
-  color: #374151;
+  background: var(--theme-soft, #f3f4f6);
+  color: var(--theme-body, #374151);
   font-size: 21px;
   line-height: 1;
   cursor: pointer;
@@ -507,7 +507,7 @@
 }
 .imEnqClose:hover {
   background: rgba(0, 0, 0, 0.1);
-  color: #111;
+  color: var(--theme-ink, #111);
 }
 .imEnqClose:focus-visible {
   outline: 3px solid rgba(184, 134, 11, 0.45);
@@ -570,7 +570,7 @@
   margin: -4px -2px 0;
   border-radius: 12px 12px 0 0;
   overflow: hidden;
-  background: linear-gradient(180deg, #fdf6e8 0%, #f8e9cd 100%);
+  background: linear-gradient(180deg, var(--theme-surface, #fdf6e8) 0%, var(--theme-soft, #f8e9cd) 100%);
   display: flex;
   justify-content: center;
   align-items: flex-end;
@@ -602,7 +602,7 @@
   margin: 2px 0 4px;
   font-size: 12.5px;
   line-height: 1.5;
-  color: #4b5563;
+  color: var(--theme-body, #4b5563);
   cursor: pointer;
 }
 

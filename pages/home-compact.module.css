@@ -61,3 +61,137 @@
     left: -30px;
   }
 }
+
+/* Onyx & Gold uses its own homepage composition and component surfaces. */
+:global(:root[data-theme="onyx"]) .compactHome {
+  --theme-page: #0b0b0b;
+  --theme-dark-deep: #0b0b0b;
+  --theme-soft: #1d1913;
+  --color-surface: #151412;
+  --color-border: #52432a;
+  --onyx-heading: Georgia, "Times New Roman", serif;
+  background: var(--theme-page);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.bsScene),
+:global([data-theme="onyx"]) .compactHome :global(.premiumPicksContainer) {
+  background: var(--theme-page);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.bsTitle),
+:global([data-theme="onyx"]) .compactHome :global(.shrtHeading),
+:global([data-theme="onyx"]) .compactHome :global(.localityMainTitle),
+:global([data-theme="onyx"]) .compactHome :global(.igTitle),
+:global([data-theme="onyx"]) .compactHome :global(.rwHeading),
+:global([data-theme="onyx"]) .compactHome :global(.ctaTitle) {
+  font-family: var(--onyx-heading);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.bsTitle span) {
+  font-family: inherit;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.bsTitle .bsWordText) {
+  background: none;
+  color: var(--color-gold-light);
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.bsPartners) {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.searchOptionsFlexContainer .inputWrapper),
+:global([data-theme="onyx"]) .compactHome :global(.compactBar) {
+  border: 2px solid #bc944f;
+  border-radius: 14px;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.searchOptionsFlexContainer .inputWrapper:focus-within),
+:global([data-theme="onyx"]) .compactHome :global(.compactBar:focus-within) {
+  border-color: var(--color-gold-light);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.shrtHead),
+:global([data-theme="onyx"]) .compactHome :global(.igHeader),
+:global([data-theme="onyx"]) .compactHome :global(.ctaHeader) {
+  padding-top: 14px;
+  border-top: 1px solid var(--color-border);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.shrtHeading),
+:global([data-theme="onyx"]) .compactHome :global(.igTitle),
+:global([data-theme="onyx"]) .compactHome :global(.ctaTitle) {
+  font-size: clamp(26px, 3.1vw, 42px);
+  line-height: 1.1;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.cityTab),
+:global([data-theme="onyx"]) .compactHome :global(.shrtChip),
+:global([data-theme="onyx"]) .compactHome :global(.sharedSearchButton) {
+  border-radius: 8px;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.serviceCard:nth-child(n)) {
+  background: linear-gradient(145deg, #211b12, #151412 68%) !important;
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-gold);
+  color: var(--color-ink);
+  box-shadow: none;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.serviceCard:nth-child(n) .serviceCardDescription) {
+  color: var(--color-body);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.serviceCardTitle) {
+  font-family: var(--onyx-heading);
+  font-size: clamp(19px, 1.65vw, 24px);
+  font-weight: 400;
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.serviceCardIconWrapper) {
+  color: var(--color-gold-light);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.statisticalInsightsSectionWrapper) {
+  background: #15120e;
+  border-block: 1px solid var(--color-border);
+}
+
+:global([data-theme="onyx"]) .compactHome :global(.statisticalInsightsContainer .statIcon) {
+  background: #2b2114;
+  color: var(--color-gold-light);
+  border-color: var(--color-border);
+}
+
+@media (min-width: 1181px) {
+  :global([data-theme="onyx"]) .compactHome :global(.bsScene .bsPhoto) {
+    width: 66%;
+    left: auto;
+    object-position: right center;
+  }
+
+  :global([data-theme="onyx"]) .compactHome :global(.bsScene)::after {
+    background: linear-gradient(90deg, #0b0b0b 34%, rgba(11, 11, 11, 0.94) 36%, transparent 60%);
+  }
+
+  :global([data-theme="onyx"]) .compactHome :global(.bsDeskCopy .bsTitle) {
+    font-size: clamp(48px, 4.3vw, 72px);
+    line-height: 0.98;
+  }
+}
+
+@media (max-width: 1180px) {
+  :global([data-theme="onyx"]) .compactHome :global(.hp.bsPoster) {
+    inset-inline: 0;
+    padding-inline: 20px;
+    background: #0b0b0b;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+  }
+}

@@ -58,7 +58,7 @@
   z-index: 3;
   transition: all 0.3s ease;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   padding: 0;
 }
 
@@ -136,7 +136,7 @@
 /* Caption BELOW image */
 
 .bottomCaptionWrap {
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   padding: 18px 22px;
   border-left: 3px solid #e4cf94;
   box-shadow:
@@ -146,7 +146,7 @@
 
 .bottomCaption {
   margin: 0;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-size: 16px;
   line-height: 1.7;
   font-style: italic;

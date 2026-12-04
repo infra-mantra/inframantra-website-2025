@@ -84,8 +84,6 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
     router.push("/property-listing/search/property-in-india");
   };
 
-  const propertyTabStyle = router.pathname.includes("property") ? { color: "#e7b554" } : {};
-
   // Home page: the bar is its OWN band above the banner (dark, brand-navy), not
   // laid over the photo — the banner image starts below it, so nothing covers
   // the towers. It stays pinned while the page scrolls, turning light once past
@@ -102,16 +100,20 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [homeGlass, isMobile]);
   const lightGlass = homeGlass && !isMobile && deskScrolled;
+  const logoOnSurface = lightGlass || pageBgd;
   // Laid OVER the banner photo: fully transparent (no blur, no tint), with only
   // a soft dark shade at the very top so the white logo/menu stay readable.
   const glassStyle = {
     background: "linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%)",
   };
   // phones, once scrolled past the banner: a solid dark bar so the menu stays readable
-  const mobileScrolledStyle = { background: "rgba(14, 14, 18, 0.94)" };
+  const mobileScrolledStyle = { background: "var(--theme-dark, rgba(14, 14, 18, 0.94))" };
   // over the photo: white text/logo; once scrolled past the hero on desktop the
   // bar turns light, so it flips to dark
-  const textColor = lightGlass ? "#141414" : homeGlass ? "white" : pageBgd ? "black" : "white";
+  const textColor = logoOnSurface ? "var(--theme-ink, #141414)" : "white";
+  const navAccent = logoOnSurface
+    ? "var(--theme-accent-text, #76521b)"
+    : "var(--color-gold-light)";
 
   const navBarStyles = {
     position: isMobile ? "fixed" : "relative",
@@ -121,7 +123,8 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
     // home keeps the dark glass band at every scroll position; other pages keep
     // the old transparent -> white behaviour. The spread must come AFTER this
     // line or `backgroundColor` wins and the band goes transparent.
-    backgroundColor: isMobile ? (scrolledPast90vh ? "white" : "transparent") : "transparent",
+    backgroundColor:
+      isMobile && scrolledPast90vh ? "var(--theme-surface, white)" : "transparent",
     ...(homeGlass && isMobile
       ? {
           ...(scrolledPast90vh ? mobileScrolledStyle : glassStyle),
@@ -186,10 +189,10 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
                 left: 0,
                 zIndex: 1000,
                 transition: "background 0.3s ease, box-shadow 0.3s ease",
-                ...(homeGlass ? glassStyle : {}),
+                ...(homeGlass ? glassStyle : { background: "var(--theme-surface, white)" }),
                 ...(lightGlass
                   ? {
-                      background: "rgba(255, 255, 255, 0.86)",
+                      background: "var(--theme-surface, rgba(255, 255, 255, 0.86))",
                       borderBottom: "1px solid rgba(17, 17, 17, 0.06)",
                       boxShadow: "0 6px 22px rgba(17, 17, 17, 0.08)",
                     }
@@ -204,10 +207,7 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
               className="navBarTabs"
               onClick={handlePropertiesClick}
               id="property-listing-tab"
-              style={{
-                ...propertyTabStyle,
-                color: propertyTabStyle.color || textColor,
-              }}
+              style={{ color: router.pathname.includes("property") ? navAccent : textColor }}
             >
               Properties
             </p>
@@ -234,16 +234,10 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
         {/* Center Logo — self-hosted, pre-compressed (6-7 KB vs ~50 KB), with an
           explicit aspect ratio so it reserves space and doesn't cause CLS. */}
         <img
-          className="navBarLogo"
+          className={logoOnSurface ? "navBarLogo navLogoOnSurface" : "navBarLogo"}
           width={310}
           height={62}
-          src={
-            lightGlass ||
-            (!homeGlass && isMobile && (scrolledPast90vh || pageBgd)) ||
-            (!isMobile && pageBgd)
-              ? "/logos/nav-black.webp"
-              : "/logos/nav-white.webp"
-          }
+          src={logoOnSurface ? "/logos/nav-black-compact.webp" : "/logos/nav-white-compact.webp"}
           style={{
             marginBottom: !pageBgd ? "12px" : undefined,
             cursor: "pointer",
@@ -275,23 +269,21 @@ function NavigationBar({ pageBgd, onlyLogo = false, logoUrl }) {
             })}
 
           {/* ♥ Shortlist: right-most, opens the liked properties (count badge when any) */}
-          {
-            <Link href="/shortlist" passHref legacyBehavior>
-              <a
-                className="navBarShortlist"
-                aria-label={`Shortlist${likedCount ? ` (${likedCount} saved)` : ""}`}
-                title="Your shortlist"
-                style={{ color: textColor }}
-              >
-                {likedCount ? (
-                  <MdFavorite aria-hidden="true" />
-                ) : (
-                  <MdFavoriteBorder aria-hidden="true" />
-                )}
-                {likedCount > 0 && <span className="navBarShortlistCount">{likedCount}</span>}
-              </a>
-            </Link>
-          }
+          <Link href="/shortlist" passHref legacyBehavior>
+            <a
+              className="navBarShortlist"
+              aria-label={`Shortlist${likedCount ? ` (${likedCount} saved)` : ""}`}
+              title="Your shortlist"
+              style={{ color: textColor }}
+            >
+              {likedCount ? (
+                <MdFavorite aria-hidden="true" />
+              ) : (
+                <MdFavoriteBorder aria-hidden="true" />
+              )}
+              {likedCount > 0 && <span className="navBarShortlistCount">{likedCount}</span>}
+            </a>
+          </Link>
         </div>
       </div>
     );

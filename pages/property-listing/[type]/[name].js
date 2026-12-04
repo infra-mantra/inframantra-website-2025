@@ -342,6 +342,7 @@ const PropertyListingPage = ({
   const [backdropOpen, setBackdropOpen] = useState(false);
   const [detailsProp, setDetailsProp] = useState(null); // card "Read more" dialog
   const [selectedPropertyName, setSelectedPropertyName] = useState("");
+  const [selectedProperty, setSelectedProperty] = useState(null);
   // filters + sort + page now drive backend fetches (no client-side filtering/slicing)
   const [filters, setFilters] = useState({
     status: [],
@@ -455,10 +456,21 @@ const PropertyListingPage = ({
   const handleClose = () => {
     setBackdropOpen(false);
     setSelectedPropertyName("");
+    setSelectedProperty(null);
   };
 
-  const handleOpen = (name) => {
-    setSelectedPropertyName(name);
+  const handleOpen = (item) => {
+    if (item && typeof item === "object") {
+      setSelectedProperty(item);
+      setSelectedPropertyName(item.name || "");
+    } else if (typeof item === "string" && item.trim()) {
+      const found = propertyData?.find((p) => p.name === item);
+      setSelectedProperty(found || { name: item });
+      setSelectedPropertyName(item);
+    } else {
+      setSelectedProperty(null);
+      setSelectedPropertyName("");
+    }
     setBackdropOpen(true);
   };
 
@@ -1291,7 +1303,12 @@ const PropertyListingPage = ({
 
       {/* BACKDROP ALWAYS OUTSIDE */}
       <CustomBackdrop open={backdropOpen} onClose={handleClose}>
-        <PropertyPageFloatingContact name={selectedPropertyName} />
+        <PropertyPageFloatingContact
+          name={selectedProperty?.name || selectedPropertyName}
+          configuration={selectedProperty?.configuration}
+          propertyType={selectedProperty?.unitType || selectedProperty?.propertyType}
+          onClose={handleClose}
+        />
       </CustomBackdrop>
     </Wrapper>
   );

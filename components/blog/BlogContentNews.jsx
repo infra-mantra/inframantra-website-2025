@@ -1,11 +1,10 @@
+import he from "he";
 import Section from "../shared/Section.jsx";
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import Ajax from "../lib/ajax.js";
-import { useRouter } from "next/router";
 import styles from "./BlogContentNews.module.css";
 import HomePageCta from "../shared/forms/CTANEW.jsx";
-import { submitEnquiry } from "../lib/FormApi.jsx";
+import useMediaQuery from "../../utils/useMediaQuery.js";
 import SubmitEnquiry from "../lib/FormApi.jsx"; // 👈 Make sure this exports component
 
 /* ==============================
@@ -28,10 +27,8 @@ const insertFormByMarker = (html) => {
 };
 
 export default function BlogContent({ detailContent, popular, recent, data, name, slug }) {
-  const router = useRouter();
 
-  const [isDesktop, setIsDesktop] = useState(false);
-  const [blogtype, setBlogType] = useState(null);
+  const isDesktop = useMediaQuery(768);
   const [popForm, setPopForm] = useState(false);
 
   const onClickOff = (val) => setPopForm(val);
@@ -41,88 +38,34 @@ export default function BlogContent({ detailContent, popular, recent, data, name
   ============================== */
 
   useEffect(() => {
-    window.submitEnquiryForm = (values) => submitEnquiry(values, router, slug);
 
     window.handleform = () => setPopForm(true);
 
     return () => {
       delete window.handleform;
-      delete window.submitEnquiryForm;
     };
-  }, [router, slug]);
-
-  /* ==============================
-     Resize
-  ============================== */
-
-  useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 768);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
-  /* ==============================
-     Fetch Blog Type
-  ============================== */
-
-  useEffect(() => {
-    const fetchBlogType = async () => {
-      const getData = await Ajax({
-        url: `/blog/blogType/`,
-        loader: true,
-      });
-      setBlogType(getData?.data?.result);
-    };
-
-    fetchBlogType();
   }, []);
 
   /* ==============================
      TOC Generator
   ============================== */
 
-  const generateTOC = (content = "") => {
-    const headings = content.match(/<h[2-3][^>]*>(.*?)<\/h[2-3]>/g);
-    if (!headings) return [];
-
-    return headings.map((heading, index) => {
-      const rawText = heading.replace(/<[^>]*>/g, "");
-      const id = rawText
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-
-      return (
-        <li key={index}>
-          <a href={`#${id}`}>{rawText}</a>
-        </li>
-      );
-    });
-  };
-
-  const addHeadingIDs = (content = "") => {
-    return content.replace(/<h([2-3])>(.*?)<\/h\1>/g, (match, level, text) => {
-      const cleanText = text.replace(/<[^>]*>/g, "");
-      const id = cleanText
-        .toLowerCase()
-        .trim()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
-
-      return `<h${level} id="${id}">${text}</h${level}>`;
-    });
-  };
-
-  /* ==============================
-     Prepare Blog Content
-  ============================== */
-
-  const htmlWithIDs = addHeadingIDs(detailContent?.description || "");
+  const headings = [];
+  const ids = new Set();
+  const htmlWithIDs = (detailContent?.description || "").replace(
+    /<h([23])([^>]*)>([\s\S]*?)<\/h\1>/gi,
+    (_, level, attributes, body) => {
+      const title = he.decode(body.replace(/<[^>]*>/g, "")).trim();
+      const base = title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      const existingId = attributes.match(/\sid=(?:"([^"]+)"|'([^']+)')/i);
+      let id = existingId?.[1] || existingId?.[2] || base;
+      for (let suffix = 2; ids.has(id); suffix++) id = `${base}-${suffix}`;
+      ids.add(id);
+      if (title) headings.push({ id, title });
+      const remaining = attributes.replace(/\s+id\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "");
+      return `<h${level}${remaining} id="${he.encode(id)}">${body}</h${level}>`;
+    }
+  );
 
   const { before: contentBeforeCTA, after: contentAfterCTA } = insertFormByMarker(htmlWithIDs);
 
@@ -135,10 +78,14 @@ export default function BlogContent({ detailContent, popular, recent, data, name
       <div className={styles.blogContentWrap}>
         <div className={styles.flexLayout}>
           {/* ================= TOC ================= */}
-          <div className={styles.toc}>
-            <h1>Table of Contents</h1>
-            <ul>{generateTOC(detailContent?.description)}</ul>
-          </div>
+          {headings.length > 0 && (
+            <aside className={styles.toc}>
+              <h2>Table of Contents</h2>
+              <ul>{headings.map(({ id, title }) => (
+                <li key={id}><a href={`#${encodeURIComponent(id)}`}>{title}</a></li>
+              ))}</ul>
+            </aside>
+          )}
 
           {/* ================= BLOG CONTENT ================= */}
           <div className={styles.textWrap}>

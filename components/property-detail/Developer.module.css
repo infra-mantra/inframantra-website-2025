@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0 0 auto 0;
   height: 3px;
-  background: linear-gradient(90deg, #e7b554, rgba(231, 181, 84, 0.15));
+  background: linear-gradient(90deg, var(--theme-accent, #e7b554), rgba(231, 181, 84, 0.15));
 }
 
 /* ---------- Header: logo + name ---------- */
@@ -46,7 +46,7 @@
   box-sizing: border-box;
   border: 1px solid #f1e3bf;
   border-radius: 14px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
 

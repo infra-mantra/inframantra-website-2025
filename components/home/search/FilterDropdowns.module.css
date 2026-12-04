@@ -250,7 +250,7 @@
   width: 18px;
   height: 16px;
   padding: 0;
-  background: linear-gradient(90deg, #eee 25%, #f7f7f7 50%, #eee 75%) 0 0 / 200% 100%;
+  background: linear-gradient(90deg, #eee 25%, var(--theme-soft, #f7f7f7) 50%, #eee 75%) 0 0 / 200% 100%;
   animation: countShimmer 1s linear infinite;
 }
 

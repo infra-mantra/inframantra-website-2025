@@ -86,7 +86,7 @@
 .psf-textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--theme-border, #ddd);
   border-radius: 8px;
   font-size: 14px;
   box-sizing: border-box;
@@ -188,4 +188,9 @@
     height: min(560px, 80vh);
     object-fit: cover;
   }
+}
+
+/* The gallery follows its slide height instead of stretching to the form. */
+@media (min-width: 769px) {
+  .gallery-with-form .gallery-wrapper { align-self: flex-start; }
 }

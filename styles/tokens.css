@@ -18,14 +18,14 @@
   --fw-light: 300; /* paragraphs: Lexend reads heavy at 400 */
   --fw-regular: 400;
   --fw-medium: 500;
-  --fw-semibold: 600; /* section headings */
+  --fw-semibold: 500; /* section headings */
   --fw-bold: 700;
 
   /* ---- Font sizes ----
      clamp(min, fluid, max): shrinks smoothly on phones, caps on desktop,
      so we do not need a media query per heading. */
   --fs-h1: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem); /* 28px -> 40px  page title */
-  --fs-h2: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem); /* 20px -> 24px  section title */
+  --fs-h2: clamp(18px, 1.25vw, 20px); /* property-page section title scale */
   --fs-h3: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); /* 17px -> 20px  card / sub-section title */
   --fs-h4: 1rem; /* 16px  small heading / label */
   --fs-subtitle: 0.875rem; /* 14px  line under a section title */
@@ -54,10 +54,12 @@
 
   /* ---- Brand colours ---- */
   --color-gold: #e7b554; /* main brand gold: buttons, borders, icons */
-  --color-gold-dark: #d9a23c; /* gold TEXT on white (readable), accent span in titles */
-  --color-gold-light: #f0c76c; /* hover / gradients / gold on dark backgrounds */
+  --color-gold-dark: #d9a23c; /* gold text on white and title accents */
+  --color-gold-light: #f0c76c; /* hover and gradient highlight */
   --color-ink: #1a1a1a; /* headings and strong text */
   --color-ink-muted: #707070; /* subtitles and secondary body text */
   --color-body: #3f3f46; /* paragraph text, softer than ink */
-  --color-surface: #ffffff; /* page / card background */
+  --color-surface: #ffffff; /* page and card background */
+  --color-luxury: #183c34; /* deep evergreen for selective contrast accents */
+  --color-border: #e8e1d4; /* warm neutral divider and card border */
 }

@@ -14,20 +14,20 @@
   /* Matches .localityContentWrapper in the section directly above (padding: 0 6%).
      A centred max-width box does not line up with a percentage-padded one, so the
      heading sat further left than "Discover Properties in Other Cities". */
-  padding: 28px 6% 8px;
+  padding: 16px 6% 32px;
 }
 
 /* ------------------------------------------------------------- section header */
 
 .shrtHead {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .shrtHeading {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
   color: var(--color-ink);
@@ -44,7 +44,7 @@
   flex-wrap: wrap;
   /* Same 16px as .cityTabs in PremiumPicks, directly above this section. */
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 20px;
 }
 
 .shrtChip {
@@ -88,7 +88,7 @@
 .shrtChip.shrtChipOn {
   background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold-dark));
   border-color: var(--color-gold);
-  color: #ffffff;
+  color: var(--theme-on-accent, #ffffff);
   font-weight: 600;
   box-shadow: 0 3px 10px rgba(220, 170, 76, 0.35);
 }
@@ -98,7 +98,7 @@
   min-width: 20px;
   padding: 1px 6px;
   border-radius: 999px;
-  background: #f4efe6;
+  background: var(--theme-soft, #f4efe6);
   font-size: 11px;
   font-weight: var(--fw-semibold);
   color: var(--color-ink-muted);
@@ -106,7 +106,7 @@
 
 .shrtChipOn .shrtCount {
   background: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  color: var(--theme-on-accent, #ffffff);
 }
 
 .shrtChip:focus-visible {
@@ -172,7 +172,7 @@
   margin-top: -21px;
   border-radius: 50%;
   border: 1.5px solid var(--color-gold);
-  background: rgba(255, 255, 255, 0.85);
+  background: var(--theme-surface, rgba(255, 255, 255, 0.85));
   backdrop-filter: blur(6px);
   box-shadow: 0 6px 18px rgba(26, 26, 26, 0.12);
   cursor: pointer;
@@ -211,7 +211,7 @@
 
 .shrtArrow:hover {
   transform: scale(1.08);
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
 }
 
 .shrtArrow:focus-visible {
@@ -467,7 +467,7 @@
 
        The bottom was 4px, so the next section started almost against the card
        row — on a phone the strip read as part of whatever followed it. */
-    padding: 26px 0 26px 16px;
+    padding: 14px 0 24px 16px;
   }
 
   .shrtCard {
@@ -476,7 +476,7 @@
 
   /* Home rail on phones: about 1.6 cards visible; swipe instead of arrows */
   .shrtRail .shrtCard {
-    width: min(calc((100vw - 16px - 12px) / 1.6), 230px);
+    width: min(42vw, 150px);
   }
 
   .shrtArrow {
@@ -532,4 +532,27 @@
   .shrtCard:hover .shrtPlay {
     transform: none;
   }
+}
+
+@media (max-width: 768px) {
+  .shrtSection { padding-top: 12px; padding-bottom: 16px; }
+  .shrtChip { padding: 8px 14px; font-size: 12px; }
+  .shrtChips { gap: 8px; }
+}
+
+/* Reserve room for desktop navigation outside the video thumbnails. */
+@media (min-width: 769px) {
+  .shrtRail { padding-inline: 48px; }
+  .shrtArrowPrev { left: 0; }
+  .shrtArrowNext { right: 0; }
+}
+
+@media (min-width: 769px) {
+  .shrtSection { padding-bottom: 12px; }
+  .shrtRow { padding-bottom: 4px; }
+}
+
+@media (min-width: 769px) {
+  .shrtSection { width: min(100% - 32px, 1280px); box-sizing: border-box; margin-inline: auto; padding-left: 48px; padding-right: 48px; }
+  .shrtArrow { width: 44px; height: 44px; margin-top: -22px; }
 }

@@ -1,4 +1,6 @@
-const API_BASE_URL = "https://apitest.inframantra.com/api/v1/property/citywise/";
+const API_BASE_URL = process.env.apiUrl1
+  ? `${process.env.apiUrl1}/property/citywise/`
+  : "http://localhost:5001/api/v1/property/citywise/";
 
 export async function fetchCityProperties(city) {
   try {

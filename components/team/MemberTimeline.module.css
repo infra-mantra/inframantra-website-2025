@@ -1,14 +1,14 @@
 .secP {
-  padding: 60px 0;
+  padding: 72px 0;
 }
 .memberTimeline .tmlContainer .sectionHead {
-  width: 80%;
+  width: min(100% - 40px, 760px);
 }
 .tmlContainer .sectionHead {
-  padding: 0 100px;
+  padding: 0;
   max-width: 100%;
-  width: 460px;
-  margin: 0 auto 40px;
+  width: min(100% - 40px, 760px);
+  margin: 0 auto 48px;
 }
 .textCenter {
   text-align: center;
@@ -20,43 +20,49 @@
   color: #313131;
 }
 .sectionHead h2 {
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
   text-align: center;
-  color: #333;
-  margin-bottom: 2rem;
-  line-height: 38.73px;
+  color: var(--theme-body, #333);
+  margin-bottom: 12px;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
   padding: 0;
 }
 .textCenter h2 {
   width: 90%;
 }
 .sectionHead p {
-  font-size: 1rem;
-  color: #666;
-  font-weight: 400;
-  line-height: 24px;
+  font-size: 0.95rem;
+  color: var(--theme-muted, #666);
+  font-weight: 300;
+  line-height: 1.65;
 }
 .memberTimeline .timelineWithImg {
-  width: 1000px;
+  width: min(100% - 64px, 1280px);
   margin: auto;
   display: flex;
+  align-items: flex-start;
+  gap: 64px;
 }
 .memberTimeline .stickyImgWrap {
   position: sticky;
-  top: 40px;
-  width: calc(50% - 80px);
-  margin-right: 80px;
-  height: 300px;
-  border-radius: 10px;
+  top: 110px;
+  width: 46%;
+  flex: 0 0 46%;
+  margin-right: 0;
+  height: 380px;
+  border-radius: 18px;
   overflow: hidden;
+  background: #f1eee7;
+  box-shadow: 0 20px 50px rgba(20, 25, 35, .12);
 }
 .memberTimeline .stickyImgWrap .memTmlImg:first-child {
   clip-path: inset(0 0 0) !important;
 }
 .memberTimeline .memTmlImg {
   position: absolute;
-  height: 300px;
+  height: 100%;
   left: 0;
   top: 0;
   width: 100%;
@@ -69,10 +75,9 @@
   object-fit: cover;
 }
 .memberTimeline .timelineWrapper {
-  width: 50%;
-}
-.memberTimeline .timelineWrapper {
-  margin: auto;
+  width: 54%;
+  margin: 0;
+  padding-top: 8px;
 }
 .mainDot {
   background: var(--color-gold);
@@ -88,20 +93,23 @@
 .memberTimeline .timelineItem {
   color: #535353;
   margin-right: 0;
-  margin-left: auto;
+  margin-left: 0;
   text-align: left;
-  border-left: 2px solid #d9d9d9;
+  border-left: 1px solid #e5e1d9;
   border-right: 0;
   left: -1px;
   width: 100%;
-  height: 35vh;
+  min-height: 210px;
+  height: auto;
+  padding: 0 0 32px 32px;
 }
 .timelineItem {
   color: #fff;
   width: 50%;
   padding: 0 30px 30px;
   position: relative;
-  height: 35vh;
+  min-height: 210px;
+  height: auto;
 }
 .timelineItem .tmlContent {
   opacity: 0;
@@ -113,18 +121,18 @@
 }
 .memberTimeline .timelineItem .tmlDot {
   left: 0;
-  top: 0;
+  top: 8px;
   transform: translate(calc(-50% - 1px), -65%);
 }
 
 .memberTimeline .tmlDot {
   border: 2px solid var(--color-gold);
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
 }
 .tmlDot {
   position: absolute;
-  width: 30px;
-  height: 30px;
+  width: 20px;
+  height: 20px;
   border-radius: 100%;
   border: 2px solid #fff;
   background-color: #000;
@@ -132,8 +140,8 @@
 .timelineItem .tmlDot:after {
   content: "";
   display: block;
-  width: 20px;
-  height: 20px;
+  width: 10px;
+  height: 10px;
   background: var(--color-gold);
   border-radius: 50%;
   margin: 3px;
@@ -144,8 +152,11 @@
   opacity: 1;
 }
 .memberTimeline .timelineItem .tmlContent h3 {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 500 !important;
+  line-height: 1.3;
+  margin: 0 0 12px;
+  color: #20242b;
 }
 .timelineItem.active .tmlContent {
   opacity: 1;
@@ -164,7 +175,10 @@
   object-position: left;
 }
 .timelineItem .tmlContent p {
-  line-height: 24px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.65;
+  color: #606774;
 }
 @media screen and (max-width: 767px) {
   .textCenter {
@@ -179,59 +193,38 @@
     top: 0;
     transform: translate(calc(-50% + 1px), -65%);
   }
-  .timelineItem {
-    width: 90%;
-    height: 40vh;
-  }
-  .secP {
-    padding: 0;
-  }
+  .timelineItem { width: 100%; min-height: 0; height: auto; padding: 0 0 30px 28px; }
+  .secP { padding: 44px 0; }
   .sectionHead h2 {
-    font-size: 1.8rem;
+    font-size: 28px;
   }
   .main-dot {
     left: 12.5%;
   }
-  .timelineItem:nth-child(2n) {
-    border-left: 2px solid #fff;
-    border-right: 0;
-    text-align: left;
-    left: -1px;
-    margin-left: auto;
-  }
+  .timelineItem:nth-child(2n) { border-left: 1px solid #e5e1d9; border-right: 0; text-align: left; left: 0; margin-left: 0; }
 }
 @media only screen and (max-width: 900px) {
   .timelineItem .tmlContent p {
     font-size: 14px;
     line-height: 20px;
   }
-  .timelineItem .tmlContent h3 {
-    font-size: 24px;
-    margin-bottom: 0;
-  }
+  .timelineItem .tmlContent h3 { font-size: 18px; margin-bottom: 0; }
   .timelineItem .tmlContent .mobileTimeImage {
     position: relative;
-    height: 150px;
-    margin: 10px 0;
+    height: 190px;
+    margin: 14px 0;
+    border-radius: 12px;
+    overflow: hidden;
   }
-  .memberTimeline .timelineItem {
-    height: auto;
-    border-left: 2px solid #d9d9d9;
-  }
+  .memberTimeline .timelineItem { height: auto; border-left: 1px solid #e5e1d9; }
   .mobShow {
     display: block;
   }
   .mainDot {
     display: none;
   }
-  .memberTimeline .timelineWrapper {
-    width: 100%;
-    margin: 0;
-    padding-left: 40px;
-  }
-  .memberTimeline .timelineWithImg {
-    width: 100%;
-  }
+  .memberTimeline .timelineWrapper { width: 100%; margin: 0; padding: 8px 20px 0; }
+  .memberTimeline .timelineWithImg { width: 100%; }
   .memberTimeline .stickyImgWrap {
     display: none;
   }
@@ -243,28 +236,25 @@
   .sectionHead h2 {
     margin-bottom: 0;
   }
-  .sectionHead h2 {
-    font-size: 22px;
-  }
+  .sectionHead h2 { font-size: 28px; }
   .secP.memberTimeline {
     padding-bottom: 0;
   }
-  .tmlContainer .sectionHead {
-    padding: 0 20px;
-  }
+  .tmlContainer .sectionHead { padding: 0 20px; }
 }
 @media screen and (max-width: 990px) {
   .timelineItem {
-    height: 33vh;
+    height: auto;
+    min-height: 0;
   }
   .memberTimeline .timelineWrapper {
-    width: 95%;
-    margin: auto;
+    width: 100%;
+    margin: 0;
   }
   .sectionHead {
     text-align: center;
   }
   .sectionHead h2 {
-    font-size: 24px;
+    font-size: 28px;
   }
 }

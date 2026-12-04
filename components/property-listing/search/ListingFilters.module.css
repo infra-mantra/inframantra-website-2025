@@ -3,7 +3,7 @@
   height: fit-content;
   margin-left: 50px;
   border-radius: 14px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #eef0f2;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
   padding: 1.75rem;
@@ -13,11 +13,11 @@
 .mobileActionBar {
   position: sticky;
   bottom: 0;
-  background: white;
+  background: var(--theme-surface, white);
   display: flex;
   gap: 10px;
   padding: 12px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--theme-border, #ddd);
 }
 
 .applyBtn {
@@ -114,7 +114,7 @@
   border-radius: 20px;
   background: #f6f7f8;
   border: 1px solid #e6e8eb;
-  color: #444;
+  color: var(--theme-body, #444);
   font-family: var(--font-body);
   font-size: 13px;
   font-style: normal;
@@ -257,7 +257,7 @@
   text-align: center;
   font-size: 0.8rem;
   color: #000;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
 }
 
 .dash {
@@ -291,7 +291,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background-color: #ffffff;
+  background-color: var(--theme-surface, #ffffff);
   border: 1px solid #0b6e21;
   color: #0b6e21;
   padding: 6px 14px;
@@ -368,7 +368,7 @@
     right: -100%;
     width: 100%;
     height: 100%;
-    background: #fff;
+    background: var(--theme-surface, #fff);
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
     transition: right 0.3s ease-in-out;
     z-index: 1000;
@@ -388,7 +388,7 @@
     height: fit-content;
     margin-left: 50px;
     border-radius: 14px;
-    background: #fff;
+    background: var(--theme-surface, #fff);
     border: 1px solid #eef0f2;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
     padding: 1.75rem;
@@ -468,7 +468,7 @@
     border-radius: 20px;
     background: #f6f7f8;
     border: 1px solid #e6e8eb;
-    color: #444;
+    color: var(--theme-body, #444);
     font-family: var(--font-body);
     font-size: 13px;
     font-style: normal;
@@ -607,7 +607,7 @@
     text-align: center;
     font-size: 0.8rem;
     color: #000;
-    background-color: #fff;
+    background-color: var(--theme-surface, #fff);
   }
 
   .dash {
@@ -693,7 +693,7 @@
     right: -100%;
     width: 100%;
     height: 100%;
-    background: #fff;
+    background: var(--theme-surface, #fff);
     box-shadow: -2px 0 10px rgba(0, 0, 0, 0.2);
     transition: right 0.3s ease-in-out;
     z-index: 1000;
@@ -728,7 +728,7 @@
   box-sizing: border-box;
   border-radius: 999px;
   background: #f0f0f0;
-  color: #666;
+  color: var(--theme-muted, #666);
   font-size: 11px;
   font-weight: 600;
   text-align: center;
@@ -757,7 +757,7 @@
 .lfgRoot {
   font-family: var(--font-body);
   background: var(--color-surface);
-  border: 1px solid #eee;
+  border: 1px solid var(--theme-border, #eee);
   padding: 14px 14px 6px;
 }
 
@@ -806,7 +806,7 @@
   gap: 6px;
   padding: 4px 8px 4px 10px;
   border: 1px solid var(--color-gold);
-  background: #fbf3e1;
+  background: var(--theme-soft, #fbf3e1);
   color: var(--color-ink);
   font-family: inherit;
   font-size: 12px;
@@ -904,7 +904,7 @@
 .lfgChipOn {
   border-color: var(--color-gold);
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   font-weight: var(--fw-medium);
 }
 
@@ -1025,7 +1025,7 @@
   min-height: 46px;
   border: 0;
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   font-family: inherit;
   font-size: var(--fs-button);
   font-weight: var(--fw-semibold);

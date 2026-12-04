@@ -60,6 +60,7 @@ function EmiCalculator({ price, name }) {
   const [tenure, setTenure] = useState(20); // years
   const [period, setPeriod] = useState("month"); // "month" | "year"
   const [showSchedule, setShowSchedule] = useState(false);
+  const [showCharts, setShowCharts] = useState(false);
 
   // Narrow screens get a narrower chart viewBox, so the charts keep a usable
   // height and readable axis labels instead of shrinking to a thin strip.
@@ -379,8 +380,19 @@ function EmiCalculator({ price, name }) {
         </div>
       </div>
 
-      {/* ---------------- CHARTS ---------------- */}
+      {/* Optional detail views share one compact control row. */}
       {schedule.length > 0 && (
+        <div className={styles.detailControls}>
+          <button type="button" className={styles.chartToggle} onClick={() => setShowCharts((value) => !value)} aria-expanded={showCharts}>
+            {showCharts ? "Hide payment charts" : "View payment charts"}
+          </button>
+          <button type="button" className={styles.scheduleToggle} onClick={() => setShowSchedule((value) => !value)} aria-expanded={showSchedule}>
+            <span className={styles.toggleIcon}>{showSchedule ? <FiMinus /> : <FiPlus />}</span>
+            {showSchedule ? "Hide" : "View"} year-by-year schedule
+          </button>
+        </div>
+      )}
+      {schedule.length > 0 && showCharts && (
         <div className={styles.charts}>
           {/* Payment breakup by year — stacked bars */}
           <div className={styles.chartCard}>
@@ -474,16 +486,6 @@ function EmiCalculator({ price, name }) {
       {/* ---------------- AMORTIZATION SCHEDULE (toggle) ---------------- */}
       {schedule.length > 0 && (
         <div className={styles.scheduleWrap}>
-          <button
-            type="button"
-            className={styles.scheduleToggle}
-            onClick={() => setShowSchedule((s) => !s)}
-            aria-expanded={showSchedule}
-          >
-            <span className={styles.toggleIcon}>{showSchedule ? <FiMinus /> : <FiPlus />}</span>
-            {showSchedule ? "Hide" : "View"} year-by-year schedule
-          </button>
-
           {showSchedule && (
             <div className={styles.tableScroll}>
               <table className={styles.scheduleTable}>

@@ -17,6 +17,10 @@
   height: 64svh;
   width: 100vw;
   position: relative;
+  /* Keep the photo layer behind the controls, above the page background. */
+  isolation: isolate;
+  /* Keep the search popovers above the property tabs and cards below the hero. */
+  z-index: 20;
   overflow: visible;
 }
 

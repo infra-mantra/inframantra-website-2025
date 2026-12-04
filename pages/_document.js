@@ -1,4 +1,7 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
+import { AVAILABLE_THEMES, THEME_STORAGE_KEY } from "../utils/websiteThemes";
+
+const themeValues = JSON.stringify(AVAILABLE_THEMES.map(({ value }) => value));
 import { PHOTO_VERSION } from "../components/home/heroProjects";
 
 /**
@@ -31,6 +34,11 @@ class MyDocument extends Document {
     return (
       <Html lang="en">
         <Head>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try { var savedTheme = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)}); if (${themeValues}.indexOf(savedTheme) !== -1) document.documentElement.setAttribute("data-theme", savedTheme); } catch (e) {}`,
+            }}
+          />
           {isHomePage && (
             // Slide 1's photo (BrandSlide.jsx): 6:5 "m" files up to 1180px, 3:1 "d" above.
             <>

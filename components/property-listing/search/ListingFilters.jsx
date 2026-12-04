@@ -157,6 +157,9 @@ export default function ListingFilters({
     []
   );
 
+  const isSheetMode = openClosefilter !== undefined;
+  const notifyDirectly = !isSheetMode;
+
   // 🔥 FIX: Ensures newValue is passed, not old state
   const updateAndMaybeNotify = (setter, newValue, type) => {
     // On a configuration page the page's own layout may be unticked: the listing
@@ -164,7 +167,7 @@ export default function ListingFilters({
     // properties), so the selection is passed through as-is.
     setter(newValue);
 
-    if (!isMobile) {
+    if (notifyDirectly) {
       notifyAllFilters({ [type]: newValue });
     }
   };
@@ -366,7 +369,7 @@ export default function ListingFilters({
     setPriceRange(next);
     setMinInput(next[0] ? String(next[0]) : "");
     setMaxInput(next[1] ? String(next[1]) : "");
-    if (!isMobile) notifyAllFilters({ priceRange: next });
+    if (notifyDirectly) notifyAllFilters({ priceRange: next });
   };
   const pickBudget = (lo, hi) => setBudget(isBudget(lo, hi) ? [null, null] : [lo, hi]);
   const cfgLabel = (v) => CONFIGS.find((c) => c[0] === v)?.[1] || v;
@@ -570,7 +573,7 @@ export default function ListingFilters({
     </>
   );
 
-  if (isMobile) {
+  if (isSheetMode) {
     if (!openClosefilter) return null;
     return (
       <div className={style.lfgSheetWrap} role="dialog" aria-modal="true" aria-label="Filters">

@@ -10,16 +10,16 @@
 .related {
   --c-accent: var(--color-gold);
   --c-accent-dark: var(--color-gold-dark);
-  --c-light: #fff8e1;
+  --c-light: var(--theme-soft, #fff8e1);
   --c-interest: #f0d9a6;
   --c-ink: var(--color-ink);
-  --c-muted: #6b7280;
-  --c-border: #e0e0e0;
+  --c-muted: var(--theme-muted, #6b7280);
+  --c-border: var(--theme-border, #e0e0e0);
 }
 
 .wrap {
   width: 100%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 18px;
   padding: 32px;
   box-sizing: border-box;
@@ -146,7 +146,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 3px solid var(--c-accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
@@ -156,7 +156,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 3px solid var(--c-accent);
   cursor: pointer;
 }
@@ -193,7 +193,7 @@
 
 .modeBtn.active {
   background: var(--c-accent);
-  color: #fff;
+  color: var(--theme-on-accent);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
 }
 
@@ -307,7 +307,7 @@
   width: 108px;
   height: 108px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -338,7 +338,7 @@
 .cta {
   display: inline-block;
   background: var(--c-accent);
-  color: #fff;
+  color: var(--theme-on-accent);
   padding: 11px 22px;
   border-radius: 8px;
   font-size: 14px;
@@ -500,7 +500,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 16px;
   padding: 30px 26px;
@@ -1176,7 +1176,7 @@
 }
 
 .stat {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 14px;
   padding: 22px 18px;
@@ -1247,7 +1247,7 @@
 }
 
 .howStep {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 16px;
   padding: 30px 26px;
@@ -1298,7 +1298,7 @@
 }
 
 .chartCard {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 14px;
   padding: 22px;
@@ -1385,7 +1385,7 @@
 /* ---------------- Comparison / scenario table ---------------- */
 .tableCard {
   margin-top: 24px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 14px;
   padding: 22px;
@@ -1429,7 +1429,7 @@
 }
 
 .dataTable tbody tr:hover {
-  background: #fcfaf3;
+  background: var(--theme-soft, #fcfaf3);
 }
 
 .rowHighlight {
@@ -1560,7 +1560,7 @@
 }
 
 .leadForm {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #f0e3c4;
   border-radius: 12px;
   padding: 22px;
@@ -1574,7 +1574,7 @@
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
-  border: 1px solid #ddd;
+  border: 1px solid var(--theme-border, #ddd);
   border-radius: 8px;
   font-size: 14px;
   font-family: inherit;
@@ -1602,7 +1602,7 @@
   align-items: flex-start;
   gap: 8px;
   font-size: 12.5px;
-  color: #555;
+  color: var(--theme-body, #555);
   line-height: 1.45;
   cursor: pointer;
 }
@@ -1614,7 +1614,7 @@
 
 .leadBtn {
   background: var(--c-accent);
-  color: #fff;
+  color: var(--theme-on-accent);
   border: none;
   border-radius: 8px;
   padding: 13px;

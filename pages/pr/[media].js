@@ -1,10 +1,10 @@
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/router";
+import { useState } from "react";
 import Link from "next/link";
+import moment from "moment";
 import Wrapper from "../../components/shared/Wrapper.jsx";
 import ArticleSchema from "../../components/shared/ArticleSchema.jsx";
+import EditorialBrand from "../../components/blog/EditorialBrand.jsx";
 import Share from "../share.js";
-import moment from "moment";
 import BottomBar from "../../components/shared/Bottombar.jsx";
 import useMediaQuery from "../../utils/useMediaQuery.js";
 import styles from "./media.module.css";
@@ -12,46 +12,13 @@ import styles from "./media.module.css";
 function News({ allData }) {
   const [searchTerm, setSearchTerm] = useState("");
   const isDesktop = useMediaQuery(768);
+  const { detail, recent = [] } = allData || {};
+  if (!detail) return null;
 
-  const { detail } = allData || {};
-
-  const router = useRouter();
-  const { blogType = null } = detail || {};
-
-  const [redirecting, setRedirecting] = useState(false);
-
-  useEffect(() => {
-    let destination = null;
-    if (!blogType) {
-      if (blogType != "PressRelease") {
-        destination = `/blog`;
-      } else {
-        destination = null;
-      }
-    }
-
-    if (destination) {
-      setRedirecting(true);
-      setTimeout(() => {
-        router.replace(destination);
-      }, 100);
-    }
-  }, [blogType, detail, router]);
-
-  if (redirecting) {
-    return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <div className="loader-container">
-          <div className="spinner" />
-        </div>
-      </div>
-    );
-  }
-
-  const filteredPosts =
-    allData?.recent?.filter((post) =>
-      post.title.toLowerCase().includes(searchTerm.toLowerCase())
-    ) || [];
+  const query = searchTerm.trim().toLowerCase();
+  const filteredPosts = recent.filter(
+    (post) => post.slug && post.slug !== detail.slug && post.title?.toLowerCase().includes(query)
+  );
 
   const handleSearch = (e) => {
     setSearchTerm(e.target.value);
@@ -86,33 +53,34 @@ function News({ allData }) {
             </span>
             <input
               type="text"
-              placeholder="Search for your"
+              aria-label="Search articles"
+              placeholder="Search articles"
               value={searchTerm}
               onChange={handleSearch}
             />
-            <button className={styles["search-button"]}>Search</button>
           </div>
         </div>
 
         <div className={styles["media-page"]}>
           {/* Content Section */}
           <div className={styles["media-content"]}>
-            {allData?.isCMSPost && !isDesktop && (
+            {allData.isCMSPost && allData.detail.image && !isDesktop && (
               <div className={styles["media-image-placeholder"]}>
                 <img src={allData?.detail?.image} alt={allData?.detail?.title || "Media Image"} />
               </div>
             )}
 
-            <h2>{allData?.detail?.title}</h2>
+            <EditorialBrand />
+            <h1>{allData.detail.title}</h1>
 
-            {allData?.isCMSPost && isDesktop && (
+            {allData.isCMSPost && allData.detail.image && isDesktop && (
               <div className={styles["media-image-placeholder"]}>
                 <img src={allData?.detail?.image} alt={allData?.detail?.title || "Media Image"} />
               </div>
             )}
 
             <div
-              className="content-media"
+              className={`content-media ${styles.pressArticleBody}`}
               dangerouslySetInnerHTML={{ __html: allData?.detail?.description || "" }}
             ></div>
             <div>{isDesktop && <Share content={allData?.detail?.title || ""} />}</div>
@@ -133,7 +101,7 @@ function News({ allData }) {
                     )}
                     <div className={styles["media-sidebar-content"]}>
                       <p className={styles["media-sidebar-date"]}>
-                        {moment(post.date).format("MMM YYYY")} | 8 Mins Read
+                        {moment(post.date, "DD/MM/YYYY").format("MMM YYYY")}
                       </p>
                       <h4 className={styles["media-sidebar-title"]}>{post.title}</h4>
                     </div>
@@ -188,13 +156,21 @@ export async function getStaticPaths() {
   return { paths: [], fallback: "blocking" };
 }
 
+async function readCms(url) {
+  try {
+    const response = await fetch(url, { signal: AbortSignal.timeout(7000) });
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function getStaticProps({ params }) {
   const slug = params.media;
   const apiUrl = process.env.apiUrl;
 
   // Fetch CMS PRs
-  const cmsPRRes = await fetch(`${apiUrl}/blog/pageDetail?blogType=PressRelease&limit=100`);
-  const cmsPRRaw = await cmsPRRes.json();
+  const cmsPRRaw = await readCms(`${apiUrl}/blog/pageDetail?blogType=PressRelease&limit=6`);
   const cmsRecent = (cmsPRRaw?.result?.latestBlogList || []).map((e) => ({
     id: e._id,
     title: e.name,
@@ -228,8 +204,7 @@ export async function getStaticProps({ params }) {
   const recent = [...cmsRecent, ...wpRecent].slice(0, 6);
 
   // Try CMS post
-  const cmsRes = await fetch(`${apiUrl}/blog/pageDetail?slug=${slug}`);
-  const cmsData = await cmsRes.json();
+  const cmsData = await readCms(`${apiUrl}/blog/pageDetail?slug=${encodeURIComponent(slug)}`);
   const cmsPost = cmsData?.result?.detail?.[0];
 
   if (cmsPost) {
@@ -274,7 +249,7 @@ export async function getStaticProps({ params }) {
     );
     const wpPost = (await wpSingleRes.json())?.[0];
 
-    if (!wpPost) return { notFound: true };
+    if (!wpPost) return { notFound: true, revalidate: 30 };
     const focusKeyword = wpPost.meta?._yoast_wpseo_focuskw || "";
     const detail = {
       title: wpPost.title.rendered,
@@ -282,7 +257,7 @@ export async function getStaticProps({ params }) {
       metaTitle: wpPost.title.rendered,
       metaDescription: wpPost.excerpt.rendered.replace(/<[^>]+>/g, ""),
       metaKeyword: focusKeyword,
-      image: "",
+      image: wpPost._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "",
       date: moment(wpPost.date).format("DD/MM/YYYY"),
       name: wpPost._embedded?.author?.[0]?.name || "",
       id: wpPost.categories[0],
@@ -292,7 +267,6 @@ export async function getStaticProps({ params }) {
     return {
       props: {
         allData: {
-          isCMSPost: false,
           detail,
           related: [],
           recent,
@@ -301,7 +275,7 @@ export async function getStaticProps({ params }) {
       revalidate: 10,
     };
   } catch (err) {
-    return { notFound: true };
+    return { notFound: true, revalidate: 30 };
   }
 }
 

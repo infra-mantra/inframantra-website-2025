@@ -31,7 +31,7 @@ const Header = ({ name }) => {
                 <nav className={styles.benchmark}>Benchmark in Luxury Living</nav>
 
                 <h1>
-                  <strong>GURGAON'S Premium</strong> Luxury{" "}
+                  <strong>GURGAON&apos;S Premium</strong> Luxury{" "}
                   <span className={styles.dynamicPrice}>Residences</span>
                 </h1>
 

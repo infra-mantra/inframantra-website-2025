@@ -29,7 +29,7 @@
     font-family: var(--font-body);
     color: var(--pp-ink);
     overflow: visible !important;
-    background: #fff;
+    background: var(--theme-surface, #fff);
   }
 
   .propertyPageWrapper input,
@@ -90,7 +90,7 @@
     padding: 6px 14px;
     box-sizing: border-box;
     object-fit: contain;
-    background: #fff;
+    background: var(--theme-surface, #fff);
     border: 1px solid var(--pp-line);
     border-radius: 14px;
     box-shadow: var(--pp-shadow);
@@ -1208,7 +1208,7 @@
     font-weight: 700;
     letter-spacing: -0.5px;
     line-height: 1.12;
-    color: #141414;
+    color: var(--theme-ink, #141414);
   }
 }
 
@@ -1225,4 +1225,180 @@
       transform: scaleY(1);
     }
   }
+}
+
+/* Property detail: compact section rhythm and enquiry sidebar. */
+@media (min-width: 769px) {
+  .propertyPageWrapper .property-page { padding-top: 24px; padding-bottom: 40px; }
+  .propertyPageWrapper .property-left > section { padding-bottom: 26px; margin-bottom: 26px; }
+  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 20px; }
+  .propertyPageWrapper .property-right { position: static; }
+}
+
+@media (max-width: 768px) {
+  .propertyPageWrapper .property-right { position: static; display: block; padding: 0 16px 24px; box-sizing: border-box; }
+  .propertyPageWrapper .property-right .homeCtaMainWrapper { padding: 0; }
+  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 18px; border-radius: 14px !important; }
+}
+
+/* Keep the enquiry and related homes available as the detail page scrolls. */
+@media (min-width: 1101px) {
+  .propertyPageWrapper .property-right { align-self: stretch; }
+  .propertyPageWrapper .property-sidebar-content {
+    position: sticky;
+    top: calc(var(--pp-nav-h) + 12px);
+    max-height: calc(100vh - var(--pp-nav-h) - 24px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #d2b778 transparent;
+    padding: 2px;
+  }
+}
+@media (min-width: 769px) {
+  .propertyPageWrapper .property-page { padding-bottom: 24px; }
+  .propertyPageWrapper .property-left > section { margin-bottom: 20px; padding-bottom: 20px; }
+}
+
+/* Let the form and recommendations follow the page scroll naturally. */
+@media (min-width: 1101px) {
+  .propertyPageWrapper .property-sidebar-content {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+.propertyPageWrapper .property-sidebar-videos { margin-bottom: 14px; padding: 14px; border: 1px solid #eee8dc; border-radius: 14px; background: var(--theme-surface, #fff); box-sizing: border-box; scroll-margin-top: 100px; }
+.propertyPageWrapper .property-sidebar-videos .pm-root { padding: 0; }
+.propertyPageWrapper .property-sidebar-videos .pm-title { font-size: 18px; margin-bottom: 0; }
+.propertyPageWrapper .property-sidebar-videos .pm-head { margin-bottom: 10px; }
+
+/* Floor plans in the sidebar: keep every plan accessible in a horizontal rail. */
+.propertyPageWrapper .property-sidebar-plans { margin-bottom: 14px; padding: 14px; border: 1px solid #eee8dc; border-radius: 14px; background: var(--theme-surface, #fff); box-sizing: border-box; scroll-margin-top: 100px; min-width: 0; }
+.propertyPageWrapper .property-sidebar-plans .Config-wrapper { width: 100%; padding: 0; box-sizing: border-box; }
+.propertyPageWrapper .property-sidebar-plans .Header { margin: 0 0 10px; font-size: 18px; line-height: 1.3; }
+.propertyPageWrapper .property-sidebar-plans .near-location { display: flex; flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+.propertyPageWrapper .property-sidebar-plans .cards-grid { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 10px; padding: 4px 2px 10px; scroll-snap-type: x proximity; }
+.propertyPageWrapper .property-sidebar-plans .property-card { flex: 0 0 180px; width: 180px; max-width: 80%; scroll-snap-align: start; }
+.propertyPageWrapper .property-sidebar-plans .property-card img { width: 100%; height: 120px; object-fit: contain; }
+.propertyPageWrapper .property-sidebar-plans .card-content { padding: 8px; }
+
+/* Keep the brochure action outside the horizontally scrolling plan rail. */
+.propertyPageWrapper .property-sidebar-plans .cards-grid { max-width: 100%; box-sizing: border-box; }
+.propertyPageWrapper .property-sidebar-plans .property-card { flex: 0 0 min(180px, 75%); min-width: 0; }
+.propertyPageWrapper .property-sidebar-plans .brochure-download-section { width: 100%; padding: 2px 0 0; margin: 0; box-sizing: border-box; }
+.propertyPageWrapper .property-sidebar-plans .brochure-download-section button { width: 100%; min-height: 42px; padding: 9px 12px; border-radius: 10px; font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+.propertyPageWrapper .property-sidebar-plans .card-content h3 { font-size: 16px; }
+@media (max-width: 480px) {
+  .propertyPageWrapper .property-sidebar-plans { padding: 12px; }
+  .propertyPageWrapper .property-sidebar-plans .property-card { flex-basis: min(170px, 75%); }
+}
+
+/* Project identity: align the name with the page and group the actions. */
+@media (min-width: 769px) {
+  .propertyPageWrapper .property-header-high { padding-top: 18px; padding-bottom: 18px; }
+  .propertyPageWrapper .property-header-main { width: 100%; justify-content: space-between; gap: 16px; }
+  .propertyPageWrapper .property-header-title { min-width: 0; flex: 1 1 260px; }
+  .propertyPageWrapper .propertyPageHeaderMobilePropertyTitle { text-align: left; font-size: clamp(24px, 2.2vw, 32px); }
+  .propertyPageWrapper .property-header-sub { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 5px 0 0; color: var(--theme-muted, #64748b); font-family: var(--font-body); font-size: 13px; line-height: 1.4; }
+  .propertyPageWrapper .property-header-images { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .propertyPageWrapper .property-header-images .logo_individual_page,
+  .propertyPageWrapper .property-header-images .property-image { height: 48px; max-width: 125px; padding: 6px 10px; border-radius: 10px; box-shadow: 0 3px 12px rgba(17,17,17,.06) !important; }
+}
+
+/* Match the home-page section heading scale and weight throughout this page. */
+.propertyPageWrapper .propertyPageHeaderMobilePropertyTitle,
+.propertyPageWrapper .property-left .Header,
+.propertyPageWrapper .property-left .emiHeading,
+.propertyPageWrapper .property-left .faqHeading {
+  font-family: var(--font-body);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-heading);
+}
+.propertyPageWrapper .property-sidebar-videos .pm-title,
+.propertyPageWrapper .property-sidebar-plans .Header { font-family: var(--font-body); font-size: 18px; font-weight: var(--fw-semibold); line-height: 1.25; }
+
+/* Match the home-page type scale across questions and answers. */
+.propertyPageWrapper .faqSection .faqHeading { font-family: var(--font-body); font-size: var(--fs-h2); font-weight: var(--fw-semibold); line-height: var(--lh-tight); letter-spacing: var(--ls-heading); }
+.propertyPageWrapper .faqSection .faqText { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: 1.4; }
+.propertyPageWrapper .faqSection .faqAnswer { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-regular); line-height: var(--lh-body); }
+.propertyPageWrapper .faqSection .faqNumber { font-family: var(--font-body); font-size: 14px; font-weight: var(--fw-semibold); margin-right: 10px; }
+.propertyPageWrapper .faqSection .icon { font-size: 18px; font-weight: var(--fw-medium); }
+.propertyPageWrapper .faqSection .faqCtaLeft h3 { font-family: var(--font-body); font-size: var(--fs-card-title); font-weight: var(--fw-semibold); }
+.propertyPageWrapper .faqSection .faqCtaLeft p { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-regular); line-height: var(--lh-body); }
+
+/* Preserve the shared home-page type scale in compact FAQ rows. */
+.propertyPageWrapper .faqSection .faqText, .propertyPageWrapper .faqSection .faqAnswer { font-size: 13px; }
+.propertyPageWrapper .faqSection .faqNumber { font-size: 12px; }
+.propertyPageWrapper .faqSection .faqCtaLeft p { font-size: 12px; }
+
+.propertyPageWrapper .property-sidebar-developer { margin-bottom: 14px; scroll-margin-top: 100px; }
+.propertyPageWrapper .property-sidebar-developer .pd { width: 100%; }
+.propertyPageWrapper .property-sidebar-developer .card.card-w { width: 100%; max-width: none; margin: 0; padding: 14px; box-sizing: border-box; }
+.propertyPageWrapper .property-sidebar-developer .dev-logo { width: 48px; height: 48px; border-radius: 10px; }
+.propertyPageWrapper .property-sidebar-developer .dev-title h2 { font-size: 17px; line-height: 1.3; }
+.propertyPageWrapper .property-sidebar-developer .p-text-style { font-family: var(--font-body); font-size: 13px !important; font-weight: 400; line-height: 1.5; letter-spacing: normal; }
+
+/* Restore the original reading order when the two columns stack on phones. */
+@media (max-width: 768px) {
+  .propertyPageWrapper .property-page { display: flex; flex-direction: column; }
+  .propertyPageWrapper .property-left,
+  .propertyPageWrapper .property-right,
+  .propertyPageWrapper .property-sidebar-content { display: contents; }
+  .propertyPageWrapper .property-page > section,
+  .propertyPageWrapper .property-sidebar-form,
+  .propertyPageWrapper .property-sidebar-related { width: 100%; min-width: 0; box-sizing: border-box; }
+  .propertyPageWrapper .property-brand-story { order: 0; }
+  .propertyPageWrapper #Videos { order: 1; }
+  .propertyPageWrapper #Amenities { order: 2; }
+  .propertyPageWrapper #Locality { order: 3; }
+  .propertyPageWrapper [id="Plan & Pricing"] { order: 4; }
+  .propertyPageWrapper [id="EMI Calculator"] { order: 5; }
+  .propertyPageWrapper [id="About Developer"] { order: 6; }
+  .propertyPageWrapper [id="FAQ's"] { order: 7; }
+  .propertyPageWrapper .property-sidebar-form { order: 8; padding: 0 16px; }
+  .propertyPageWrapper .property-sidebar-related { order: 9; padding: 0 16px 24px; }
+}
+
+/* Match the developer card to the adjacent sidebar cards. */
+.propertyPageWrapper .property-sidebar-developer .pd { width: 100%; min-width: 0; padding: 0; margin: 0; box-sizing: border-box; }
+.propertyPageWrapper .property-sidebar-developer .card.card-w { flex: 1 1 auto; width: 100%; min-width: 0; margin: 0; box-sizing: border-box; }
+
+/* Lighter body copy for the project overview and highlights. */
+.propertyPageWrapper .about-preview,
+.propertyPageWrapper .about-full-text .p-text,
+.propertyPageWrapper .ul-highlight li,
+.propertyPageWrapper .ul-highlight .highlight-text { font-weight: var(--fw-light); }
+
+.propertyPageWrapper .property-left .emiHeading {
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Consistent compact headings across the property page. */
+.propertyPageWrapper .propertyPageHeaderMobilePropertyTitle,
+.propertyPageWrapper .property-left .Header,
+.propertyPageWrapper .property-left .emiHeading,
+.propertyPageWrapper .property-left .faqHeading,
+.propertyPageWrapper .property-sidebar-videos .pm-title,
+.propertyPageWrapper .property-sidebar-plans .Header,
+.propertyPageWrapper .property-sidebar-developer .dev-title h2 {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* Overview and highlights use the same compact property-page heading scale. */
+.propertyPageWrapper .container-card .Header,
+.propertyPageWrapper .about-wrapper .Header,
+.propertyPageWrapper .price-text {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.25;
 }

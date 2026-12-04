@@ -44,7 +44,7 @@
   outline: none;
 }
 .icon {
-  color: #707070;
+  color: var(--theme-muted, #707070);
 }
 
 .search-button {

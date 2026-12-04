@@ -18,7 +18,7 @@
      devices that have none. */
   padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
 
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border-top: 1px solid #eef0f2;
   box-shadow: 0 -4px 18px rgba(26, 26, 26, 0.1);
 }
@@ -55,13 +55,13 @@
 }
 
 .call {
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border-color: #dfe3e8;
-  color: #3d4753;
+  color: var(--theme-ink, #3d4753);
 }
 
 .call:active {
-  background: #f3f5f7;
+  background: var(--theme-soft, #f3f5f7);
 }
 
 .iconBtn:focus-visible {
@@ -85,7 +85,7 @@
   border: none;
   border-radius: 999px;
   background: linear-gradient(180deg, #e9bb63 0%, #dfa63c 100%);
-  color: #ffffff;
+  color: var(--theme-on-accent);
 
   font-family: var(--font-body);
   font-size: 14.5px;

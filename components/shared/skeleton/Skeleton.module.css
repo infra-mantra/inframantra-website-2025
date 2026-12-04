@@ -7,8 +7,8 @@
 ------------------------------------------------------------------ */
 
 .root {
-  --sk-base: #f1ede6; /* shape colour */
-  --sk-shine: #f8f5ef; /* moving highlight */
+  --sk-base: var(--theme-soft, #f1ede6); /* shape colour */
+  --sk-shine: var(--theme-border, #f8f5ef); /* moving highlight */
   position: relative;
 }
 
@@ -22,7 +22,7 @@
   position: relative;
   overflow: hidden;
   display: block;
-  background: var(--sk-base, #f1ede6);
+  background: var(--sk-base, var(--theme-soft, #f1ede6));
   border-radius: 8px;
 }
 
@@ -34,7 +34,7 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    var(--sk-shine, #f8f5ef) 50%,
+    var(--sk-shine, var(--theme-border, #f8f5ef)) 50%,
     transparent 100%
   );
   animation: skShimmer 1.4s ease-in-out infinite;

@@ -5,6 +5,60 @@
   align-items: stretch;
 }
 
+.developerBrandBanner {
+  position: relative;
+  width: min(100% - 2rem, 1280px);
+  margin: 12px auto 0;
+  overflow: hidden;
+  border-radius: 12px;
+  isolation: isolate;
+}
+
+.developerBrandBanner::after {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(16, 24, 38, 0.14), rgba(16, 24, 38, 0.28));
+  content: "";
+}
+
+.developerBrandBanner picture,
+.developerBrandBanner img {
+  display: block;
+  width: 100%;
+}
+
+.developerBrandBanner img {
+  max-height: 280px;
+  object-fit: cover;
+}
+
+.developerBrandBanner h1 {
+  position: absolute;
+  z-index: 1;
+  inset: 50% auto auto 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 767px) {
+  .developerBrandBanner {
+    width: calc(100% - 2rem);
+  }
+
+  .developerBrandBanner img {
+    min-height: 150px;
+    max-height: 200px;
+  }
+}
+
 .pageWidthContainerDeve {
   margin-bottom: 2rem !important;
 }
@@ -53,8 +107,8 @@
 
 /* ---- Developer card ---- */
 .dItems {
-  background: #ffffff;
-  border: 1px solid #eee;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid var(--theme-border, #eee);
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   overflow: hidden;
@@ -110,7 +164,7 @@
 .pDeveloper {
   font-size: 14px;
   font-weight: 300;
-  color: #555;
+  color: var(--theme-body, #555);
   line-height: 1.55;
   margin: 0 0 16px;
   min-height: 65px; /* keeps card heights even across the row */
@@ -128,11 +182,11 @@
   margin: 0;
   font-size: 13px;
   font-weight: 500;
-  color: #444;
+  color: var(--theme-body, #444);
 }
 .statsRow p span {
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 .statsRowItem2 {
   text-align: right;
@@ -151,7 +205,7 @@
   cursor: pointer;
   padding: 11px 22px;
   min-width: 190px;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 500;
@@ -169,8 +223,8 @@
 
 /* ---- Loading skeleton (matches the card shape) ---- */
 .skelCard {
-  background: #ffffff;
-  border: 1px solid #eee;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid var(--theme-border, #eee);
   border-radius: 16px;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   overflow: hidden;

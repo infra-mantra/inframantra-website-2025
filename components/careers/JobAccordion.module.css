@@ -16,7 +16,7 @@
   max-height: 90vh; /* ✅ prevents overflow */
   overflow-y: auto; /* ✅ scroll inside */
   scrollbar-width: none;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding: 30px 20px;
   border-radius: 15px;
   position: relative;
@@ -36,7 +36,7 @@
   border-radius: 50%;
   border: 0px;
   background: var(--color-gold);
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   opacity: 0.6;
   z-index: 99;
   transition: 0.2s ease-in-out;
@@ -177,7 +177,7 @@
   padding: 8px 12px; /* padding like inputs, left/right slightly larger */
   border-radius: 7px;
   font-size: 15px;
-  background-color: #fff; /* white background */
+  background-color: var(--theme-surface, #fff); /* white background */
   -webkit-appearance: none; /* remove default arrow on WebKit */
   -moz-appearance: none; /* remove default arrow on Firefox */
   appearance: none; /* standard */
@@ -230,7 +230,7 @@
   background-color: var(--color-gold);
   border: none;
   padding: 10px 20px;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   font-size: 14px;
   cursor: pointer;
 }

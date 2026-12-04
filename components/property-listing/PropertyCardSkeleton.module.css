@@ -8,7 +8,7 @@
 .skelCard {
   display: flex;
   gap: 18px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 10px;
   padding: 14px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
@@ -83,7 +83,7 @@
 }
 
 .featuredCard {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 12px;
   box-shadow: 0px 2.22px 4.45px rgba(0, 0, 0, 0.12);
   overflow: hidden;

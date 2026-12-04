@@ -15,7 +15,7 @@
 }
 .toc a {
   text-decoration: none;
-  color: #c78911;
+  color: var(--theme-accent-text, #c78911);
   padding: 0.5rem 0;
   display: block;
 }
@@ -25,7 +25,7 @@
 .textWrap p {
   font-size: 16px;
   line-height: 24px;
-  color: #535353;
+  color: var(--theme-body, #535353);
 }
 
 .blogContentWrap .sidebar {
@@ -45,7 +45,7 @@
   top: 0;
   border: 1px solid #efe7d4;
   border-radius: 12px;
-  background: #fffdf8;
+  background: var(--theme-surface, #fffdf8);
 }
 .sdCardHeadNews h3 {
   font-size: 1.25rem;
@@ -64,9 +64,9 @@
   display: block;
   width: 100%;
   padding: 12px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--theme-border, #eee);
   text-align: left;
-  color: #333;
+  color: var(--theme-body, #333);
   font-family: var(--font-body);
   text-transform: capitalize;
   text-decoration: none;
@@ -95,7 +95,7 @@
 }
 
 p.date {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 19.194px;
   font-style: normal;
@@ -104,7 +104,7 @@ p.date {
   text-transform: capitalize;
 }
 .writtenBy span {
-  color: #b8860b;
+  color: var(--theme-accent-text, #b8860b);
   font-size: 20px;
   display: flex;
   flex-direction: row;

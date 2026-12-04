@@ -28,9 +28,6 @@ export default function LocalityPropertiesSection({ data, loading, selectedCity 
           <h2 className={styles.localityMainTitle}>
             Discover Properties in <span>Other Cities</span>
           </h2>
-          {selectedCity && (
-            <p className={styles.localitySubtitle}>Premium homes beyond {selectedCity}</p>
-          )}
         </div>
 
         <div className={styles.localityCarouselContainer}>

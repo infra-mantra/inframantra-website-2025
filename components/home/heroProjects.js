@@ -57,7 +57,6 @@ export const PHOTO_VERSION = "?v=14";
 export const BRAND = {
   key: "brand",
   isBrand: true,
-  durationMs: 14000, // long enough to show every city once (5 cities × 2.8s, see BrandSlide.jsx)
   name: "Inframantra",
   href: "/about-us",
   customers: 3500, // badge count-up; the Google rating comes live from /api/google-reviews
@@ -90,6 +89,21 @@ export const BRAND = {
     { value: "9+", label: "Years" },
   ],
   mobile: { bg: "#0b1222" },
+};
+
+/*
+  Slide 2: Official Inframantra Brand Ambassador & Trust Proposition Banner
+  Featuring Brand Ambassador Guru Randhawa with large crisp typography
+  "REAL VALUE. EXPERT GUIDANCE. 0% BROKERAGE | 100% TRUST".
+  Optimized lightweight WebP & AVIF assets in /banner/hero/brand-ambassador-*.
+*/
+export const BRAND_AMBASSADOR = {
+  key: "brand-ambassador",
+  isBrandImage: true,
+  name: "Inframantra Brand Ambassador Guru Randhawa",
+  href: "/about-us",
+  durationMs: 6000,
+  mobile: { bg: "#39466c" },
 };
 
 export const PROJECTS = [

@@ -13,6 +13,7 @@ import Button from "../Button.jsx";
 import {
   EMPTY_FILTERS,
   buildListingUrl,
+  countFilters,
   describeFilters,
   filterQuery,
 } from "./searchFilterConfig.js";
@@ -225,7 +226,6 @@ function CustomizedHook({
   const recognitionRef = useRef(null);
   const inputRef = useRef(null);
   const router = useRouter();
-  console.log(filters)
 
   // Recent searches are read on mount (localStorage only exists in the browser).
   useEffect(() => setRecent(getRecentSearches()), []);
@@ -329,21 +329,34 @@ function CustomizedHook({
   // The debounce timer lives in a ref so it survives re-renders, and keeps
   // lodash off the home page's critical path.
   const suggestTimer = useRef(null);
+  const suggestRequest = useRef(0);
 
-  useEffect(() => () => clearTimeout(suggestTimer.current), []);
+  useEffect(() => () => {
+    clearTimeout(suggestTimer.current);
+    suggestRequest.current += 1;
+  }, []);
 
   // Read inside the debounced fetch, which would otherwise see stale props.
   const filtersRef = useRef(filters);
   filtersRef.current = filters;
 
-  const fetchSuggestions = (value) => {
-    clearTimeout(suggestTimer.current);
+  const hasFilterPicks = (f) => Boolean(f && countFilters({ ...f, city: null }) > 0);
 
-    if (!value.trim()) {
+  const fetchSuggestions = (value = inputValue, currentFilters = filtersRef.current) => {
+    clearTimeout(suggestTimer.current);
+    const request = ++suggestRequest.current;
+
+    const text = (value || "").trim();
+    const hasActive = hasFilterPicks(currentFilters);
+
+    if (!text && !hasActive) {
       setSuggestLoading(false);
       setSuggestions([]);
       return;
     }
+
+    setSuggestions([]);
+    setSuggestLoading(true);
 
     suggestTimer.current = setTimeout(async () => {
       try {
@@ -354,37 +367,78 @@ function CustomizedHook({
           loadParser(),
         ]);
         // "3 bhk in gurgaon under 2 cr" → a ready-made listing link shown first.
-        const parsed = parse(value);
+        const parsed = text ? parse(text) : null;
         const listing = parsed && {
           type: "listing",
           title: parsed.label,
-          path: buildListingUrl(mergeFilters(filtersRef.current, parsed.filters), parsed.text),
+          path: buildListingUrl(mergeFilters(currentFilters, parsed.filters), parsed.text),
         };
+
+        const params = {};
+        if (text) {
+          params.q = text;
+        }
+
+        const cityVal = currentFilters?.city?.label || currentFilters?.city?.value;
+        if (cityVal) {
+          params.city = cityVal;
+        }
+
+        if (Array.isArray(currentFilters?.bhk) && currentFilters.bhk.length > 0) {
+          params.configuration = currentFilters.bhk.join(",");
+        }
+
+        if (Array.isArray(currentFilters?.status) && currentFilters.status.length > 0) {
+          params.status = currentFilters.status.join(",");
+        }
+
+        if (Array.isArray(currentFilters?.unit) && currentFilters.unit.length > 0) {
+          params.unitType = currentFilters.unit.join(",");
+        }
+
+        if (currentFilters?.budget) {
+          if (currentFilters.budget.min != null && currentFilters.budget.min !== "") {
+            params.minPrice = currentFilters.budget.min;
+          }
+          if (currentFilters.budget.max != null && currentFilters.budget.max !== "") {
+            params.maxPrice = currentFilters.budget.max;
+          }
+        }
+
         let list = [];
         try {
           const response = await Ajax1({
-            url: `/search`,
+            url: `/suggest`,
             method: "GET",
-            params: { q: value ,  city: filtersRef.current.city?.value || filtersRef.current.city?.label,
-    budget: filtersRef.current.budget,
-    bhk: filtersRef.current.bhk,
-    status: filtersRef.current.status,
-    unitType: "High Rise Apartment",},
+            params,
           });
           list = response?.data?.suggestions || [];
         } catch (error) {
           // A sentence still gets its listing link when the API fails.
           console.error("Error fetching suggestions:", error);
         }
+        if (request !== suggestRequest.current) return;
         setSuggestions(listing ? [listing, ...list] : list);
         setActiveIndex(-1);
       } catch (error) {
         console.error("Error fetching suggestions:", error);
       } finally {
-        setSuggestLoading(false); // hide the skeleton once the fetch settles
+        if (request === suggestRequest.current) setSuggestLoading(false);
       }
     }, 300);
   };
+
+  // When filters change, re-fetch suggestions if user is searching or has active filters
+  const prevFiltersRef = useRef(filters);
+  useEffect(() => {
+    const prev = prevFiltersRef.current;
+    prevFiltersRef.current = filters;
+
+    // Check if filters actually changed
+    if (JSON.stringify(prev) === JSON.stringify(filters)) return;
+
+    fetchSuggestions(inputValue, filters);
+  }, [filters]);
 
   const handleInputChange = (e) => {
     const value = e.target.value;
@@ -392,12 +446,15 @@ function CustomizedHook({
     setOpen(true);
     setActiveIndex(-1);
     onInputChange?.(value);
-    setSuggestLoading(!!value.trim()); // show skeleton immediately (fetch is debounced)
-    fetchSuggestions(value);
+    setSuggestLoading(Boolean(value.trim() || hasFilterPicks(filters)));
+    fetchSuggestions(value, filters);
   };
 
   // Every navigation goes through here so it is remembered as a recent search.
   const go = (label, href) => {
+    clearTimeout(suggestTimer.current);
+    suggestRequest.current += 1;
+    setSuggestLoading(false);
     addRecentSearch(label, href);
     setOpen(inline);
     router.push(href);
@@ -441,16 +498,19 @@ function CustomizedHook({
 
   // What the dropdown lists right now, in display order (for arrow-key movement).
   const typing = !!inputValue.trim();
-  // While typing: the city's matching projects first (in ranking order), then the
+  const hasFilterActive = hasFilterPicks(filters);
+  const showFilteredResults = typing || hasFilterActive;
+
+  // While typing or filtering: the city's matching projects first (in ranking order), then the
   // API's suggestions without duplicates.
-  const localMatches = typing ? matchProjects(cityProjects, inputValue) : [];
+  const localMatches = showFilteredResults ? matchProjects(cityProjects, inputValue, filters) : [];
   const localSlugs = new Set(localMatches.map((p) => p.slug));
   const merged = [
     ...suggestions.filter((o) => o.type === "listing"),
     ...localMatches,
     ...suggestions.filter((o) => o.type !== "listing" && !localSlugs.has(o.slug)),
   ];
-  const groups = typing
+  const groups = showFilteredResults
     ? groupSuggestions(merged)
     : [
         { title: "Recent searches", kind: "recent", items: recent },
@@ -462,7 +522,7 @@ function CustomizedHook({
         { title: "Popular searches", kind: "chips", items: quickSearches },
       ].filter((g) => g.items.length);
   const options = groups.flatMap((g) => g.items);
-  const showSkeleton = typing && suggestLoading && merged.length === 0;
+  const showSkeleton = showFilteredResults && suggestLoading && merged.length === 0;
   const isOpen = open && (options.length > 0 || showSkeleton);
   const listId = inline ? "property-search-list-sheet" : "property-search-list";
   const optionId = (i) => `${listId}-opt-${i}`;

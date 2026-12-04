@@ -83,6 +83,10 @@ a:link {
   margin-top: 0.5rem;
 }
 
+:root[data-theme="onyx"] .navLogoOnSurface {
+  content: url("/logos/nav-white-compact.webp");
+}
+
 .navBarLink {
   text-decoration: none;
   text-transform: none;
@@ -147,7 +151,7 @@ a:link {
   display: flex;
   justify-content: space-evenly;
   align-items: center;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   padding: 10px;
   border-radius: 15px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -182,7 +186,7 @@ a:link {
 }
 
 .icon {
-  color: #707070;
+  color: var(--theme-muted, #707070);
 }
 
 .select-container {
@@ -264,7 +268,7 @@ a:link {
 
 .search-button {
   background: var(--color-gold);
-  color: white;
+  color: var(--theme-on-accent, white);
   border: none;
   border-radius: 20px;
   font-size: 10px;
@@ -308,7 +312,7 @@ a:link {
 }
 .line {
   height: 1px;
-  border-bottom: 1px solid #dcaa4c;
+  border-bottom: 1px solid var(--theme-accent, #dcaa4c);
 }
 
 .carouselContainer {
@@ -427,7 +431,7 @@ a:link {
   top: 0;
   width: 100%;
   z-index: 1000;
-  background-color: white;
+  background-color: var(--theme-surface, white);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   transition: all 0.3s ease-in-out;
 }
@@ -687,7 +691,7 @@ Projects Highlight CSS
 .loader-container {
   height: 100vh;
   width: 100vw;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -793,8 +797,8 @@ Projects Highlight CSS
   margin: 0;
   font-family: var(--font-body);
   padding: 25px;
-  background: #fff;
-  color: #111;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-ink, #111);
   display: flex;
   justify-content: center;
   align-items: center;

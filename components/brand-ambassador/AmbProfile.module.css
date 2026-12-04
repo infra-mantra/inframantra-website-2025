@@ -1,7 +1,7 @@
 .homeHero {
   width: 100%;
   padding: 2rem 0.3rem;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
 }
 .container {
   padding: 0 15px;

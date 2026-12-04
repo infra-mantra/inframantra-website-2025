@@ -1,104 +1,218 @@
 import React, { useState } from "react";
-import REVIEW_VIDEOS from "./reviewVideosData.js";
+import Link from "next/link";
 import styles from "./ReviewVideos.module.css";
 
-/*
-  Testimonial videos, in the reviews section's left info panel.
+const CUSTOMER_VIDEOS = [
+  {
+    id: "rUD62Ie2hbU",
+    label: "DLF Homeowner Experience & Advisory Story",
+    tag: "DLF Story",
+    filter: "dlf",
+    caption: "Verified Homeowner",
+    thumb: "https://i.ytimg.com/vi/rUD62Ie2hbU/maxresdefault.jpg",
+  },
+  {
+    id: "amvS_XbgT2I",
+    label: "Saan Verdante, Sector 95 Testimonial",
+    tag: "Saan Verdante",
+    filter: "saan",
+    caption: "Customer Testimonial",
+    thumb: "https://i.ytimg.com/vi/amvS_XbgT2I/maxresdefault.jpg",
+  },
+  {
+    id: "QgfzVCo38hk",
+    label: "Godrej Air, Sector 85 Homebuyer Story",
+    tag: "Godrej Air",
+    filter: "godrej",
+    caption: "Customer Testimonial",
+    thumb: "https://i.ytimg.com/vi/QgfzVCo38hk/maxresdefault.jpg",
+  },
+  {
+    id: "a7jYt5uxNfk",
+    label: "Vatika Seven Elements Experience",
+    tag: "Vatika Seven",
+    filter: "vatika",
+    caption: "Customer Review",
+    thumb: "https://i.ytimg.com/vi/a7jYt5uxNfk/maxresdefault.jpg",
+  },
+  {
+    id: "D-PpdJeoivQ",
+    label: "Luxury Residence Homeowner Spotlight",
+    tag: "Spotlight",
+    filter: "spotlight1",
+    caption: "Real Experience",
+    thumb: "https://i.ytimg.com/vi/D-PpdJeoivQ/maxresdefault.jpg",
+  },
+  {
+    id: "XjMixfztk6g",
+    label: "Seamless Handover & Advisory Journey",
+    tag: "Advisory",
+    filter: "spotlight2",
+    caption: "Real Experience",
+    thumb: "https://i.ytimg.com/vi/XjMixfztk6g/maxresdefault.jpg",
+  },
+];
 
-  Built to match the Shorts rail higher up the page — same scroller, same card
-  treatment, same play button. See ReviewVideos.module.css for the one deliberate
-  difference (16:9 rather than 9:16) and why.
+const FILTER_PILLS = [
+  { id: "all", label: "All (6)" },
+  { id: "dlf", label: "DLF Story" },
+  { id: "saan", label: "Saan Verdante" },
+  { id: "godrej", label: "Godrej Air" },
+  { id: "vatika", label: "Vatika Seven" },
+];
 
-  Facade, for the same reason as the Shorts rail: a YouTube iframe is roughly
-  700 KB - 1 MB of third-party JavaScript each, and six of them on the home page
-  would undo the script-evaluation work done on it. Until a card is clicked, each
-  item is one optimised thumbnail and a play triangle drawn in CSS.
-
-  Thumbnails go through /_next/image (i.ytimg.com is allowlisted in next.config.js),
-  which converts them to AVIF and resizes to the card — a 125 KB source lands around
-  6 KB.
-*/
-
-/*
-  maxresdefault for everything, Shorts included.
-
-  The obvious rule — oardefault for Shorts, maxresdefault for standard uploads —
-  is wrong here twice over. Four of these six have no vertical thumbnail at all
-  (oardefault returns a 120x90 grey placeholder), and the two that do are the only
-  ones a 9:16 frame would suit anyway.
-
-  maxresdefault exists at a true 1280x720 for all six, which is the native aspect
-  of these cards, so nothing is cropped.
-*/
-const thumbFor = ({ id }) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-
-const embedFor = (id) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
-
-const VideoCard = ({ item, playing, onPlay }) => {
-  if (playing) {
-    return (
-      <div className={styles.rvidCard}>
-        <iframe
-          className={styles.rvidFrame}
-          src={embedFor(item.id)}
-          title={item.label}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
-      </div>
-    );
-  }
-
-  return (
-    <button
-      type="button"
-      className={styles.rvidCard}
-      onClick={() => onPlay(item.id)}
-      aria-label={`Play ${item.caption}: ${item.label}`}
-    >
-      {/*
-        Plain <img> with an explicit /_next/image URL rather than next/image: this
-        sits inside a horizontal scroller where next/image's wrapper divs fight the
-        flex sizing, and the src is known at build time.
-      */}
-      <img
-        className={styles.rvidThumb}
-        src={`/_next/image?url=${encodeURIComponent(thumbFor(item))}&w=384&q=70`}
-        alt=""
-        width={240}
-        height={135}
-        loading="lazy"
-        decoding="async"
-      />
-      <span className={styles.rvidPlay} aria-hidden="true" />
-      <span className={styles.rvidLabel}>{item.label}</span>
-    </button>
+export default function ReviewVideos({ items, title = "Hear It From Homeowners" }) {
+  const videoList = items && items.length >= 4 ? items : CUSTOMER_VIDEOS;
+  const [activeFilter, setActiveFilter] = useState("all");
+  const [activeVideoId, setActiveVideoId] = useState(videoList[0]?.id || "rUD62Ie2hbU");
+  const [isPlaying, setIsPlaying] = useState(false);
+  const availablePills = FILTER_PILLS.filter(
+    (pill) => pill.id === "all" || videoList.some((video) => video.filter === pill.id)
   );
-};
 
-/*
-  `items` comes from the CMS via getStaticProps (ReviewsWall passes it through).
-  The bundled list stands in when that fetch failed or had nothing, so this rail
-  is never empty.
-*/
-const ReviewVideos = ({ items, title = "Hear it from them" }) => {
-  const [playing, setPlaying] = useState(null);
-  const videos = items || REVIEW_VIDEOS;
+  // Filtered videos based on pill selection
+  const displayedVideos =
+    activeFilter === "all"
+      ? videoList
+      : videoList.filter((v) => v.filter === activeFilter);
+
+  // Main video in player
+  const mainVideo =
+    videoList.find((v) => v.id === activeVideoId) || displayedVideos[0] || videoList[0];
+
+  const handleFilterClick = (filterId) => {
+    setActiveFilter(filterId);
+    if (filterId !== "all") {
+      const match = videoList.find((v) => v.filter === filterId);
+      if (match) {
+        setActiveVideoId(match.id);
+      }
+    }
+    setIsPlaying(false);
+  };
+
+  const handleSelectTab = (videoObj) => {
+    setActiveVideoId(videoObj.id);
+    setIsPlaying(true);
+  };
 
   return (
-    <div className={styles.rvidStrip}>
-      <div className={styles.rvidHead}>
-        <h3 className={styles.rvidTitle}>{title}</h3>
-        <span className={styles.rvidCount}>{videos.length} videos</span>
+    <div className={styles.rvidCard}>
+      {/* Main video and story list stay together in the same grid during playback. */}
+      <div
+        className={`${styles.rvidVideoLayout} ${
+          isPlaying ? styles.rvidVideoLayoutPlaying : ""
+        }`}
+      >
+        {/* Main Player Frame */}
+        <div
+          className={`${styles.rvidMainFrame} ${
+            isPlaying ? styles.rvidMainFramePlaying : ""
+          }`}
+        >
+          {isPlaying ? (
+            <div className={styles.rvidFrameWrap}>
+              <iframe
+                className={styles.rvidIframe}
+                src={`https://www.youtube-nocookie.com/embed/${mainVideo.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+                title={mainVideo.label}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+              <button
+                type="button"
+                className={styles.rvidFloatingClose}
+                onClick={() => setIsPlaying(false)}
+                aria-label="Close video"
+              >
+                ✕ Close
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              className={styles.rvidPosterBtn}
+              onClick={() => setIsPlaying(true)}
+              aria-label={`Play ${mainVideo.label}`}
+            >
+              <img
+                className={styles.rvidPosterImg}
+                src={mainVideo.thumb || `https://i.ytimg.com/vi/${mainVideo.id}/maxresdefault.jpg`}
+                alt={mainVideo.label}
+                width={480}
+                height={270}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className={styles.rvidPosterOverlay}>
+                <span className={styles.rvidTagBadge}>
+                  <span className={styles.rvidBadgeIconSm}>▶</span>
+                  {mainVideo.tag || "Verified Buyer"}
+                </span>
+                <span className={styles.rvidPlayPulse} aria-hidden="true">
+                  <span className={styles.rvidPlayPulseIcon}>▶</span>
+                </span>
+                <p className={styles.rvidPosterTitle}>{mainVideo.label}</p>
+              </div>
+            </button>
+          )}
+        </div>
+
+        {/* Keep story tabs visible so another video can play in this frame. */}
+        <div className={styles.rvidSideStack} role="group" aria-label="Customer testimonial videos">
+            {displayedVideos.map((item) => {
+              const isSelected = mainVideo.id === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  className={`${styles.rvidSideTab} ${
+                    isSelected ? styles.rvidSideTabActive : ""
+                  }`}
+                  onClick={() => handleSelectTab(item)}
+                  title={`Play ${item.label}`}
+                >
+                  <div className={styles.rvidThumbWrap}>
+                    <img
+                      className={styles.rvidThumbImg}
+                      src={item.thumb || `https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg`}
+                      alt={item.label}
+                      width={52}
+                      height={32}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className={styles.rvidThumbPlay} aria-hidden="true">
+                      ▶
+                    </span>
+                  </div>
+                  <div className={styles.rvidTabMeta}>
+                    <div className={styles.rvidTabTopRow}>
+                      <span className={styles.rvidTabTag}>
+                        <span className={styles.rvidBadgeIconSm}>▶</span>
+                        {item.tag || "Story"}
+                      </span>
+                      {isSelected && <span className={styles.rvidNowPlayingBadge}>Active</span>}
+                    </div>
+                    <p className={styles.rvidTabTitle}>{item.label}</p>
+                  </div>
+                </button>
+              );
+            })}
+        </div>
       </div>
-      <div className={styles.rvidRow}>
-        {videos.map((item) => (
-          <VideoCard key={item.id} item={item} playing={playing === item.id} onPlay={setPlaying} />
-        ))}
+
+      {/* Card Footer with Link to /testimonials Page */}
+      <div className={styles.rvidCardFooter}>
+        <p className={styles.rvidFooterText}>
+          Over 3,500+ happy families trust Inframantra with their dream home.
+        </p>
+        <Link href="/testimonials">
+          <a className={styles.rvidTestimonialsBtn} title="Explore all verified testimonials">
+            Read All Testimonials
+          </a>
+        </Link>
       </div>
     </div>
   );
-};
-
-export default ReviewVideos;
+}

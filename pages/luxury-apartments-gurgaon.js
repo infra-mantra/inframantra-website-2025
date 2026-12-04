@@ -513,7 +513,7 @@ const LuxuryApartmentsGurgaon = () => {
 
       {/* BACKDROP */}
       <CustomBackdrop open={backdropOpen} onClose={handleClose}>
-        <PropertyPageFloatingContact name={selectedPropertyName} />
+        <PropertyPageFloatingContact name={selectedPropertyName} onClose={handleClose} />
       </CustomBackdrop>
     </Wrapper>
   );

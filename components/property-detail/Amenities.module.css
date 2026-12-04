@@ -1,7 +1,7 @@
 .amenities-container {
   margin: 0 auto;
   padding: 20px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding-bottom: 0px;
   border-radius: 12px;
 }
@@ -119,7 +119,7 @@
   justify-content: center;
   gap: 10px;
   padding: 16px 10px 14px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #f1e3bf;
   border-radius: 16px;
   box-shadow: 0 4px 14px rgba(17, 17, 17, 0.05);
@@ -128,7 +128,7 @@
 
 .amenities-container .amenities-grid .amenity-item:hover {
   transform: translateY(-3px);
-  border-color: #e7b554;
+  border-color: var(--theme-accent, #e7b554);
   box-shadow: 0 10px 24px rgba(214, 158, 52, 0.18);
 }
 
@@ -153,14 +153,14 @@
   font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 /* "+N more": gold tile that reads as a button */
 .amenities-container .amenities-grid .has-more-amenties {
   flex-direction: column;
   gap: 4px;
-  border: 1.5px dashed #e7b554;
+  border: 1.5px dashed var(--theme-accent, #e7b554);
   background: linear-gradient(180deg, #fffaf0 0%, #fff1d2 100%);
   box-shadow: none;
 }
@@ -234,4 +234,13 @@
   .amenities-container .amenity-item :global(.amenity-icon) {
     transition: none;
   }
+}
+
+/* Compact amenity tiles without shrinking labels below a readable size. */
+.amenities-container .amenities-grid { gap: 8px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.amenities-container .amenities-grid .amenity-item { gap: 6px; padding: 9px 6px; border-radius: 12px; }
+.amenities-container .amenity-item :global(.amenity-icon) { width: 44px; height: 44px; padding: 8px; }
+.amenities-container .amenity-item :global(.amenity-label) { font-size: 12px; line-height: 1.25; }
+@media (max-width: 768px) {
+  .amenities-container .amenities-grid { width: 100%; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 7px; }
 }

@@ -45,7 +45,7 @@
   height: 40px;
   border-radius: 50%;
   border: 1px solid rgba(217, 162, 60, 0.5);
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--pm-ink);
   display: grid;
   place-items: center;
@@ -191,3 +191,14 @@
     display: none; /* swipe on touch screens */
   }
 }
+
+
+/* A compact browsable media rail for the property sidebar. */
+.pm-close { position: absolute; top: 6px; right: 6px; z-index: 2; padding: 5px 9px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; background: rgba(13,20,32,.85); color: #fff; font: 600 11px var(--font-body); cursor: pointer; }
+.pm-close:focus-visible { outline: 3px solid var(--theme-accent, #e7b554); outline-offset: 2px; }
+.property-sidebar-videos .pm-track { gap: 8px; }
+.property-sidebar-videos .pm-vertical { width: clamp(120px, 44%, 150px); }
+.property-sidebar-videos .pm-landscape { width: min(88%, 280px); }
+.property-sidebar-videos .pm-arrow { width: 34px; height: 34px; }
+.property-sidebar-videos .pm-play { width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+@media (max-width: 768px) { .property-sidebar-videos .pm-root { padding: 0; } }

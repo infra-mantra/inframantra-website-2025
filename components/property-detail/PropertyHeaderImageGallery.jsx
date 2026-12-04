@@ -57,6 +57,7 @@ function PropertyHeaderImageGallery({
   const boxRef = useRef(null);
   const galleryRef = useRef(null);
   const [isVideoOpen, setIsVideoOpen] = useState(false);
+  const [galleryReady, setGalleryReady] = useState(false);
   const videoFrameRef = useRef(null);
   const videoId = getYouTubeId(propertyData?.videoUrl?.[0]);
   // Built eagerly from props rather than in an effect. As deferred state this
@@ -68,6 +69,7 @@ function PropertyHeaderImageGallery({
   );
 
   useEffect(() => {
+    setGalleryReady(false);
     setgalleryImages(toGalleryItems(imageGallery, projectName));
   }, [imageGallery, projectName]);
 
@@ -276,13 +278,13 @@ function PropertyHeaderImageGallery({
 
   const renderOverlays = () => (
     <>
-      <div className={phg["left-gradient-overlay"]} />
       {propertyData?.propertyLogo?.[0] && (
         <div className={phg["orgbg"]}>
           <img
-            src={propertyData.propertyLogo[0]}
+            src={optimizedSrc(propertyData.propertyLogo[0], 256, 72)}
             alt={`${projectName} logo`}
             className={phg["developer-logo-floating"]}
+            decoding="async"
           />
         </div>
       )}
@@ -432,6 +434,7 @@ function PropertyHeaderImageGallery({
           {imageGallery?.[0]?.url && (
             <img
               className={phg["pg-lcp-base"]}
+              style={{ visibility: galleryReady ? "hidden" : "visible" }}
               src={optimizedSrc(imageGallery[0].url, 1200, 70)}
               srcSet={[640, 1080, 1200, 1920]
                 .map((w) => `${optimizedSrc(imageGallery[0].url, w, 70)} ${w}w`)
@@ -447,6 +450,7 @@ function PropertyHeaderImageGallery({
             ref={galleryRef}
             key={galleryImages?.[0]?.original}
             items={mobileItems}
+            onImageLoad={() => setGalleryReady(true)}
             thumbnailPosition="bottom"
             showThumbnails /* hidden on desktop by CSS */
             showPlayButton
@@ -454,7 +458,6 @@ function PropertyHeaderImageGallery({
             showNav
             lazyLoad
             additionalClass="property-image-gallery"
-            autoPlay
             slideInterval={3000}
             slideDuration={450}
             infinite

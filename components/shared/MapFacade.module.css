@@ -1,16 +1,15 @@
-/* MapFacade.jsx — saved map picture first, live Google map after a click.
-   Class names are prefixed (mf) because CSS-module names aren't hashed on this site. */
 .mfMap {
   position: relative;
   width: 100%;
   overflow: hidden;
   border-radius: inherit;
-  background: #eef0f2;
+  background: #070d19;
 }
 
 .mfFrame,
 .mfPreview,
-.mfPreview img {
+.mfNightImage,
+.mfWorldOverlay {
   display: block;
   width: 100%;
   height: 100%;
@@ -24,8 +23,62 @@
   cursor: pointer;
 }
 
-.mfPreview img {
-  object-fit: cover;
+.mfNightImage,
+.mfWorldOverlay {
+  position: absolute;
+  inset: 0;
+}
+
+.mfNightImage { object-fit: contain; }
+
+.mfCity { color: #e0e8f4; }
+.mfFeaturedCity { color: #ffcf72; }
+
+.mfCity path,
+.mfFeaturedCity path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 3;
+}
+
+.mfCity circle,
+.mfFeaturedCity circle,
+.mfCity text,
+.mfFeaturedCity text { fill: currentColor; }
+
+.mfCity text,
+.mfFeaturedCity text {
+  font-family: var(--font-body, sans-serif);
+  font-size: 12px;
+  font-weight: 500;
+  stroke: #070d19;
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.mfFeaturedCity text {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mfFeaturedCity circle {
+  filter: drop-shadow(0 0 2px #ffcf72);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mfWorldOverlay[data-reveal-cities="false"] > g { opacity: 0; }
+
+  .mfWorldOverlay[data-reveal-cities="true"] > g {
+    animation: mfRevealCity 400ms ease-out calc(180ms + var(--mf-city-index) * 120ms) both;
+  }
+
+  @keyframes mfRevealCity {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 .mfHint {
@@ -34,8 +87,9 @@
   bottom: 10px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(20, 20, 24, 0.75);
-  color: #fff;
+  background: #10192a;
+  color: #f4f7fd;
+  border: 1px solid #75839b;
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
@@ -44,10 +98,10 @@
 
 .mfPreview:hover .mfHint,
 .mfPreview:focus-visible .mfHint {
-  background: var(--color-gold-dark);
+  border-color: #ffcf72;
 }
 
 .mfPreview:focus-visible {
-  outline: 2px solid var(--color-gold-dark);
-  outline-offset: 2px;
+  outline: 2px solid #ffcf72;
+  outline-offset: -2px;
 }

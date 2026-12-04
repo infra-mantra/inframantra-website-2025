@@ -37,26 +37,29 @@ export default function PremiumPropertyMainComponent({ shorts }) {
 
   // Fetch data whenever selectedCity changes
   useEffect(() => {
+    const controller = new AbortController();
     const fetchCityData = async (city) => {
       try {
         setLoading(true);
         setError(null);
 
         const response = await axios.get(
-          `${process.env.apiUrl1}/property/citywise/${city}?localityLimit=4`
+          `${process.env.apiUrl1}/property/citywise/${city}?localityLimit=4`,
+          { signal: controller.signal }
         );
 
         const data = response.data;
-        if (data) {
+        if (data && !controller.signal.aborted) {
           setCityPremiumProperties(data?.mainCity?.properties || []);
           setLocalitiesPremiumProperties(data?.localities || []);
           setOtherCityPremiumProperties(data?.otherCityProperties || []);
         }
       } catch (err) {
+        if (controller.signal.aborted) return;
         console.error("❌ Error fetching premium properties:", err);
         setError("Failed to load premium properties.");
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
@@ -64,6 +67,7 @@ export default function PremiumPropertyMainComponent({ shorts }) {
     if (selectedCity) {
       fetchCityData(selectedCity);
     }
+    return () => controller.abort();
   }, [selectedCity]);
 
   return (
@@ -81,7 +85,7 @@ export default function PremiumPropertyMainComponent({ shorts }) {
           button), so no YouTube JavaScript loads until a card is clicked. minHeight
           reserves the row so nothing below it shifts when the cards mount. */}
       <LazyOnVisible
-        minHeight={[576, 467, 469]}
+        minHeight={[460, 467, 469]}
         rootMargin="250px"
         placeholder={<ShortsSkeleton />}
       >
@@ -114,7 +118,7 @@ export default function PremiumPropertyMainComponent({ shorts }) {
         />
       </LazyOnVisible>
 
-      <LazyOnVisible minHeight={[465, 835, 522]}>
+      <LazyOnVisible minHeight={[457, 827, 490]}>
         <AdsBanner />
       </LazyOnVisible>
 

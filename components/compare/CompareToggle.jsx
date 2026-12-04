@@ -52,6 +52,8 @@ export default function CompareToggle({ property, variant = "overlay", className
       onClick={onClick}
       // stop the card's mousedown/touch handlers (e.g. Swiper drag) from treating this as a card tap
       onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchEnd={(e) => e.stopPropagation()}
     >
       <span className={styles.cmpt_box} aria-hidden="true">
         {added ? (

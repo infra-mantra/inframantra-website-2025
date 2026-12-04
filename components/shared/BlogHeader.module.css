@@ -23,7 +23,7 @@
   /* width: 20%; */
 }
 .blogBannerContent .pageWidth h1 {
-  color: #000;
+  color: var(--theme-ink, #000);
   font-family: var(--font-body);
   font-size: 1.6rem;
   font-style: normal;
@@ -37,7 +37,7 @@
 .blogDivider {
   width: 68%;
   height: 0.0625rem;
-  background-color: #000000;
+  background-color: var(--theme-border, #000);
   margin: 10px 0;
 }
 .blogHeaderContent > div {

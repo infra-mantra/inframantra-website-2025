@@ -2,7 +2,7 @@
    list of places), with a refreshed look. */
 
 .white-box.location-map-section {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #ececec;
   border-radius: 16px;
   padding: 18px;
@@ -46,16 +46,16 @@
   border: 1px solid #f1e3bf;
   border-radius: 999px;
   background: #fffaf0;
-  color: #333;
+  color: var(--theme-body, #333);
   font-size: 13.5px;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .near-location li:hover {
-  border-color: #e7b554;
+  border-color: var(--theme-accent, #e7b554);
   background: #fff4dc;
 }
 
@@ -88,7 +88,7 @@
   background: rgba(231, 181, 84, 0.18);
   color: #8a6a24;
   font-size: 11.5px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .near-location li.active .lm-chip-count {
@@ -131,8 +131,8 @@
   border-bottom: 1px solid #f1e3bf;
   text-align: left;
   font-size: 15px;
-  font-weight: 600;
-  color: #1a1a1a;
+  font-weight: 500;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .near-distance tbody tr {
@@ -185,15 +185,15 @@
 }
 
 .near-distance tbody tr.is-active .lm-item-icon {
-  background: #e7b554;
-  color: #fff;
+  background: var(--theme-accent, #e7b554);
+  color: var(--theme-on-accent, #fff);
 }
 
 .lm-item-name {
   min-width: 0;
   font-size: 14px;
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .lm-item-dist {
@@ -205,7 +205,7 @@
   background: #fff8e1;
   color: #8a6a24;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .lm-item-dist svg {
@@ -273,3 +273,15 @@
     gap: 8px;
   }
 }
+
+
+/* Compact map and list while retaining room for controls and labels. */
+.white-box.location-map-section { padding: 14px; }
+.d-map-box { margin-bottom: 12px; }
+.map { height: 280px; margin-bottom: 10px; }
+.near-location li { padding: 7px 10px; font-family: var(--font-body); font-size: 13px; font-weight: 500; }
+.near-distance th { padding: 10px 12px; font-family: var(--font-body); font-size: 13px; font-weight: 500; }
+.near-distance td { padding: 8px 12px; }
+.lm-item-name { font-family: var(--font-body); font-size: 13px; font-weight: 500; }
+.lm-item-icon { width: 30px; height: 30px; }
+@media (max-width: 768px) { .white-box.location-map-section { padding: 10px; } .map { height: 230px; } .near-distance td { padding: 8px; } }

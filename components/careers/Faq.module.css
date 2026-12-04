@@ -92,7 +92,7 @@
 .faqCtaIcon {
   width: 44px;
   height: 44px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 50%;
   display: flex;
   align-items: center;

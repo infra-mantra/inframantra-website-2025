@@ -165,6 +165,7 @@ function PropertyHeaderContact({ name }) {
           <a
             href="https://inframantra.com/page/terms-conditions"
             target="_blank"
+            rel="noreferrer"
             style={{ color: "blue" }}
           >
             {" "}
@@ -174,6 +175,7 @@ function PropertyHeaderContact({ name }) {
           <a
             href="https://inframantra.com/page/privacy-policy"
             target="_blank"
+            rel="noreferrer"
             style={{ color: "blue" }}
           >
             {" "}

@@ -23,10 +23,10 @@ function NotFoundPage() {
               <div className={styles.notFoundPageDesktopLeftFlex}>
                 <h2>404</h2>
                 <h4>
-                  <span style={{ color: "#E4A951" }}>Oops! </span>Seems You've Taken a Wrong Turn.
+                  <span style={{ color: "#E4A951" }}>Oops! </span>Seems You&apos;ve Taken a Wrong Turn.
                 </h4>
                 <p>
-                  But don't worry, our expert sales team is here to help you find your perfect home.
+                  But don&apos;t worry, our expert sales team is here to help you find your perfect home.
                   Let us guide you back on track!
                 </p>
                 <Button
@@ -51,7 +51,7 @@ function NotFoundPage() {
           <div className={styles.notFoundPageDesktopContainer}>
             <h2>404</h2>
             <h4>
-              <span style={{ color: "#E4A951" }}>Oops! </span>Seems You've Taken a Wrong Turn.
+              <span style={{ color: "#E4A951" }}>Oops! </span>Seems You&apos;ve Taken a Wrong Turn.
             </h4>
             <Image
               src="https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/home-building.png"
@@ -60,7 +60,7 @@ function NotFoundPage() {
               height={500}
             />
             <p>
-              But don't worry, our expert sales team is here to help you find your perfect home. Let
+              But don&apos;t worry, our expert sales team is here to help you find your perfect home. Let
               us guide you back on track!
             </p>
             <Button

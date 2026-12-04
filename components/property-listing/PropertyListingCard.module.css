@@ -161,7 +161,7 @@
   margin-left: 0.5rem;
   font-size: 11px;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   text-transform: none;
   letter-spacing: normal;
   font-family: var(--font-body);
@@ -188,7 +188,7 @@
   margin: 0;
   font-size: 19px;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   line-height: 1.3;
   font-family: var(--font-body);
 }
@@ -403,8 +403,8 @@
   height: 36px;
   border-radius: 50%;
   border: 1.5px solid #d4af37; /* gold border */
-  background: #fff;
-  color: #333;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-body, #333);
   font-size: 15px;
   display: flex;
   justify-content: center;
@@ -564,7 +564,7 @@
     align-items: center;
     font-size: 16px;
     box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.2);
-    background: #fff;
+    background: var(--theme-surface, #fff);
     border: 0.5px solid rgb(221, 219, 219);
   }
 

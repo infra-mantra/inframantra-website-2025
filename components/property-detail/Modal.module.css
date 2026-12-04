@@ -21,7 +21,7 @@
   right: -420px;
   width: 420px;
   height: 100vh;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
   transition: right 0.35s ease;
   z-index: 1201;
@@ -39,7 +39,7 @@
 .slide-modal-header {
   flex-shrink: 0;
   padding: 0px 10px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--theme-border, #eee);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -87,7 +87,7 @@
 }
 
 .slide-modal-body::-webkit-scrollbar-thumb {
-  background: #e7b554;
+  background: var(--theme-accent, #e7b554);
   border-radius: 6px;
 }
 @media screen and (max-width: 768px) {

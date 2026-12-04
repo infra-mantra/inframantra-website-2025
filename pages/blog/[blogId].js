@@ -6,8 +6,8 @@ import { useRouter } from "next/router";
 import Wrapper from "../../components/shared/Wrapper.jsx";
 import PageHeader from "../../components/shared/BlogPageHeader.jsx";
 import BlogContent from "../../components/blog/BlogContent.jsx";
-import HomePageCta from "../../components/shared/forms/SinglePropertyCta.jsx";
 import ArticleSchema from "../../components/shared/ArticleSchema.jsx";
+import BrandingBanner from "../../components/shared/BrandingBanner.jsx";
 
 const BlogDetail = ({ allData }) => {
   // getStaticProps deliberately returns `allData: null` as a soft fallback when
@@ -18,13 +18,6 @@ const BlogDetail = ({ allData }) => {
   const router = useRouter();
 
   const { id, blogType, slug } = detail || {};
-
-  const [popForm, setPopForm] = useState(false);
-  const toggleFAQ = (index) => {
-    setActiveIndex(activeIndex === index ? null : index);
-  };
-  const onClickOff = (val) => setPopForm(val);
-  const handleform = () => setPopForm(true);
 
   const [redirecting, setRedirecting] = useState(false);
 
@@ -73,16 +66,11 @@ const BlogDetail = ({ allData }) => {
     );
   }
 
-  // Same soft fallback when the CMS returned nothing at all: show the loader
-  // rather than reading .title off an undefined `detail`. ISR (revalidate: 30)
-  // retries the fetch, so a transient CMS failure resolves on a later request.
   if (!detail) {
     return (
-      <div style={{ padding: "2rem", textAlign: "center" }}>
-        <div className="loader-container">
-          <div className="spinner" />
-        </div>
-      </div>
+      <Wrapper title="Story unavailable">
+        <PageHeader data={{ title: "This story is temporarily unavailable" }} />
+      </Wrapper>
     );
   }
 
@@ -103,7 +91,8 @@ const BlogDetail = ({ allData }) => {
         keyword={detail.metaKeyword || ""}
       >
         <ArticleSchema detail={detail} type="BlogPosting" path={`/blog/${slug}`} />
-        <PageHeader classes="" date={headerData.date} data={headerData} />
+        <PageHeader data={{ ...headerData, image: headerData.image || headerData.thumbnail }} />
+        <BrandingBanner compact />
         <BlogContent
           detailContent={detail}
           name={detail.name}

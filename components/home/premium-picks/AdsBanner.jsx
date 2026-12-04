@@ -98,7 +98,16 @@ function AdsBanner() {
   };
 
   return (
-    <div className={styles.imgContainer}>
+    <section className={styles.imgContainer} aria-label="Featured projects">
+      <div className={styles.sectionHeader}>
+        <div>
+          <span className={styles.eyebrow}>CURATED FOR YOU</span>
+          <h2 className={styles.title}>Featured <span>Projects</span></h2>
+        </div>
+        <a className={styles.projectLink} href={`/property/${PROJECTS[active].slug}`}>
+          Explore project
+        </a>
+      </div>
       <div
         ref={cardRef}
         className={`${styles.adCard} ${hero.inCard}`}
@@ -142,7 +151,7 @@ function AdsBanner() {
           onClick={() => goTo(active + 1)}
         />
       </div>
-    </div>
+    </section>
   );
 }
 

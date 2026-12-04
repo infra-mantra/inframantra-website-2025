@@ -6,10 +6,10 @@ const Share = ({ content }) => {
   const [copySuccess, setCopySuccess] = useState("");
   // Get the current page's URL
   const router = useRouter();
-  const url = `https://inframantra.com${router.asPath}`; // Combine base URL with the current path
+  const url = `https://inframantra.com${router.asPath.split("#")[0]}`;
+  const encodedUrl = encodeURIComponent(url);
 
   const handleCopy = () => {
-    const textToCopy = "Link copied"; // Replace this with your actual text
     navigator.clipboard
       .writeText(url)
       .then(() => {
@@ -27,7 +27,7 @@ const Share = ({ content }) => {
       <div className="share">
         {/* WhatsApp Share */}
         <a
-          href={`https://api.whatsapp.com//send?text=${url}`}
+          href={`https://api.whatsapp.com/send?text=${encodedUrl}`}
           title="Share on WhatsApp" // Tooltip added here
           className="menu-item whatsapp_share_btn"
           target="_blank"
@@ -39,7 +39,7 @@ const Share = ({ content }) => {
 
         {/* LinkedIn Share */}
         <a
-          href={`https://www.linkedin.com/shareArticle?mini=true&url=${url}`}
+          href={`https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}`}
           title="Share on LinkedIn" // Tooltip added here
           className="menu-item linkedin_share_btn"
           target="_blank"
@@ -52,7 +52,7 @@ const Share = ({ content }) => {
 
         {/* Facebook Share */}
         <a
-          href={`https://www.facebook.com/sharer/sharer.php?u=${url}`}
+          href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
           title="Share on Facebook" // Tooltip added here
           className="menu-item facebook_share_btn"
           target="_blank"
@@ -65,7 +65,7 @@ const Share = ({ content }) => {
 
         {/* Twitter Share */}
         <a
-          href={`https://twitter.com/intent/tweet?url=${url}`}
+          href={`https://twitter.com/intent/tweet?url=${encodedUrl}`}
           title="Share on Twitter" // Tooltip added here
           className="menu-item twitter_share_btn"
           target="_blank"
@@ -81,20 +81,19 @@ const Share = ({ content }) => {
         </a>
 
         {/* Copy Link (Email Share) */}
-        <p
+        <button
+          type="button"
+          aria-label="Copy story link"
           className="menu-item twitter_copy_clip"
-          style={{ display: "inline-block" }}
+          style={{ display: "inline-block", border: 0, background: "none", cursor: "pointer" }}
           onClick={handleCopy}
         >
-          <img src="/icons/share/Vector.svg" alt="Email" />
-        </p>
+          <img src="/icons/share/Vector.svg" alt="" />
+        </button>
 
         {/* Success Message */}
         {copySuccess && (
-          <p
-            className="menu-item twitter_copy_clip"
-            style={{ display: "inline-block", color: "green" }}
-          >
+          <p role="status" style={{ color: "var(--theme-ink, #201c17)" }}>
             {copySuccess}
           </p>
         )}

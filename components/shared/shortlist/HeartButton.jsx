@@ -55,6 +55,8 @@ export default function HeartButton({
       onClick={onClick}
       // stop the card's mousedown/touch handlers (e.g. Swiper drag) treating this as a card tap
       onMouseDown={(e) => e.stopPropagation()}
+      onTouchStart={(e) => e.stopPropagation()}
+      onTouchEnd={(e) => e.stopPropagation()}
     >
       <span key={burst} className={`${styles.heartIcon} ${burst && liked ? styles.heartPop : ""}`}>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">

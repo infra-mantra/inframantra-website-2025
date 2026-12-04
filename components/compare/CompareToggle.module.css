@@ -57,7 +57,7 @@
 .cmpt_on .cmpt_box {
   background: var(--color-gold);
   border-color: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
 }
 
 /* Over a card photo: bottom-right corner, above the photo's shade gradient */

@@ -91,6 +91,7 @@ function PropertyListingCardMobile({
                         alt={property.name}
                         className={styles.propertyListingImage}
                         loading={index === 0 ? "eager" : "lazy"}
+                        fetchpriority={index === 0 ? "high" : "low"}
                         decoding="async"
                       />
 
@@ -232,14 +233,14 @@ function PropertyListingCardMobile({
                         <button
                           className={`${cb.cbBtn} ${cb.cbEnquire}`}
                           type="button"
-                          onClick={() => onOpenBackdrop(property.name)}
+                          onClick={() => onOpenBackdrop(property)}
                         >
                           Enquire Now
                         </button>
                         <button
                           className={`${cb.cbBtn} ${cb.cbBrochure}`}
                           type="button"
-                          onClick={() => onOpenBackdrop(property.name)}
+                          onClick={() => onOpenBackdrop(property)}
                           title="Download Brochure"
                         >
                           <svg

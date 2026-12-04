@@ -34,7 +34,7 @@ function CalcHero({
       <div className={styles.heroInner}>
         <img
           className={styles.heroBrand}
-          src="https://inframantra.blr1.cdn.digitaloceanspaces.com/logos/inframantraLogo(1).webp"
+          src="/logos/logo-white.webp"
           alt="Inframantra"
           width="170"
           height="34"

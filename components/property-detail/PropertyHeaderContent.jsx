@@ -5,6 +5,7 @@ import Propertycard from "./PropertyCard.jsx";
 import PopUpForm from "../shared/forms/CTANEW.jsx";
 import CompareToggle from "../compare/CompareToggle.jsx";
 import HeartButton from "../shared/shortlist/HeartButton.jsx";
+import { optimizedSrc } from "../lib/imageUrl.js";
 
 function PropertyHeaderHigh({ propertyData, name }) {
   const [isHighlightModalOpen, setIsHighlightModalOpen] = useState(false);
@@ -136,12 +137,10 @@ function PropertyHeaderHigh({ propertyData, name }) {
           </div>
 
           <div className="property-header-images">
-            <img
-              src={propertyData.propertyLogo[0]}
-              alt={`${propertyData.name} logo`}
-              className="logo_individual_page"
-            />
-            <button
+            {propertyData.propertyLogo?.[0] && (
+              <img src={optimizedSrc(propertyData.propertyLogo[0], 256, 72)} alt={`${propertyData.name} logo`} className="logo_individual_page" decoding="async" />
+            )}
+            {propertyData.coordinates?.lat != null && propertyData.coordinates?.lng != null && <button
               type="button"
               className="property-map-btn"
               aria-label={`View ${propertyData.name} on Google Maps`}
@@ -155,15 +154,13 @@ function PropertyHeaderHigh({ propertyData, name }) {
                 alt=""
               />
               <span className="property-map-btn-label">View on map</span>
-            </button>
+            </button>}
             <CompareToggle property={propertyData} variant="inline" />
             <HeartButton property={propertyData} variant="inline" />
 
-            <img
-              className="property-image"
-              src={propertyData.developer.developerImg}
-              alt={`${propertyData.developer.name} logo`}
-            />
+            {propertyData.developer?.developerImg && propertyData.developer.developerImg !== propertyData.propertyLogo?.[0] && (
+              <img className="property-image" src={optimizedSrc(propertyData.developer.developerImg, 256, 72)} alt={`${propertyData.developer.name || "Developer"} logo`} loading="lazy" decoding="async" />
+            )}
           </div>
         </div>
       </header>

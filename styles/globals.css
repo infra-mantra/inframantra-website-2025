@@ -6,10 +6,134 @@
   --text-body: #333;
   --border: #d6cfc0;
   --nav-h: 90px;
+  --theme-on-accent: #211508;
+}
+
+:root[data-theme="evergreen"] {
+  --theme-page: #e5eee7;
+  --theme-soft: #dce9df;
+  --theme-dark: #183c34;
+  --theme-dark-deep: #102b25;
+  --color-gold: #b6a06d;
+  --color-gold-dark: #6d582f;
+  --color-gold-light: #d8c79d;
+  --color-ink: #20352f;
+  --color-ink-muted: #4d6156;
+  --color-body: #424c46;
+  --color-surface: #f4f8f2;
+  --color-border: #dce4dc;
+  --color-luxury: #183c34;
+  --gold: #a58a55;
+  --gold-light: #d8c79d;
+  --dark: #20352f;
+  --text: #20352f;
+  --text-body: #424c46;
+  --border: #dce4dc;
+}
+
+:root[data-theme="pearl"] {
+  --theme-page: #f6ece0;
+  --theme-soft: #efe1d1;
+  --theme-dark: #344456;
+  --theme-dark-deep: #243142;
+  --color-gold: #c99c71;
+  --color-gold-dark: #77502e;
+  --color-gold-light: #dfc4a6;
+  --color-ink: #293342;
+  --color-ink-muted: #5f5855;
+  --color-body: #454951;
+  --color-surface: #fff8ef;
+  --color-border: #e7ded4;
+  --color-luxury: #344456;
+  --gold: #b18458;
+  --gold-light: #dfc4a6;
+  --dark: #293342;
+  --text: #293342;
+  --text-body: #454951;
+  --border: #e7ded4;
+}
+
+:root[data-theme="onyx"] {
+  color-scheme: dark;
+  --theme-error: #ff9994;
+  --theme-partner-logo-opacity: 1;
+  --theme-page: #0d0c0b;
+  --theme-soft: #211b14;
+  --theme-dark: #211910;
+  --theme-dark-deep: #090807;
+  --color-gold: #e8bf69;
+  --color-gold-dark: #e8bf69;
+  --color-gold-light: #f6db9a;
+  --color-ink: #faf0dc;
+  --color-ink-muted: #c6b89f;
+  --color-body: #dfd2bc;
+  --color-surface: #191612;
+  --color-border: #705e40;
+  --color-luxury: #302417;
+  --theme-on-accent: #211508;
+}
+
+:root[data-theme="onyx"] .twitter_copy_clip img {
+  filter: invert(1);
+}
+
+:root[data-theme="sapphire"] {
+  --theme-page: #e5ebf6;
+  --theme-soft: #d8e2f3;
+  --theme-dark: #172d51;
+  --theme-dark-deep: #0b172b;
+  --color-gold: #9daee2;
+  --color-gold-dark: #354d82;
+  --color-gold-light: #c3cffa;
+  --color-ink: #172e53;
+  --color-ink-muted: #47597a;
+  --color-body: #334765;
+  --color-surface: #f2f6ff;
+  --color-border: #bdcbe5;
+  --color-luxury: #172d51;
+  --theme-on-accent: #172344;
+}
+
+:root[data-theme="burgundy"] {
+  --theme-page: #f5e6eb;
+  --theme-soft: #ecd7df;
+  --theme-dark: #562235;
+  --theme-dark-deep: #31121e;
+  --color-gold: #d5a0a4;
+  --color-gold-dark: #822f4a;
+  --color-gold-light: #f1c3c7;
+  --color-ink: #4f1d30;
+  --color-ink-muted: #6f4554;
+  --color-body: #623848;
+  --color-surface: #fff3f5;
+  --color-border: #d9bbc7;
+  --color-luxury: #562235;
+  --theme-on-accent: #431c2a;
+}
+
+:root[data-theme]:not([data-theme="champagne"]) {
+  --theme-surface: var(--color-surface);
+  --theme-ink: var(--color-ink);
+  --theme-body: var(--color-body);
+  --theme-muted: var(--color-ink-muted);
+  --theme-border: var(--color-border);
+  --theme-accent: var(--color-gold);
+  --theme-accent-text: var(--color-gold-dark);
+}
+
+:root:is([data-theme="onyx"], [data-theme="sapphire"], [data-theme="burgundy"]) {
+  --gold: var(--color-gold);
+  --gold-light: var(--color-gold-light);
+  --dark: var(--color-ink);
+  --text: var(--color-ink);
+  --text-body: var(--color-body);
+  --border: var(--color-border);
 }
 
 html,
 body {
+  background-color: var(--theme-page, #fff);
+  color: var(--theme-ink, initial);
   overflow-x: clip;
   height: auto;
   scroll-behavior: smooth;
@@ -36,7 +160,7 @@ body {
 }
 .nri-swiper .swiper-button-next:hover,
 .nri-swiper .swiper-button-prev:hover {
-  background: #dcaa4c;
+  background: var(--theme-accent, #dcaa4c);
 }
 .nri-swiper .swiper-button-next::after,
 .nri-swiper .swiper-button-prev::after {
@@ -48,7 +172,7 @@ body {
   opacity: 1;
 }
 .nri-swiper .swiper-pagination-bullet-active {
-  background: #dcaa4c;
+  background: var(--theme-accent, #dcaa4c);
   transform: scale(1.2);
 }
 
@@ -104,6 +228,15 @@ h5,
 h6 {
   font-family: var(--font-body);
 }
+
+/* Keep section headings consistent on every route. Page and campaign hero
+   titles use h1 and retain their own display scale. */
+.main h2 {
+  font-size: var(--fs-h2) !important;
+  font-weight: var(--fw-semibold) !important;
+  line-height: var(--lh-tight) !important;
+  letter-spacing: var(--ls-heading) !important;
+}
 .leaflet-control-attribution a {
   display: none;
 }
@@ -128,7 +261,7 @@ h6 {
   margin: 26px 0 12px;
 }
 .content h4 {
-  color: #555555;
+  color: var(--theme-body, #555555);
   font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
@@ -540,7 +673,7 @@ h2.wp-block-heading {
   height: calc(33.333% - 20px); /* Each takes ~1/3 of height minus padding adjustment */
   /* Optional: minimum height for small screens */
   overflow: hidden;
-  background: white;
+  background: var(--theme-surface, white);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: all 0.3s ease;
@@ -559,7 +692,7 @@ h2.wp-block-heading {
   width: 100%;
   height: calc(33.333% - 20px); /* Each takes ~1/3 of height minus padding adjustment */
   overflow: hidden;
-  background: white;
+  background: var(--theme-surface, white);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   cursor: pointer;
   transition: all 0.3s ease;
@@ -845,47 +978,28 @@ h2.wp-block-heading {
 /* ---------- Home: space reserved for the Premium Picks block (pages/index.js) ----------
    That block (Premium Picks, Shorts, Services, Localities, Ad, Other Cities) renders
    client-side. Until its JS arrives, .premiumReserve holds the WHOLE block's height,
-   so the Blogs section below does not jump down by ~4000px when it mounts.
-   .premiumPicksContainer holds just Premium Picks' own height while its cards load.
-   Values = real heights measured with puppeteer, rounded DOWN so there is no gap. */
+   so the Blogs section below does not jump down when it mounts. */
 .premiumReserve {
-  min-height: 3985px;
-}
-.premiumPicksContainer {
-  min-height: 649px;
+  min-height: 3200px;
 }
 @media (min-width: 390px) {
   .premiumReserve {
-    min-height: 4020px;
+    min-height: 3200px;
   }
 }
 @media (min-width: 768px) {
   .premiumReserve {
-    min-height: 3939px;
-  }
-  .premiumPicksContainer {
-    min-height: 644px;
+    min-height: 3100px;
   }
 }
 @media (min-width: 1024px) {
   .premiumReserve {
-    min-height: 3845px;
-  }
-  .premiumPicksContainer {
-    min-height: 715px;
+    min-height: 3000px;
   }
 }
 @media (min-width: 1200px) {
   .premiumReserve {
-    min-height: 3662px;
-  }
-  .premiumPicksContainer {
-    min-height: 647px;
-  }
-}
-@media (min-width: 1600px) {
-  .premiumPicksContainer {
-    min-height: 624px;
+    min-height: 2900px;
   }
 }
 
@@ -893,8 +1007,8 @@ h2.wp-block-heading {
    Warm off-white band with hairline dividers, used on every other home section
    so the long page reads in clear chapters. */
 .home-alt-bg {
-  background: #faf7f2;
-  border-top: 1px solid #efe9dd;
-  border-bottom: 1px solid #efe9dd;
+  background: var(--theme-soft, #faf7f2);
+  border-top: 1px solid var(--theme-border, #efe9dd);
+  border-bottom: 1px solid var(--theme-border, #efe9dd);
   padding-block: clamp(32px, 4vw, 56px);
 }

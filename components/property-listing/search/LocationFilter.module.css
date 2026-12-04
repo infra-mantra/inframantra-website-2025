@@ -19,7 +19,7 @@
   padding: 0 10px 0 12px;
   border: 1px solid #e4e4e4;
   border-radius: 10px;
-  background: #fafafa;
+  background: var(--theme-soft, #fafafa);
   color: #8a8a8a;
   transition:
     border-color 0.2s ease,
@@ -29,7 +29,7 @@
 
 .lf-search:focus-within {
   border-color: var(--color-gold-dark);
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 0 0 3px rgba(11, 110, 33, 0.12);
 }
 
@@ -41,7 +41,7 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-family: inherit;
   font-size: 13.5px;
 }
@@ -54,7 +54,7 @@
   border: 0;
   border-radius: 50%;
   background: #ececec;
-  color: #555;
+  color: var(--theme-body, #555);
   font-size: 15px;
   line-height: 1;
   cursor: pointer;
@@ -66,7 +66,7 @@
   list-style: none;
   border: 1px solid #ececec;
   border-radius: 10px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
   max-height: 300px;
   overflow-y: auto;
@@ -104,7 +104,7 @@
   white-space: nowrap;
   font-size: 13.5px;
   font-weight: 500;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .lf-result-parent {
@@ -120,7 +120,7 @@
   padding: 2px 7px;
   border-radius: 999px;
   background: #f1f1f1;
-  color: #666;
+  color: var(--theme-muted, #666);
   font-size: 10.5px;
   font-weight: 500;
 }
@@ -178,7 +178,7 @@
   padding: 8px 6px 8px 10px;
   border: 0;
   background: transparent;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -198,7 +198,7 @@
   box-sizing: border-box;
   border-radius: 999px;
   background: #f0f0f0;
-  color: #666;
+  color: var(--theme-muted, #666);
   font-size: 11px;
   font-weight: 600;
   text-align: center;
@@ -226,7 +226,7 @@
 }
 
 .lf-toggle:hover {
-  background: #fbf3e1;
+  background: var(--theme-soft, #fbf3e1);
 }
 
 .lf-chevron {
@@ -255,8 +255,8 @@
   padding: 4px 6px 4px 10px;
   border: 1px solid #e4e4e4;
   border-radius: 999px;
-  background: #fff;
-  color: #333;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-body, #333);
   font-family: inherit;
   font-size: 12px;
   cursor: pointer;
@@ -344,7 +344,7 @@
 .lf-chip.is-current {
   border-color: var(--color-gold);
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   font-weight: var(--fw-medium);
 }
 
@@ -355,7 +355,7 @@
 
 .lf-chip.is-within {
   border-color: var(--color-gold);
-  background: #fbf3e1;
+  background: var(--theme-soft, #fbf3e1);
 }
 
 .lf-chip:disabled {

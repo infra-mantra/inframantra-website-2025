@@ -319,7 +319,7 @@ function MyApp({ Component, pageProps }) {
 
       if (needsUpdate) {
         const newUrl = path + "?" + currentParams.toString();
-        window.history.replaceState(null, "", newUrl);
+        window.history.replaceState(window.history.state || {}, "", newUrl);
       }
     };
 

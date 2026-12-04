@@ -69,7 +69,10 @@ export function getVideoThumbnail(item) {
 
 /** iframe src, only requested after the user clicks play. */
 export function getEmbedUrl(item) {
-  if (item.type === "instagram") return `https://www.instagram.com/reel/${item.id}/embed/`;
+  if (item.type === "instagram") {
+    const kind = item.url.match(/\/(reel|reels|p|tv)\//i)?.[1]?.toLowerCase() || "reel";
+    return `https://www.instagram.com/${kind === "reels" ? "reel" : kind}/${item.id}/embed/`;
+  }
   return `https://www.youtube-nocookie.com/embed/${item.id}?autoplay=1&rel=0&playsinline=1`;
 }
 

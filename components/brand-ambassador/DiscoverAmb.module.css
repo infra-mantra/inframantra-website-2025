@@ -38,7 +38,7 @@
 .serviceGrid {
   text-align: center;
   justify-content: left;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   padding: 40px;
   border-radius: 12px;
   min-height: 90%;

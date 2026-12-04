@@ -1,3 +1,4 @@
+import EditorialBrand from "../blog/EditorialBrand.jsx";
 import NoImage from "./NoImage.jsx";
 import Section from "./Section.jsx";
 import Share from "../../pages/share.js";
@@ -35,6 +36,7 @@ const PageHeader = (props) => {
         {/* Title and Date */}
         <div className={styles.blogBannerContent}>
           <div className={styles.pageWidth}>
+            <EditorialBrand />
             <p className={styles.date}>{date}</p>
             <h1>{title}</h1>
             {/* Share Section */}
@@ -48,7 +50,7 @@ const PageHeader = (props) => {
             <div>
               <picture className={styles.blogHeaderImageContainer}>
                 <img
-                  src={isDesktop ? image : thumbnail}
+                  src={isDesktop ? image : thumbnail || image}
                   alt={imageAlt || title || "Blog Image"}
                   className={styles.blogHeaderImage}
                 />

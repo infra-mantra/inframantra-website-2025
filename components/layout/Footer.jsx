@@ -4,6 +4,7 @@ import { MdLocationOn, MdEmail, MdArrowDropDown } from "react-icons/md";
 import { FaPhoneAlt } from "react-icons/fa";
 import Link from "next/link";
 import styles from "./Footer.module.css";
+import ThemePicker from "./ThemePicker.jsx";
 
 // Quick Search — premium-pick projects per city, hardcoded (no API call).
 // Gurgaon mirrors the citywise API (Oct 2026); refresh it when that list changes.
@@ -244,7 +245,7 @@ function Footer() {
         <div className={styles.footerFirstSectionCompanyDetailsWrapper}>
           <img
             src="/logos/logo-white.webp"
-            alt="Infra logo white"
+            alt="Inframantra"
             width={260}
             height={52}
             loading="lazy"
@@ -361,6 +362,7 @@ function Footer() {
           </p>
         </div>
         <div className={styles.footerSecondSectionCopyRightFlex}>
+          <ThemePicker />
           <p>Copyright @ {new Date().getFullYear()} Inframantra</p>
           <p>All Rights Reserved</p>
         </div>

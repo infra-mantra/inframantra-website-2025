@@ -1,13 +1,217 @@
 .brandAmb {
   width: 100%;
-  height: 100%;
-  background-color: #fff;
+  background: #0b111e;
+  padding: 64px 0;
+  box-sizing: border-box;
 }
-.brandAmb .container {
-  height: 100%;
-  width: 90%;
-}
+
 .container {
-  padding: 0 15px;
+  width: 90%;
+  max-width: 1100px;
   margin: 0 auto;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.videoHeader {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.videoEyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--theme-accent-text, #e7b554);
+  margin-bottom: 8px;
+}
+
+.videoTitle {
+  font-family: var(--font-body);
+  font-size: 32px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 12px 0;
+}
+
+.titleGold {
+  background: linear-gradient(135deg, #f3c365 0%, #c49332 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #c49332;
+}
+
+.videoSub {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: #94a3b8;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.videoWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(220, 170, 76, 0.3);
+  background: #000000;
+}
+
+.posterButton {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.posterButton picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.posterImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.posterButton:hover .posterImg {
+  transform: scale(1.025);
+}
+
+.posterOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.2) 0%, rgba(11, 17, 30, 0.6) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transition: background 0.3s ease;
+}
+
+.posterButton:hover .posterOverlay {
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.1) 0%, rgba(11, 17, 30, 0.45) 100%);
+}
+
+.playPulse {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b0e14;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 0 4px rgba(220, 170, 76, 0.35);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.posterButton:hover .playPulse {
+  transform: scale(1.12);
+  box-shadow: 0 12px 36px rgba(220, 170, 76, 0.5), 0 0 0 6px rgba(220, 170, 76, 0.45);
+}
+
+.playSvg {
+  transform: translateX(2px);
+}
+
+.posterBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(11, 17, 30, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(220, 170, 76, 0.5);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.badgeDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--theme-accent, #e7b554);
+  box-shadow: 0 0 8px #e7b554;
+}
+
+.iframeFrame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.iframeElement {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  padding: 8px 16px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.closeBtn:hover {
+  background: #0f172a;
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .brandAmb {
+    padding: 40px 0;
+  }
+
+  .videoTitle {
+    font-size: 24px;
+  }
+
+  .videoSub {
+    font-size: 14px;
+  }
+
+  .playPulse {
+    width: 56px;
+    height: 56px;
+  }
+
+  .posterBadge {
+    font-size: 12.5px;
+    padding: 6px 14px;
+  }
 }

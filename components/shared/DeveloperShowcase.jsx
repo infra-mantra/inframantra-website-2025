@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import s from "./DeveloperShowcase.module.css";
+import { optimizedSrc } from "../lib/imageUrl.js";
 
 /*
   "Our Developer Partners" — the home banner's partner marquee, in 3D.
@@ -136,7 +137,8 @@ export default function DeveloperShowcase() {
       <li key={`${dev._id || dev.name}${copy ? "-copy" : ""}`} aria-hidden={copy || undefined}>
         <Link href={`/property-listing/developer/${encodeURIComponent(dev.name)}`}>
           <a className={s.dsxTile} tabIndex={copy ? -1 : 0} title={dev.name}>
-            <img src={dev.developerImg} alt={copy ? "" : dev.name} loading="lazy" />
+            <img src={optimizedSrc(dev.developerImg, 256, 72)} alt={copy ? "" : dev.name}
+              loading="lazy" decoding="async" fetchpriority="low" />
           </a>
         </Link>
       </li>

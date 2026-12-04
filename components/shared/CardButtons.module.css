@@ -44,24 +44,24 @@
 }
 
 .cbEnquire {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--color-ink);
   border: 1px solid #d9d4ca;
 }
 
 .cbEnquire:hover {
-  background: #faf7f2;
+  background: var(--theme-soft, #faf7f2);
   border-color: var(--color-ink);
 }
 
 .cbBrochure {
-  background: #faf7f2;
-  color: #8a6410;
+  background: var(--theme-soft, #faf7f2);
+  color: var(--theme-accent-text, #8a6410);
   border: 1px dashed #e6d3a8;
 }
 
 .cbBrochure:hover {
-  background: #fbf3e2;
+  background: var(--theme-surface, #fbf3e2);
   border-style: solid;
   border-color: var(--color-gold);
 }

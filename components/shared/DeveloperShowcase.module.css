@@ -76,8 +76,8 @@
   padding: 18px 22px;
   box-sizing: border-box;
   border-radius: 12px;
-  background: #ffffff; /* pure white so logos with their own white box blend in */
-  border: 1px solid #efe9dd;
+  background: var(--theme-surface, #ffffff); /* pure white so logos with their own white box blend in */
+  border: 1px solid var(--theme-border, #efe9dd);
   box-shadow:
     inset 0 1px 0 #ffffff,
     inset 0 -2px 0 rgba(169, 120, 30, 0.12),

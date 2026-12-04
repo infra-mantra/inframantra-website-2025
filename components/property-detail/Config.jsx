@@ -84,8 +84,8 @@ function Config({ floorPlan = [], pdf, name }) {
           />
         ))}
 
-        <DownloadBrochure onClick={handleBrochureClick} />
       </div>
+      <DownloadBrochure onClick={handleBrochureClick} />
 
       {/* ---------------- MODAL ---------------- */}
       {showModal && <ModalView image={selectedImage} onClose={() => setShowModal(false)} />}

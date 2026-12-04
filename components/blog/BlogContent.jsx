@@ -126,7 +126,7 @@ export default function BlogContent({
         <div className={styles.flexLayout}>
           {/* ================= TOC ================= */}
           <aside className={`${styles.toc} ${tocOpen ? styles.tocOpen : ""}`}>
-            <h4 className={styles.tocHead} onClick={() => setTocOpen((v) => !v)}>
+            <button type="button" className={styles.tocHead} aria-expanded={tocOpen} onClick={() => setTocOpen((v) => !v)}>
               <span className={styles.tocHeadLeft}>
                 <svg
                   className={styles.tocIcon}
@@ -146,7 +146,7 @@ export default function BlogContent({
                 Table of Contents
               </span>
               <span className={styles.tocChevron}>▾</span>
-            </h4>
+            </button>
             <ul>{tocItems}</ul>
           </aside>
 
@@ -192,7 +192,7 @@ export default function BlogContent({
               </div>
 
               <div className={styles.sdLatestBlogs}>
-                {recent.map((b) => {
+                {recent.filter((b) => b.slug && b.slug !== slug).map((b) => {
                   const title = decodeEntities(b.title);
 
                   return (

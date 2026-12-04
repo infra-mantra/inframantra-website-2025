@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Wrapper from "../../components/shared/Wrapper.jsx";
 import PlanCalculator from "../../components/calculators/PlanCalculator.jsx";
 import CalcHero from "../../components/calculators/CalcHero.jsx";
@@ -90,8 +91,8 @@ function HomeBuyingPlanPage() {
           </ul>
           <p>
             When your plan is ready, confirm the instalment with our{" "}
-            <a href="/calculators/home-loan-emi">EMI Calculator</a> and check the loan your salary
-            supports with the <a href="/calculators/loan-eligibility">Eligibility Calculator</a>.
+            <Link href="/calculators/home-loan-emi">EMI Calculator</Link> and check the loan your salary
+            supports with the <Link href="/calculators/loan-eligibility">Eligibility Calculator</Link>.
           </p>
         </section>
 

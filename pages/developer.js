@@ -3,8 +3,10 @@ import Section from "../components/shared/Section.jsx";
 import Wrapper from "../components/shared/Wrapper.jsx";
 import Link from "next/link";
 import NoImage from "../components/shared/NoImage.jsx";
-import PageHeader from "../components/shared/PageHeader.jsx";
 import styles from "./developer.module.css";
+
+const DeveloperBannerImage = "/banner/banner-2000x436.webp";
+const DeveloperBannerMobileImage = "/banner/banner-750x436.webp";
 
 // One developer-card placeholder (image + name + description + stats + button).
 function DeveloperCardSkeleton() {
@@ -33,11 +35,6 @@ function DeveloperCardSkeleton() {
 }
 
 export default function Developers({ allData }) {
-  let data = {
-    image: allData.meta.bannerImage,
-    title: "Developers", // shown as the animated overlay on the banner
-  };
-
   const itemsPerPage = 9;
   const maxPaginationButtons = 5;
   const [currentPage, setCurrentPage] = useState(1);
@@ -47,24 +44,6 @@ export default function Developers({ allData }) {
   const [expanded, setExpanded] = useState({}); // developer id -> description expanded?
   const isFirst = useRef(true); // page 1 is already loaded from getStaticProps
   const totalPages = Math.ceil(totalDevelopers / itemsPerPage);
-
-  const [image, setImage] = useState("");
-
-  const handleImage = () => {
-    setImage(window.innerWidth >= 769 ? "desktop" : "mobile");
-    data.image =
-      window.innerWidth >= 769
-        ? "https://inframantra.blr1.cdn.digitaloceanspaces.com/developer/bannerImages/website%20%20developers2.1.avif"
-        : "https://inframantra.blr1.cdn.digitaloceanspaces.com/developer/bannerImages/website%20%20developers2.2.avif";
-  };
-
-  useEffect(() => {
-    handleImage();
-    window.addEventListener("resize", handleImage);
-    return () => {
-      window.removeEventListener("resize", handleImage);
-    };
-  }, []);
 
   useEffect(() => {
     // Skip the first run — page 1 is already rendered from getStaticProps, so no
@@ -115,7 +94,19 @@ export default function Developers({ allData }) {
       description={allData.meta.metaDescription}
       image={allData.meta.bannerImage}
     >
-      <PageHeader data={data} />
+      <div className={styles.developerBrandBanner}>
+        <picture>
+          <source media="(max-width: 767px)" srcSet={DeveloperBannerMobileImage} />
+          <img
+            src={DeveloperBannerImage}
+            alt=""
+            width="2000"
+            height="436"
+            fetchPriority="high"
+          />
+        </picture>
+        <h1>Developers</h1>
+      </div>
       <Section
         classes={`${styles.aboutProjectWrapper} ${styles.pageWidthContainerDeve}`}
         pageWidth="container"

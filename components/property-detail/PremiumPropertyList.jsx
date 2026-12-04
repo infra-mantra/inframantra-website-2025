@@ -1,5 +1,4 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React from "react";
 
 import PremiumPicksSection from "../home/premium-picks/PropertyCard.jsx";
 import { PremiumCardsSkeleton } from "../home/HomeSkeletons.jsx";
@@ -14,30 +13,9 @@ import "swiper/css/pagination";
 import sim from "./PremiumPropertyList.module.css";
 import { useAutoplayWhenVisible } from "../shared/useAutoplayWhenVisible";
 
-function PremiumProperty({ city }) {
-  const [premiumProperties, setPremiumProperties] = useState([]);
-  const [loading, setLoading] = useState(true); // true while similar properties fetch
-  const onSwiper = useAutoplayWhenVisible(); // autoplay only once the slider is on screen
-
-  useEffect(() => {
-    let alive = true;
-    const fetchCityData = async () => {
-      try {
-        const response = await axios.get(`${process.env.apiUrl1}/property/premium/${city}`);
-        if (alive) setPremiumProperties(response?.data?.data || []);
-      } catch (err) {
-        console.error("Error fetching premium properties:", err);
-      } finally {
-        if (alive) setLoading(false);
-      }
-    };
-
-    setLoading(true);
-    fetchCityData();
-    return () => {
-      alive = false;
-    };
-  }, [city]);
+function PremiumProperty({ properties = [], loading = false }) {
+  const premiumProperties = properties;
+  const onSwiper = useAutoplayWhenVisible();
 
   // While loading → show a skeleton (keep the heading so the section reads the same).
   if (loading) {
@@ -75,7 +53,7 @@ function PremiumProperty({ city }) {
             480: { slidesPerView: 1.6, spaceBetween: 16 },
             768: { slidesPerView: 2.5, spaceBetween: 20 },
             1024: {
-              slidesPerView: Math.min(4, premiumProperties.length),
+              slidesPerView: 3,
               spaceBetween: 24,
             },
           }}
@@ -83,7 +61,7 @@ function PremiumProperty({ city }) {
           grabCursor
         >
           {premiumProperties.map((property) => (
-            <SwiperSlide key={property._id}>
+            <SwiperSlide key={property._id || property.id || property.slug}>
               <PremiumPicksSection property={property} />
             </SwiperSlide>
           ))}

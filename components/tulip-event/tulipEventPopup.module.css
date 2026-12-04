@@ -41,7 +41,7 @@
   max-height: 92vh;
   overflow: hidden;
 
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 16px;
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.32);
 
@@ -86,7 +86,7 @@
 }
 
 .tm_closeBtn:hover {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   transform: rotate(90deg);
 }
 
@@ -261,7 +261,7 @@
 
 .tm_input:focus {
   outline: none;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-color: #b08d4f;
   box-shadow: 0 0 0 3px rgba(176, 141, 79, 0.14);
 }
@@ -306,7 +306,7 @@
 .tm_phoneInput:focus {
   border-color: #b08d4f !important;
   box-shadow: 0 0 0 3px rgba(176, 141, 79, 0.14) !important;
-  background: #fff !important;
+  background: var(--theme-surface, #fff) !important;
 }
 
 .tm_phoneButton {

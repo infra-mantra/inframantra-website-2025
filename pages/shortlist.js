@@ -145,7 +145,7 @@ export default function ShortlistPage() {
             </svg>
             <h2>Your shortlist is empty</h2>
             <p>Save properties you like and compare or enquire about them together.</p>
-            <Link href="/property-listing/search/property-in-india">
+            <Link href="/property-listing/search/property-in-india" passHref legacyBehavior>
               <a className={`${styles.slp_btn} ${styles.slp_btnPrimary}`}>Explore properties</a>
             </Link>
           </div>

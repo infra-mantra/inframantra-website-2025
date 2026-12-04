@@ -35,10 +35,16 @@ export default function PropertyCard({ property }) {
   const [enquiryOpen, setEnquiryOpen] = React.useState(false);
   const router = useRouter();
   const status = titleCase(property.status);
-  const location = [property.subLocality?.name, property.locality?.name]
+  const locParts = [property.subLocality?.name, property.locality?.name]
     .map((x) => (x || "").trim())
-    .filter(Boolean)
-    .join(", ");
+    .filter(Boolean);
+  const location =
+    locParts.length > 0
+      ? locParts.join(", ")
+      : [property.city?.name, property.location, property.address]
+          .map((x) => (x || "").trim())
+          .filter(Boolean)
+          .join(", ");
   const src = errored ? FALLBACK : property.imageGallery?.url || FALLBACK;
 
   const goToProperty = () => {
@@ -82,21 +88,23 @@ export default function PropertyCard({ property }) {
         <div className={styles.propertyContent}>
           <h3 className={styles.propertyTitle}>{property.name}</h3>
 
-          <p className={styles.propertyLocation}>
-            <svg
-              viewBox="0 0 24 24"
-              width="13"
-              height="13"
-              aria-hidden="true"
-              className={styles.pcPin}
-            >
-              <path
-                d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
-                fill="currentColor"
-              />
-            </svg>
-            <span>{location}</span>
-          </p>
+          {location && (
+            <p className={styles.propertyLocation}>
+              <svg
+                viewBox="0 0 24 24"
+                width="13"
+                height="13"
+                aria-hidden="true"
+                className={styles.pcPin}
+              >
+                <path
+                  d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"
+                  fill="currentColor"
+                />
+              </svg>
+              <span>{location}</span>
+            </p>
+          )}
 
           {property.configuration && (
             <p className={styles.propertyConfig}>{property.configuration}</p>

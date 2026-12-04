@@ -37,7 +37,7 @@ const AboutUsPageHeader = ({ allData }) => {
 
   return (
     <Wrapper title={metaTitle} description={metaDescription}>
-      <div>
+      <div style={{ width: "100%", overflowX: "hidden" }}>
         <AboutSection />
         <Vision />
         <CoreValues />

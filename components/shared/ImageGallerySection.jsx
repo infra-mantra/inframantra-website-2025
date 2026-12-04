@@ -1,14 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import styles from "./ImageGallerySection.module.css";
-
-const CDN = "https://inframantra.blr1.cdn.digitaloceanspaces.com";
+import BrandInspirationSection from "../home/campaign/BrandInspirationSection.jsx";
 
 const AUTOPLAY_MS = 3600;
 
 /* Real moments at Inframantra, shown as an interactive expanding-panel gallery
-   with a scroll-triggered staggered entrance and a story-style progress bar. */
-// Self-hosted, pre-compressed WebP (served with immutable cache). The originals
-// were huge — brand.jpg alone was 2.7 MB (8192x5464); these are ~15-71 KB each.
+   alongside the #RealEstateKeRealExperts video and advisory cards stacked vertically. */
 const itemData = [
   { img: `/gallery/img2514.webp`, caption: "Celebrating Our Milestones" },
   { img: `/gallery/img5639.webp`, caption: "Times of India Award" },
@@ -58,61 +55,74 @@ const ImageGallerySection = () => {
       <span className={styles.igGlowB} aria-hidden="true" />
 
       <div className={styles.igInner}>
+        {/* Top Header: Moments & Milestones | Frames of Excellence */}
         <div className={styles.igHeader}>
-          <span className={styles.igEyebrow}>
-            <span className={styles.igEyebrowDot} />
-            Moments &amp; Milestones
-          </span>
-          <h2 className={styles.igTitle}>
-            Frames of <span>Excellence</span>
-          </h2>
-          <p className={styles.igSubtitle}>
-            Where vision meets reality — the moments, milestones and people behind every home we
-            deliver.
-          </p>
+          <div className={styles.igHeaderLeft}>
+            <span className={styles.igEyebrow}>
+              <span className={styles.igEyebrowDot} />
+              Moments &amp; Milestones
+            </span>
+            <h2 className={styles.igTitle}>
+              <span>#RealEstateKeRealExperts</span> Inspiration
+            </h2>
+          </div>
+
         </div>
 
-        <div
-          className={`${styles.igAccordion} ${paused ? styles.paused : ""}`}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {itemData.map((it, i) => (
-            <figure
-              key={i}
-              className={`${styles.igPanel} ${i === active ? styles.active : ""}`}
-              style={{ animationDelay: `${0.12 + i * 0.09}s` }}
-              onMouseEnter={() => {
-                setActive(i);
-                setPaused(true);
-              }}
-              onClick={() => setActive(i)}
+        {/* 2-Column Body:
+            Left Column: Stacked Cards (Card 1: Culture/Events/Reviews/Hosting on top, Card 2: Guru Randhawa below)
+            Right Column: Interactive Expanding Accordion Gallery */}
+        <div className={styles.igBodyGrid}>
+          {/* Left Column: Stacked Cards in place of the circled text */}
+          <div className={styles.igCardsStackCol}>
+            <BrandInspirationSection embedded={true} />
+          </div>
+
+          {/* Right Column: Expanding Accordion Gallery */}
+          <div className={styles.igGalleryCol}>
+            <div
+              className={`${styles.igAccordion} ${paused ? styles.paused : ""}`}
+              onMouseLeave={() => setPaused(false)}
             >
-              <img
-                src={it.img}
-                alt=""
-                aria-hidden="true"
-                loading="lazy"
-                className={styles.igPanelBg}
-              />
-              <img src={it.img} alt={it.caption} loading="lazy" className={styles.igPanelImg} />
-              <span className={styles.igScrim} aria-hidden="true" />
-              <span className={styles.igShine} aria-hidden="true" />
-              <span className={styles.igRing} aria-hidden="true" />
+              {itemData.map((it, i) => (
+                <figure
+                  key={i}
+                  className={`${styles.igPanel} ${i === active ? styles.active : ""}`}
+                  style={{ animationDelay: `${0.12 + i * 0.09}s` }}
+                  onMouseEnter={() => {
+                    setActive(i);
+                    setPaused(true);
+                  }}
+                  onClick={() => setActive(i)}
+                >
+                  <img
+                    src={it.img}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    className={styles.igPanelBg}
+                  />
+                  <img src={it.img} alt={it.caption} loading="lazy" className={styles.igPanelImg} />
+                  <span className={styles.igScrim} aria-hidden="true" />
+                  <span className={styles.igShine} aria-hidden="true" />
+                  <span className={styles.igRing} aria-hidden="true" />
 
-              <span className={styles.igVLabel} aria-hidden="true">
-                <span>{it.caption}</span>
-              </span>
+                  <span className={styles.igVLabel} aria-hidden="true">
+                    <span>{it.caption}</span>
+                  </span>
 
-              <figcaption className={styles.igLabel}>
-                <span className={styles.igIndex}>{String(i + 1).padStart(2, "0")}</span>
-                <span className={styles.igLabelText}>{it.caption}</span>
-              </figcaption>
+                  <figcaption className={styles.igLabel}>
+                    <span className={styles.igIndex}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={styles.igLabelText}>{it.caption}</span>
+                  </figcaption>
 
-              {i === active && (
-                <span key={active} className={styles.igProgress} aria-hidden="true" />
-              )}
-            </figure>
-          ))}
+                  {i === active && (
+                    <span key={active} className={styles.igProgress} aria-hidden="true" />
+                  )}
+                </figure>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -2,7 +2,7 @@
 .footerWrapper {
   width: 100%;
   height: 75vh;
-  background: linear-gradient(180deg, #131317 0%, #08080a 100%);
+  background: linear-gradient(180deg, var(--theme-dark, #131317), var(--theme-dark-deep, #08080a));
   border-top: 3px solid var(--color-gold);
   display: flex;
   flex-direction: column;
@@ -269,6 +269,77 @@
   margin-bottom: -8px;
 }
 
+.themePicker {
+  min-inline-size: 0;
+  max-width: 100%;
+  margin: 0 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+.themePicker legend,
+.themeOption input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+}
+
+.themeOptions {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.themeOption {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  cursor: pointer;
+}
+
+.themeOption:hover .themeSwatch,
+.themeOption input:checked + .themeSwatch {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 3px;
+}
+
+.themeOption input:focus-visible + .themeSwatch {
+  box-shadow: 0 0 0 7px var(--theme-dark-deep, #1a1b1d);
+  outline: 2px dashed var(--color-gold-light);
+  outline-offset: 5px;
+}
+
+.themeSwatch {
+  width: 22px;
+  height: 22px;
+  border: 1px solid #e3d3b4;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #111 50%, #dcaa4c 50%);
+}
+
+.themeSwatch[data-palette="evergreen"] {
+  background: linear-gradient(135deg, #183c34 50%, #a58a55 50%);
+}
+
+.themeSwatch[data-palette="pearl"] {
+  background: linear-gradient(135deg, #fbfaf8 50%, #b18458 50%);
+}
+
+.themeSwatch[data-palette="onyx"] {
+  background: linear-gradient(135deg, #0d0c0b 50%, #e8bf69 50%);
+}
+
+.themeSwatch[data-palette="sapphire"] {
+  background: linear-gradient(135deg, #172d51 50%, #9daee2 50%);
+}
+
+.themeSwatch[data-palette="burgundy"] {
+  background: linear-gradient(135deg, #562235 50%, #d5a0a4 50%);
+}
+
 .footerSecondSectionLinksFlex > p {
   color: #ffff;
   font-size: 15px;
@@ -353,7 +424,7 @@
 /* Spinner */
 .spinner {
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #dcaa4c;
+  border-top: 4px solid var(--theme-accent, #dcaa4c);
   border-radius: 50%;
   width: 30px;
   height: 30px;
@@ -509,6 +580,14 @@
   }
 }
 
+/* Legal links use the same light body-text scale as the home page. */
+.footerSecondSectionLinksFlex a {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+}
+
 /* =========================================================================
    Responsive fix.
 
@@ -550,6 +629,10 @@
   gap: 12px 26px;
   padding: 16px 0 26px;
   margin-bottom: 0;
+}
+
+.footerSecondSectionCopyRightFlex > .themePicker {
+  width: 100%;
 }
 
 .footerSecondSectionLinksFlex {

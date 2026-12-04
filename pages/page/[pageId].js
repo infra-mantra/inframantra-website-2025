@@ -1,19 +1,22 @@
 import React from "react";
 import Wrapper from "../../components/shared/Wrapper.jsx";
 import Section from "../../components/shared/Section.jsx";
+import styles from "./[pageId].module.css";
 
 const DetailPage = ({ allData }) => {
   return (
     <Wrapper title={allData.detail.metaTitle} description={allData.detail.metaDescription}>
-      <Section classes="content-page-header" pageWidth="container">
-        <h1>{allData.detail.title}</h1>
-      </Section>
-      <Section classes="content-page-body" pageWidth="container">
-        <div
-          className="content"
-          dangerouslySetInnerHTML={{ __html: allData.detail.description }}
-        ></div>
-      </Section>
+      <div className={styles.legalPage}>
+        <Section classes="content-page-header" pageWidth="container">
+          <h1 className={`section-title ${styles.legalTitle}`}>{allData.detail.title}</h1>
+        </Section>
+        <Section classes="content-page-body" pageWidth="container">
+          <div
+            className={`content ${styles.legalContent}`}
+            dangerouslySetInnerHTML={{ __html: allData.detail.description }}
+          />
+        </Section>
+      </div>
     </Wrapper>
   );
 };

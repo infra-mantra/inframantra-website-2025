@@ -16,12 +16,12 @@
 .sectionHead h2 {
     font-weight: 700;
     text-align: center;
-    color: #333;
+    color: var(--theme-body, #333);
     line-height: 38.73px;
     padding: 0;
 }
 .sectionHead p {
-    color: #666;
+    color: var(--theme-muted, #666);
     font-weight: 400;
 }
 .fBlogsWrap {

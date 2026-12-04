@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useRouter } from "next/router"; // Replaces navigate from react-router-dom
 import styles from "./Service.module.css"; // Assuming you have a CSS module for styles
 
-function ServicesCard({ title, Icon, description, id, alt, index }) {
+function ServicesCard({ title, Icon, description, id, index }) {
   const router = useRouter();
   const [isDesktop, setIsDesktop] = useState(true);
   // console.log("##########",key,index)
@@ -46,10 +46,7 @@ function ServicesCard({ title, Icon, description, id, alt, index }) {
       <div className={styles.serviceCardHeaderRow}>
         <div className={styles.serviceCardIconContainer}>
           <div className={styles.serviceCardIconWrapper}>
-            {/* These cards sit below the fold, but the section renders as soon as its
-                chunk arrives, so the icons were fetching eagerly against the LCP hero.
-                One of them (SitevisitsHome.svg) is 166 KB. */}
-            <img src={Icon} alt={alt} loading="lazy" decoding="async" width="56" height="56" />
+            <Icon size={26} aria-hidden="true" focusable="false" />
           </div>
         </div>
         <div className={styles.serviceCardTitleContainer}>

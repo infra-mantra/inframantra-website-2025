@@ -31,32 +31,42 @@
 /* Polished gradient submit button */
 .homeCtaSubmitBtn {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(180deg, #e9bb63 0%, #dfa63c 100%);
-  color: #fff;
+  padding: 13px 24px;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
   border: none;
   border-radius: 999px;
   font-family: var(--font-body);
   font-size: 15px;
-  font-weight: 600;
-  /* Sentence case: SUBMIT in caps with 0.03em tracking read as a banner rather
-     than a control, and it was the only shouting element in the card. */
-  letter-spacing: 0.01em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(214, 158, 52, 0.3);
+  box-shadow: 0 4px 16px rgba(220, 170, 76, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    filter 0.18s ease;
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
 }
 .homeCtaSubmitBtn:hover {
-  transform: translateY(-1px);
-  filter: brightness(1.05);
-  box-shadow: 0 8px 20px rgba(214, 158, 52, 0.42);
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #f0c368 0%, #d1a13e 100%);
+  box-shadow: 0 8px 24px rgba(220, 170, 76, 0.5);
+  color: #000000;
 }
 .homeCtaSubmitBtn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px rgba(220, 170, 76, 0.55);
+}
+.ctaBtnArrow {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+.homeCtaSubmitBtn:hover .ctaBtnArrow {
+  transform: translateX(4px);
 }
 .homeCtaInnerWrapper {
   display: flex;
@@ -149,7 +159,7 @@
   box-shadow: 0 8px 18px rgba(217, 162, 60, 0.32);
 }
 .homeCtaIconBadgeVerify {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #f0e3c8;
   box-shadow: 0 4px 12px rgba(120, 90, 20, 0.12);
   font-size: 24px;
@@ -197,7 +207,7 @@ a.homeCtaContactValue:hover {
   background: transparent !important;
 }
 .homeCtaInnerWrapper {
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border: 1px solid #eef0f2;
   border-radius: 16px;
   box-shadow:
@@ -299,7 +309,7 @@ a.homeCtaContactValue:hover {
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.4px;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .homeCtaTitle span {
@@ -312,7 +322,7 @@ a.homeCtaContactValue:hover {
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: #707070;
+  color: var(--theme-muted, #707070);
 }
 
 /* Two columns: map + contact details on the left, the form on the right. A
@@ -515,7 +525,7 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0;
-  color: #707070;
+  color: var(--theme-muted, #707070);
   text-align: left;
 }
 
@@ -540,43 +550,92 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
    Class names start with "cta" (names are global on this site).
    ===================================================================== */
 
-/* Soft warm band. !important only because .homeApp above forces transparent. */
+/* Soft warm band with luxury champagne atmosphere. */
 .homeApp.ctaSection {
-  background: #faf7f2 !important;
-  border-top: 1px solid #efe9dd;
+  background: linear-gradient(180deg, var(--theme-soft, #fbf7ee), var(--theme-surface, #ffffff), var(--theme-soft, #fbf7ee)) !important;
+  border-top: 1px solid rgba(220, 170, 76, 0.28);
   /* Lets the body switch to two columns based on its OWN width, so the same
      component still stacks when it sits in a narrow property-page sidebar. */
   container-type: inline-size;
+  scroll-margin-top: 96px;
 }
 
 .ctaInner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(40px, 5vw, 72px) 6%;
+  padding: clamp(40px, 5vw, 68px) 6%;
 }
 
 /* ---------- heading ---------- */
 .ctaHeader {
   text-align: center;
-  margin-bottom: clamp(24px, 3vw, 40px);
+  margin-bottom: clamp(24px, 3vw, 36px);
 }
+
+.ctaEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #c98f2b;
+  background: rgba(231, 181, 84, 0.12);
+  border: 1px solid rgba(231, 181, 84, 0.38);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+.ctaEyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--theme-accent, #dcaa4c);
+  box-shadow: 0 0 8px 1px rgba(231, 181, 84, 0.7);
+  animation: ctaDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ctaDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
+}
+
 .ctaTitle {
   margin: 0 0 8px;
   font-family: var(--font-body);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--ls-heading);
-  color: var(--color-ink);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  color: var(--theme-ink, #0f172a);
 }
+
 .ctaTitle span {
-  color: var(--color-gold-dark);
+  background: linear-gradient(135deg, var(--theme-accent, #dcaa4c) 0%, #c49332 50%, #a67520 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #c49332;
+  font-weight: 800;
 }
+
 .ctaSubtitle {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--fs-subtitle);
-  color: var(--color-ink-muted);
+  font-size: 14px;
+  color: var(--theme-body, #555555);
+  line-height: 1.55;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ---------- body: stacked (form first), two equal columns when wide ---------- */
@@ -600,47 +659,128 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
 /* Shared card look */
 .ctaFormCard,
 .ctaInfoCard {
-  background: var(--color-surface);
-  border: 1px solid #efe9dd;
-  border-radius: 16px;
-  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.06);
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid rgba(220, 170, 76, 0.28);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(15, 23, 42, 0.05);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+}
+
+.ctaFormCard:hover,
+.ctaInfoCard:hover {
+  border-color: rgba(220, 170, 76, 0.55);
+  box-shadow: 0 12px 36px rgba(220, 170, 76, 0.12), 0 4px 14px rgba(15, 23, 42, 0.04);
 }
 
 /* ---------- form card ---------- */
 .ctaFormCard {
   display: flex;
   flex-direction: column;
-  padding: 28px 28px 0;
-  border-top: 3px solid var(--color-gold);
-  overflow: hidden; /* clips the picture to the card's rounded corner */
+  padding: 30px 28px 0;
+  border-top: 3px solid var(--theme-accent, #dcaa4c);
 }
+
 .ctaFormHead {
   margin-bottom: 18px;
 }
+
 .ctaFormTitle {
-  margin: 0 0 4px;
+  margin: 0 0 6px;
   font-family: var(--font-body);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
-  color: var(--color-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--theme-ink, #0f172a);
 }
+
+.ctaFormSubRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.ctaFormSubBadge {
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #0b0e14;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
 .ctaFormSub {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--fs-subtitle);
-  color: var(--color-ink-muted);
+  font-size: 13px;
+  color: var(--theme-muted, #64748b);
+  font-weight: 500;
 }
 
-/* Inputs: one consistent 48px height (scoped to this card only) */
+/* Inputs: one consistent 48px height with luxury styling */
 .ctaFormCard :global(.formGroup) {
   margin: 0 0 14px;
 }
+
 .ctaFormCard :global(.formGroup) input[type="text"],
 .ctaFormCard :global(.formGroup) input[type="email"],
 .ctaFormCard :global(.formGroup) input[type="tel"] {
   height: 48px;
+  width: 100%;
   box-sizing: border-box;
+  background: var(--theme-soft, #fbf9f5);
+  border: 1px solid rgba(220, 170, 76, 0.35);
+  border-radius: 12px;
+  padding: 0 16px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: var(--theme-ink, #0f172a);
+  transition: all 0.2s ease;
+}
+
+.ctaFormCard :global(.formGroup) input[type="text"]::placeholder,
+.ctaFormCard :global(.formGroup) input[type="email"]::placeholder,
+.ctaFormCard :global(.formGroup) input[type="tel"]::placeholder {
+  color: var(--theme-muted, #94a3b8);
+}
+
+.ctaFormCard :global(.formGroup) input[type="text"]:focus,
+.ctaFormCard :global(.formGroup) input[type="email"]:focus,
+.ctaFormCard :global(.formGroup) input[type="tel"]:focus {
+  background: var(--theme-surface, #ffffff);
+  border-color: #c49332;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(220, 170, 76, 0.22);
+}
+
+.ctaFormCard :global(.react-tel-input) :global(.form-control) {
+  height: 48px !important;
+  width: 100% !important;
+  background: var(--theme-soft, #fbf9f5) !important;
+  border: 1px solid rgba(220, 170, 76, 0.35) !important;
+  border-radius: 12px !important;
+  padding-left: 54px !important;
+  font-family: var(--font-body) !important;
+  font-size: 14px !important;
+  color: var(--theme-ink, #0f172a) !important;
+  transition: all 0.2s ease !important;
+}
+
+.ctaFormCard :global(.react-tel-input) :global(.form-control:focus) {
+  background: var(--theme-surface, #ffffff) !important;
+  border-color: #c49332 !important;
+  box-shadow: 0 0 0 3px rgba(220, 170, 76, 0.22) !important;
+}
+
+.ctaFormCard :global(.react-tel-input) :global(.flag-dropdown) {
+  background: var(--theme-soft, #f4ede0) !important;
+  border: 1px solid rgba(220, 170, 76, 0.35) !important;
+  border-radius: 12px 0 0 12px !important;
 }
 
 .ctaConsent {
@@ -649,13 +789,15 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   gap: 10px;
   margin: 4px 0 18px;
 }
+
 .ctaConsent input {
   flex: 0 0 16px;
   height: 16px;
   margin-top: 3px;
-  accent-color: var(--color-gold-dark);
+  accent-color: #c49332;
   cursor: pointer;
 }
+
 .ctaConsent label {
   font-family: var(--font-body);
   font-size: var(--fs-small);
@@ -663,10 +805,11 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   color: var(--color-body);
   cursor: pointer;
 }
+
 .ctaConsentIcon {
   margin-right: 6px;
   font-size: 15px;
-  color: #25d366; /* WhatsApp green, as before */
+  color: #25d366; /* WhatsApp green */
   vertical-align: -3px;
 }
 
@@ -679,10 +822,11 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   margin: 10px 0 0;
   font-family: var(--font-body);
   font-size: var(--fs-small);
-  color: var(--color-ink-muted);
+  color: var(--theme-muted, #64748b);
 }
+
 .ctaTrust svg {
-  color: var(--color-gold-dark);
+  color: #c49332;
 }
 
 .ctaDisclaimer {
@@ -693,11 +837,13 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   line-height: var(--lh-body);
   color: var(--color-ink-muted);
 }
+
 .ctaDisclaimer a {
-  color: var(--color-gold-dark);
+  color: #c49332;
   font-weight: var(--fw-medium);
   text-decoration: none;
 }
+
 .ctaDisclaimer a:hover {
   text-decoration: underline;
 }
@@ -708,10 +854,11 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  margin-top: auto; /* pushed to the bottom of an equal-height card */
+  margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid #efe9dd;
+  border-top: 1px solid rgba(220, 170, 76, 0.2);
 }
+
 .ctaCallText {
   margin: 0 0 20px;
   font-family: var(--font-body);
@@ -719,6 +866,7 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   font-weight: var(--fw-semibold);
   color: var(--color-ink);
 }
+
 .ctaCallImg {
   display: block;
   flex: 0 0 auto;
@@ -732,12 +880,14 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding: 20px;
+  padding: 22px;
 }
+
 .ctaMap {
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
-  box-shadow: 0 4px 14px rgba(26, 26, 26, 0.08);
+  border: 1px solid rgba(220, 170, 76, 0.25);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
 }
 
 .ctaContactList {
@@ -748,57 +898,94 @@ a.homeCtaContactItem:hover .homeCtaContactValue {
   flex-direction: column;
   gap: 16px;
 }
+
 .ctaContactList li {
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  transition: transform 0.2s ease;
 }
-/* 40px gold-tint circle (not solid gold) */
+
+.ctaContactList li:hover {
+  transform: translateX(2px);
+}
+
+/* 42px gold-tint badge */
 .ctaIcon {
-  flex: 0 0 40px;
-  height: 40px;
-  border-radius: 50%;
+  flex: 0 0 42px;
+  height: 42px;
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fbf3e2;
-  color: var(--color-gold-dark);
-  font-size: 19px;
+  background: linear-gradient(135deg, rgba(231, 181, 84, 0.16) 0%, rgba(196, 147, 50, 0.08) 100%);
+  border: 1px solid rgba(220, 170, 76, 0.38);
+  color: #c49332;
+  font-size: 20px;
+  box-shadow: 0 2px 8px rgba(220, 170, 76, 0.15);
+  transition: all 0.25s ease;
 }
+
+.ctaContactList li:hover .ctaIcon {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  border-color: #c49332;
+  box-shadow: 0 4px 14px rgba(220, 170, 76, 0.35);
+}
+
 .ctaContactText {
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
 }
+
 .ctaLabel {
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  color: var(--color-ink-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--theme-muted, #94a3b8);
 }
+
 .ctaValue {
   font-family: var(--font-body);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-semibold);
-  color: var(--color-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--theme-ink, #0f172a);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color 0.2s ease;
 }
+
 a.ctaValue:hover {
-  color: var(--color-gold-dark);
+  color: #c49332;
 }
+
 .ctaDirections {
   margin-top: 2px;
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-semibold);
-  color: var(--color-gold-dark);
+  font-size: 12px;
+  font-weight: 700;
+  color: #c49332;
   text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
 }
+
 .ctaDirections span {
   display: inline-block;
   transition: transform 0.2s ease;
 }
+
+.ctaDirections:hover {
+  color: #a67520;
+}
+
 .ctaDirections:hover span {
   transform: translateX(3px);
 }
@@ -817,7 +1004,198 @@ a.ctaValue:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ctaDirections span {
+  .ctaDirections span,
+  .ctaContactList li,
+  .ctaIcon {
     transition: none;
   }
+}
+
+
+/* Compact desktop advisor section while keeping full-size form controls. */
+@media (min-width: 1025px) {
+  .ctaInner { padding-top: 30px; padding-bottom: 34px; }
+  .ctaHeader { margin-bottom: 20px; }
+  .ctaEyebrow { margin-bottom: 7px; }
+  .ctaTitle { margin-bottom: 4px; }
+  .ctaBody { gap: 18px; align-items: start; }
+  .ctaFormCard { padding: 20px 22px 0; }
+  .ctaFormHead { margin-bottom: 12px; }
+  .ctaFormTitle { margin-bottom: 3px; }
+  .ctaFormCard .ctaField { margin-bottom: 9px; }
+  .ctaConsent { margin: 3px 0 12px; }
+  .ctaTrust { margin-top: 7px; }
+  .ctaDisclaimer { margin-top: 5px; }
+  .ctaCallRow { padding-top: 10px; }
+  .ctaInfoCard { gap: 12px; padding: 16px; }
+  .ctaContactList { gap: 10px; }
+  .ctaIcon { flex-basis: 38px; height: 38px; }
+}
+
+/* Keep the desktop contact card and form visible in less vertical space. */
+@media (min-width: 1025px) {
+  .ctaInner { padding-top: 24px; padding-bottom: 26px; }
+  .ctaHeader { margin-bottom: 14px; }
+  .ctaInfoCard { padding: 14px; gap: 10px; }
+  .ctaMap > div { aspect-ratio: 2.7 / 1 !important; }
+  .ctaContactList { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 12px; }
+  .ctaContactList li:first-child { grid-column: 1 / -1; }
+  .ctaContactList li { gap: 9px; }
+  .ctaIcon { flex-basis: 34px; height: 34px; font-size: 17px; }
+  .ctaFormCard { padding: 16px 20px 0; }
+  .ctaFormHead { margin-bottom: 9px; }
+  .ctaFormCard .ctaField { margin-bottom: 7px; }
+  .ctaConsent { margin: 2px 0 9px; }
+  .homeCtaSubmitBtn { padding: 10px 20px; }
+  .ctaTrust { margin-top: 5px; }
+  .ctaDisclaimer { margin-top: 3px; }
+  .ctaCallRow { padding-top: 5px; }
+  .ctaCallText { margin-bottom: 12px; }
+  .ctaCallImg { width: 96px; }
+}
+
+/* Desktop advisor section: a restrained, balanced contact layout. */
+@media (min-width: 1025px) {
+  .ctaInner { max-width: 1200px; }
+  .ctaBody { grid-template-columns: 1fr 1fr; align-items: stretch; gap: 16px; }
+  .ctaInfoCard, .ctaFormCard {
+    border: 1px solid #eae4d9;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(22, 28, 37, 0.05);
+  }
+  .ctaInfoCard:hover, .ctaFormCard:hover { box-shadow: 0 8px 26px rgba(22, 28, 37, 0.08); }
+  .ctaFormCard { border-top: 3px solid #d4a13b; }
+  .ctaMap { border-radius: 10px; box-shadow: none; }
+  .ctaContactList { align-content: start; gap: 12px 16px; }
+  .ctaContactList li { min-width: 0; }
+  .ctaIcon { background: #fbf7ef; box-shadow: none; border-color: #f0e4cc; }
+  .ctaValue { font-size: 13.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .ctaLabel { color: var(--theme-muted, #728096); letter-spacing: 0.06em; }
+  .ctaFormTitle { font-size: 19px; letter-spacing: -0.02em; }
+  .ctaFormSubBadge { background: #f7e6bd; color: #6e4c0f; }
+  .ctaFormCard .ctaField input { border-radius: 9px; }
+  .ctaConsent label { line-height: 1.4; }
+  .homeCtaSubmitBtn { box-shadow: none; letter-spacing: 0; }
+  .ctaCallRow { margin-top: 8px; }
+  .ctaCallText { font-size: 14px; }
+}
+
+@media (max-width: 768px) {
+  .ctaInner { padding-top: 24px; padding-bottom: 26px; }
+  .ctaHeader { margin-bottom: 16px; }
+  .ctaEyebrow { margin-bottom: 8px; }
+  .ctaBody { gap: 14px; }
+  .ctaInfoCard { padding: 16px; gap: 12px; }
+  .ctaContactList { gap: 12px; }
+  .ctaFormHead { margin-bottom: 12px; }
+  .ctaFormCard .ctaField { margin-bottom: 9px; }
+}
+
+
+/* Brand cards beneath the advisor and office columns. */
+.ctaBrandGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.ctaBrandCard { position: relative; display: flex; min-height: 180px; overflow: hidden; border-radius: 14px; background: #101a2b; color: #fff; }
+.ctaBrandCard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #101a2b 3%, rgba(16, 26, 43, 0.94) 43%, rgba(16, 26, 43, 0.04) 100%); pointer-events: none; }
+.ctaBrandCard > img { position: absolute; inset: 0 0 0 auto; width: 65%; height: 100%; object-fit: cover; object-position: center 30%; }
+.ctaBrandCopy { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: 68%; padding: 20px; }
+.ctaBrandCopy > span { color: #e9bc65; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+.ctaBrandCopy h3 { margin: 7px 0 4px; font-family: var(--font-body); font-size: 19px; line-height: 1.2; color: #fff; }
+.ctaBrandCopy p { margin: 0 0 12px; color: #e3e8ef; font-size: 12px; line-height: 1.4; }
+.ctaBrandCopy a { display: inline-flex; align-items: center; min-height: 34px; padding: 6px 13px; border-radius: 999px; background: #e5b454; color: #17140e; font-size: 12px; font-weight: 700; text-decoration: none; }
+.ctaBrandCopy a:hover { background: #f2cd80; }
+.ctaBrandCopy a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (max-width: 700px) {
+  .ctaBrandGrid { grid-template-columns: 1fr; gap: 10px; margin-top: 12px; }
+  .ctaBrandCard { min-height: 160px; }
+  .ctaBrandCopy { padding: 16px; }
+  .ctaBrandCopy h3 { font-size: 17px; }
+}
+
+
+.ctaKeyVisual { position: relative; overflow: hidden; min-height: 240px; border-radius: 16px; background: #101a2b; }
+.ctaKeyVisual img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 45%; }
+.ctaKeyVisual::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(9, 16, 29, 0.88)); pointer-events: none; }
+.ctaKeyCaption { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 5px; color: #fff; }
+.ctaKeyCaption span { color: #f0c875; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; }
+.ctaKeyCaption strong { font-size: 16px; line-height: 1.25; }
+@container (min-width: 900px) {
+  .ctaBody:has(.ctaKeyVisual) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(190px, 0.65fr); }
+  .ctaKeyVisual { min-height: 100%; }
+}
+@media (max-width: 768px) { .ctaKeyVisual { min-height: 300px; } .ctaKeyVisual img { object-position: center 50%; } }
+
+
+/* Local property artwork behind the ambassador cutout. */
+.ctaKeyVisual {
+  background: linear-gradient(rgba(10, 19, 34, 0.12), rgba(10, 19, 34, 0.3)), url("/banner/hero/satya-d1440.webp") center / cover no-repeat;
+}
+.ctaKeyVisual img { object-fit: contain; object-position: center bottom; }
+
+.ctaKeyVisual { background: transparent; }
+.ctaKeyVisual::after { display: none; }
+.ctaKeyCaption { color: var(--theme-ink, #172033); }
+.ctaKeyCaption span { color: var(--theme-accent-text, #956812); }
+
+/* Align the advisor section with the wider home-page content. */
+@media (min-width: 1025px) {
+  .ctaInner { width: 100%; max-width: 1440px; padding-left: 4%; padding-right: 4%; box-sizing: border-box; }
+}
+
+.ctaHeader { text-align: left; }
+.ctaSubtitle { margin-left: 0; margin-right: 0; }
+
+
+/* Advisor journey: visible at rest, with a gentle step-by-step entrance. */
+.ctaKeyVisual { padding: 22px 18px; box-sizing: border-box; border: 1px solid #eae4d9; background: var(--theme-surface, #fff); }
+.ctaFlowEyebrow { color: var(--theme-accent-text, #956812); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+.ctaKeyVisual h3 { margin: 7px 0 4px; color: var(--theme-ink, #172033); font-size: 20px; line-height: 1.2; }
+.ctaFlowIntro { margin: 0; color: var(--theme-muted, #657083); font-size: 12px; line-height: 1.4; }
+.ctaFlowList { position: relative; display: grid; gap: 18px; list-style: none; margin: 20px 0 0; padding: 0; }
+.ctaFlowList::before { content: ""; position: absolute; left: 16px; top: 18px; bottom: 18px; width: 1px; background: #ead7af; }
+.ctaFlowList li { position: relative; display: flex; align-items: flex-start; gap: 11px; animation: ctaFlowEnter 0.45s ease both; }
+.ctaFlowList li:nth-child(2) { animation-delay: 0.1s; }
+.ctaFlowList li:nth-child(3) { animation-delay: 0.2s; }
+.ctaFlowList li:nth-child(4) { animation-delay: 0.3s; }
+.ctaFlowIcon { position: relative; display: grid; place-items: center; flex: 0 0 33px; height: 33px; border: 1px solid #e8d5ae; border-radius: 50%; background: #fbf5e9; color: #90640f; font-size: 11px; font-weight: 700; }
+.ctaFlowList strong { display: block; color: var(--theme-ink, #172033); font-size: 13px; line-height: 1.3; }
+.ctaFlowList p { margin: 3px 0 0; color: var(--theme-muted, #657083); font-size: 12px; line-height: 1.4; }
+.ctaCallLink { margin-bottom: 12px; padding: 7px 14px; border: 1px solid #e5d4b3; border-radius: 999px; color: var(--theme-accent-text, #79540f); font-size: 12px; font-weight: 600; text-decoration: none; }
+.ctaCallLink:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+@keyframes ctaFlowEnter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ctaFlowList li { animation: none; } }
+@media (max-width: 768px) { .ctaKeyVisual { min-height: 0; } .ctaFlowList { gap: 14px; margin-top: 16px; } }
+
+
+/* Illustrated advisor and a gentle animated journey. */
+.ctaGuide { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 10px; border: 1px solid #f0e3ca; border-radius: 12px; background: #fffbf3; }
+.ctaGuideCharacter { display: block; flex: 0 0 52px; width: 52px; height: 52px; animation: ctaGuideFloat 3s ease-in-out infinite; }
+.ctaGuide span { color: #73541c; font-size: 12px; font-weight: 600; line-height: 1.35; }
+.ctaFlowIcon { font-size: 16px; animation: ctaStepGlow 5s ease-in-out infinite; }
+.ctaFlowList li:nth-child(2) .ctaFlowIcon { animation-delay: 1.25s; }
+.ctaFlowList li:nth-child(3) .ctaFlowIcon { animation-delay: 2.5s; }
+.ctaFlowList li:nth-child(4) .ctaFlowIcon { animation-delay: 3.75s; }
+@keyframes ctaGuideFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ctaStepGlow { 0%, 70%, 100% { background: #fbf5e9; box-shadow: none; } 15%, 35% { background: #f1d49a; box-shadow: 0 0 0 4px rgba(220,170,76,.13); } }
+@media (prefers-reduced-motion: reduce) { .ctaGuideCharacter, .ctaFlowIcon { animation: none; } }
+
+
+/* Roadmap path and guide: the guide travels beside the four labelled stops. */
+.ctaFlowList { padding-left: 4px; }
+.ctaFlowList::before { left: 20px; top: 16px; bottom: 18px; width: 0; border-left: 2px dashed #d8b86e; background: none; }
+.ctaFlowList .ctaRoadTraveler { position: absolute; z-index: 2; left: 1px; top: 0; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #172b43; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(23,43,67,.2); animation: ctaTravel 9s ease-in-out infinite; pointer-events: none; }
+.ctaRoadTraveler span { font-size: 19px; line-height: 1; }
+@keyframes ctaTravel { 0%, 10% { top: 0; } 27%, 35% { top: 30%; } 52%, 60% { top: 60%; } 77%, 88% { top: calc(100% - 38px); } 100% { top: 0; } }
+@media (prefers-reduced-motion: reduce) { .ctaFlowList .ctaRoadTraveler { display: none; animation: none; } }
+
+
+/* Five clear stops from the first enquiry to the handover. */
+.ctaFlowList { gap: 12px; margin-top: 14px; }
+.ctaFlowList li:nth-child(6) .ctaFlowIcon { animation-delay: 4s; }
+@keyframes ctaTravel {
+  0%, 8% { top: 0; }
+  19%, 27% { top: 23%; }
+  38%, 46% { top: 47%; }
+  57%, 65% { top: 70%; }
+  77%, 89% { top: calc(100% - 38px); }
+  100% { top: 0; }
 }

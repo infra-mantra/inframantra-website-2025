@@ -12,9 +12,7 @@
  * anything else (relative paths, data: URLs, other hosts) is returned as-is so it
  * still renders normally rather than 400ing from /_next/image.
  *
- * NOTE: widths must be one of next.config.js `imageSizes`/`deviceSizes`, and AVIF
- * sources pass through unchanged (the squoosh fallback cannot decode AVIF) — they
- * are already small, so that is fine.
+ * Widths must be one of the configured `imageSizes` or `deviceSizes`.
  */
 const OPTIMIZABLE_HOST =
   /^https?:\/\/(inframantra\.blr1\.(cdn\.)?digitaloceanspaces\.com|cms\.inframantra\.com|images\.unsplash\.com|i\.ytimg\.com)\//;

@@ -8,11 +8,9 @@ import RightSlideModal from "../property-detail/Modal.jsx";
 const AboutUsPageHeader = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const BannerImage =
-    "https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/2000x436.png";
+  const BannerImage = "/banner/banner-2000x436.webp";
 
-  const MobileBannerImage =
-    "https://inframantra.blr1.cdn.digitaloceanspaces.com/miscellaneous/750x436.png";
+  const MobileBannerImage = "/banner/banner-750x436.webp";
 
   // Full text content to show inside modal
   const fullText = (
@@ -45,29 +43,25 @@ const AboutUsPageHeader = () => {
       <div className={styles.aboutUsPageWrapper}>
         {/* Banner */}
         <div className={styles.aboutUsPageHeaderImgContainer}>
-          {/* Perf: <picture> picks the phone/desktop file in the HTML itself. The old
-              JS swap (isDesktop) shipped the 400 KB desktop banner in the server HTML,
-              so phones downloaded it, then the 26 KB phone one after hydration, and the
-              size-less <img> shifted everything below it (CLS ~0.4). width/height give
-              the browser the aspect ratio up front; the source's own pair overrides it. */}
           <picture className={styles.aboutUsPageHeaderImg}>
             <source
               media="(max-width: 767px)"
               srcSet={MobileBannerImage}
-              width="815"
-              height="475"
+              width="750"
+              height="436"
             />
             <img
               src={BannerImage}
-              alt="about banner"
+              alt="Inframantra Real Estate Guidance Banner"
               className={styles.aboutUsPageHeaderImg}
-              width="1650"
-              height="550"
+              width="2000"
+              height="436"
               fetchpriority="high"
             />
           </picture>
         </div>
 
+        {/* About us Intro Text */}
         <div className={styles.aboutUsContainer}>
           <div>
             <h2 className={styles.headingTitleAbout}>About us</h2>
@@ -85,55 +79,70 @@ const AboutUsPageHeader = () => {
           </div>
         </div>
 
-        {/* STORY SECTION */}
-        <div className={styles.storyContainer}>
-          <h2 className={styles.headingTitlemobile}>Our Story</h2>
-
-          <div className={styles.storyImage}>
-            <img src="/aboutUs/ourStory.jpeg" alt="Our Story" />
+        {/* ================= OUR STORY SECTION (SERVICE CARD ARCHITECTURE) ================= */}
+        <section className={styles.storySectionWrapper} aria-labelledby="our-story-heading">
+          <div className={styles.sectionHeader}>
+            <h2 id="our-story-heading" className={styles.headingTitleStory}>
+              Our Story
+            </h2>
           </div>
 
-          <div className={styles.storyContent}>
-            <h2 className={styles.headingTitleStory}>Our Story</h2>
-
-            <div className={styles.storyText} style={{ maxHeight: "300px", overflow: "hidden" }}>
-              {/* Linked to their profile pages. Both /team/* pages exist and are
-                  served from the CMS, but nothing on the site linked to them and
-                  they were in no sitemap — an orphan page with no inbound links
-                  is what search engines quietly drop. */}
-              <Link href="/team/shiwang-suraj">
-                <a className={styles.highlightName}>Shiwang Suraj</a>
-              </Link>{" "}
-              and{" "}
-              <Link href="/team/garvit-tiwari">
-                <a className={styles.highlightName}>Garvit Tiwari</a>
-              </Link>{" "}
-              bring together a powerful
-              blend of entrepreneurial vision and financial expertise as the driving forces behind
-              InfraMantra India Pvt. Ltd.
-              <br />
-              <br />
-              With over a decade of cross-industry experience, Shiwang began his entrepreneurial
-              journey in 2015 as Co-founder of Zapplon, transforming corporate transport solutions
-              with innovation and operational excellence. His strengths in sales, marketing, and
-              operations laid the foundation for building scalable, value-driven ventures.
-              <br />
-              <br />
-              Complementing this vision, Garvit brings more than 14 years of experience in banking
-              and finance, having worked with leading institutions such as HDFC Bank, IndusInd Bank,
-              Yes Bank, and Kotak Bank. A Gold Medalist in IT, he has driven growth across corporate
-              banking and wealth management verticals.
-              <br />
-              <br />
-              Together, their combined expertise in strategy, finance, and market development
-              positions InfraMantra as a dynamic and trusted name in the real estate industry.
+          <article className={styles.storyCard}>
+            {/* Compact Media Box (Max 320px, Height 210px) */}
+            <div className={styles.storyMedia}>
+              <picture>
+                <source type="image/webp" srcSet="/aboutUs/ourStory-landscape.webp" />
+                <img
+                  className={styles.storyImg}
+                  src="/aboutUs/ourStory-landscape.jpg"
+                  alt="Shiwang Suraj & Garvit Tiwari - Founders"
+                  width={640}
+                  height={420}
+                  loading="lazy"
+                />
+              </picture>
             </div>
 
-            <span onClick={() => setIsModalOpen(true)} className={styles.inlineReadMore}>
-              Read More
-            </span>
-          </div>
-        </div>
+            {/* Content Side with Tag, Title, Desc, Features & Action Button */}
+            <div className={styles.storyCardContent}>
+              <span className={styles.storyCardTag}>Leadership • Founders</span>
+              <h3 className={styles.storyCardTitle}>Shiwang Suraj &amp; Garvit Tiwari</h3>
+              <p className={styles.storyCardDesc}>
+                <Link href="/team/shiwang-suraj">
+                  <a className={styles.highlightName}>Shiwang Suraj</a>
+                </Link>{" "}
+                and{" "}
+                <Link href="/team/garvit-tiwari">
+                  <a className={styles.highlightName}>Garvit Tiwari</a>
+                </Link>{" "}
+                bring together a powerful blend of entrepreneurial vision and financial expertise as
+                the driving forces behind InfraMantra India Pvt. Ltd. With over a decade of
+                cross-industry experience across corporate transport, banking, and wealth management,
+                their combined expertise positions InfraMantra as a dynamic and trusted name in real estate.
+              </p>
+
+              <ul className={styles.storyFeatureList}>
+                <li className={styles.storyFeatureItem}>
+                  <span className={styles.storyFeatureCheck}>✔</span>
+                  <span>Co-founded by proven leaders in proptech innovation, sales, and operations</span>
+                </li>
+                <li className={styles.storyFeatureItem}>
+                  <span className={styles.storyFeatureCheck}>✔</span>
+                  <span>14+ years financial and wealth management acumen across tier-1 banking institutions</span>
+                </li>
+              </ul>
+
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(true)}
+                className={styles.storyActionBtn}
+                aria-label="Read full story"
+              >
+                Read Full Story →
+              </button>
+            </div>
+          </article>
+        </section>
       </div>
 
       {/* Modal showing full text */}

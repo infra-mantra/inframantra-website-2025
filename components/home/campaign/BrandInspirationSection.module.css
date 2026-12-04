@@ -1,0 +1,1590 @@
+/* ======================================================================
+   BrandInspirationSection.module.css
+   #RealEstateKeRealExperts Inspiration (Unified Luxury Brand Theme)
+   Two-Card Grid:
+     - Card 1: Category Switcher + Compact Video Tabs + Main Player
+     - Card 2: Official Brand Reveal & Advisory (Guru Randhawa Spotlight)
+   Both Cards Share Identical Theme Colors (Champagne Gold & Obsidian)
+   ====================================================================== */
+
+.campaignSection {
+  width: 100%;
+  max-width: 1240px;
+  margin: 48px auto 24px;
+  padding: 0 48px;
+  box-sizing: border-box;
+}
+
+/* Header */
+.campaignHeader {
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.campaignHeaderTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.campaignTitle {
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--theme-ink, #111827);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.campaignTitleHighlight {
+  background: linear-gradient(135deg, var(--theme-accent, #dcaa4c) 0%, #c49332 50%, #a67520 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #c49332;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.campaignTitleSub {
+  font-weight: 600;
+  color: var(--theme-body, #1f2937);
+}
+
+.channelLinkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid rgba(220, 170, 76, 0.45);
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  transition: all 0.2s ease;
+}
+
+.channelLinkBadge:hover {
+  background: #1e293b;
+  border-color: var(--theme-accent, #dcaa4c);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 170, 76, 0.25);
+}
+
+.campaignAccentLine {
+  display: block;
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--theme-accent, #dcaa4c) 0%, #c49332 100%);
+  border-radius: 3px;
+  margin-top: 8px;
+}
+
+/* ======================================================================
+   Two-Card Side-by-Side Grid
+   ====================================================================== */
+.campaignGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.campaignGridStacked {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Compact rules when stacked inside Moments & Milestones to match original 470px height */
+.campaignGridStacked .campaignCard {
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+
+.campaignGridStacked .campaignCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(196, 147, 50, 0.14);
+}
+
+.campaignGridStacked .cardHeaderFlex {
+  margin-bottom: 6px;
+}
+
+.campaignGridStacked .cardCategory {
+  font-size: 13px;
+  gap: 6px;
+}
+
+.campaignGridStacked .cardCategoryDot {
+  width: 6px;
+  height: 6px;
+}
+
+.campaignGridStacked .headerProofBadge {
+  font-size: 9.5px;
+  padding: 2px 8px;
+}
+
+.campaignGridStacked .categoryPillsRow {
+  margin-bottom: 6px;
+  gap: 4px;
+}
+
+.campaignGridStacked .categoryPill {
+  padding: 3px 8px;
+  font-size: 10.5px;
+  gap: 4px;
+}
+
+.campaignGridStacked .categoryCount {
+  font-size: 9px;
+}
+
+.campaignGridStacked .card1VideoLayout {
+  height: 150px;
+  aspect-ratio: auto;
+  gap: 8px;
+  border-radius: 8px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Expanded screen size while playing in stacked mode */
+.campaignGridStacked .card1VideoLayoutPlaying {
+  height: 240px !important;
+  grid-template-columns: 1fr !important;
+}
+
+.campaignGridStacked .playPulse {
+  width: 38px;
+  height: 38px;
+}
+
+.campaignGridStacked .playIconSvg {
+  font-size: 11px;
+}
+
+.campaignGridStacked .mainVideoTitle {
+  font-size: 11px;
+  line-height: 1.3;
+  -webkit-line-clamp: 2;
+}
+
+.campaignGridStacked .videoTagPill {
+  font-size: 8.5px;
+  padding: 2px 7px;
+}
+
+.campaignGridStacked .card1SideStack {
+  height: 150px;
+  gap: 5px;
+  padding: 2px 2px 2px 0;
+}
+
+.campaignGridStacked .videoTab {
+  min-height: 42px;
+  max-height: 46px;
+  padding: 4px 7px;
+  gap: 7px;
+  border-radius: 6px;
+}
+
+.campaignGridStacked .videoTabThumbWrap {
+  width: 52px;
+  height: 32px;
+  border-radius: 4px;
+}
+
+.campaignGridStacked .videoTabPlayOverlay {
+  font-size: 8.5px;
+}
+
+.campaignGridStacked .videoTabTag {
+  font-size: 8px;
+}
+
+.campaignGridStacked .nowPlayingBadge {
+  font-size: 7.5px;
+  padding: 1px 4px;
+}
+
+.campaignGridStacked .videoTabTitle {
+  font-size: 10px;
+  line-height: 1.25;
+  -webkit-line-clamp: 2;
+}
+
+.campaignGridStacked .cardMedia {
+  height: 150px;
+  aspect-ratio: auto;
+  border-radius: 8px;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.campaignGridStacked .cardMediaPlaying {
+  height: 240px !important;
+}
+
+.campaignGridStacked .playBadge {
+  font-size: 10px;
+  padding: 3px 9px;
+  gap: 5px;
+}
+
+.campaignGridStacked .playBadgeDot {
+  width: 5px;
+  height: 5px;
+}
+
+.campaignGridStacked .cardFooter {
+  margin-top: 6px;
+  padding-top: 0;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.campaignGridStacked .cardDescription {
+  font-size: 11px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.campaignGridStacked .cardButton {
+  padding: 5px 13px;
+  font-size: 11.5px;
+  gap: 4px;
+}
+
+.campaignGridStacked .cardButtonOutline {
+  padding: 4px 9px;
+  font-size: 11px;
+  gap: 4px;
+}
+
+.campaignCard {
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid rgba(220, 170, 76, 0.25);
+  border-radius: 16px;
+  padding: 18px 18px 20px 18px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.campaignCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(196, 147, 50, 0.16), 0 4px 12px rgba(15, 23, 42, 0.06);
+  border-color: rgba(220, 170, 76, 0.6);
+}
+
+.cardHeaderFlex {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.cardCategory {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--theme-ink, #0f172a);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardCategoryDot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  box-shadow: 0 0 8px rgba(220, 170, 76, 0.6);
+}
+
+.headerProofBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid rgba(220, 170, 76, 0.45);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  color: #f3c365;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+}
+
+/* ======================================================================
+   Category Selector Pills Row in Card 1 (Champagne Gold Theme)
+   ====================================================================== */
+.categoryPillsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.categoryPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fbf8f1;
+  border: 1px solid rgba(220, 170, 76, 0.35);
+  color: #334155;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.categoryPill:hover {
+  background: #f5ede0;
+  border-color: #c49332;
+  color: #0b0e14;
+  transform: translateY(-1px);
+}
+
+.categoryPillActive {
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  border-color: #c49332;
+  font-weight: 700;
+  box-shadow: 0 3px 12px rgba(220, 170, 76, 0.4);
+}
+
+.categoryPillActive .videoBadgeIconSm {
+  color: #0b0e14;
+}
+
+.categoryCount {
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+/* ======================================================================
+   Card 1 Video Layout: 1 Main Frame + Compact Video Tabs (Aspect 960/416)
+   ====================================================================== */
+.card1VideoLayout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 960 / 416;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b111e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+
+/* Expanded screen size while playing: takes 100% full card width */
+.card1VideoLayoutPlaying {
+  grid-template-columns: 1fr !important;
+  aspect-ratio: 16 / 9;
+}
+
+.card1MainFrame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b111e;
+}
+
+.card1MainFramePlaying {
+  width: 100%;
+  height: 100%;
+}
+
+.mainPosterBtn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+  text-align: left;
+}
+
+.mainPosterImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mainPosterBtn:hover .mainPosterImg {
+  transform: scale(1.03);
+}
+
+.mainPosterOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.35) 0%, rgba(11, 17, 30, 0.88) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10px 12px;
+  box-sizing: border-box;
+  transition: background 0.3s ease;
+}
+
+.mainPosterBtn:hover .mainPosterOverlay {
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.2) 0%, rgba(11, 17, 30, 0.82) 100%);
+}
+
+.videoTagPill {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(11, 17, 30, 0.9);
+  border: 1px solid rgba(220, 170, 76, 0.55);
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  color: #f3c365;
+  letter-spacing: 0.02em;
+}
+
+.videoBadgeIcon {
+  font-size: 9.5px;
+  color: var(--theme-accent-text, #e7b554);
+}
+
+.videoBadgeIconSm {
+  font-size: 8px;
+  color: var(--theme-accent-text, #e7b554);
+}
+
+.videoBadgeIconDark {
+  font-size: 9.5px;
+  color: #0b0e14;
+}
+
+.playPulse {
+  align-self: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0b0e14;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 0 3px rgba(220, 170, 76, 0.3);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.mainPosterBtn:hover .playPulse {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(220, 170, 76, 0.5), 0 0 0 5px rgba(220, 170, 76, 0.4);
+}
+
+.playIconSvg {
+  font-size: 15px;
+  transform: translateX(1.5px);
+}
+
+.mainVideoTitle {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+/* ======================================================================
+   Side Column: Compact Video Tabs (Smaller Size to Fit All Videos)
+   ====================================================================== */
+.card1SideStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  height: 100%;
+  overflow-y: auto;
+  padding: 6px 6px 6px 0;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #dcaa4c transparent;
+}
+
+.card1SideStack::-webkit-scrollbar {
+  width: 4px;
+}
+
+.card1SideStack::-webkit-scrollbar-thumb {
+  background: var(--theme-accent, #dcaa4c);
+  border-radius: 4px;
+}
+
+.card1SideStack::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Individual Video Tab */
+.videoTab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 56px;
+  max-height: 72px;
+  flex: 1 0 auto;
+  padding: 5px 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(220, 170, 76, 0.22);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+}
+
+.videoTab:hover {
+  background: rgba(30, 41, 59, 0.9);
+  border-color: var(--theme-accent, #dcaa4c);
+  transform: translateX(2px);
+}
+
+/* Active Video Tab (Currently Selected / Playing) */
+.videoTabActive {
+  background: linear-gradient(90deg, rgba(220, 170, 76, 0.18) 0%, rgba(15, 23, 42, 0.95) 100%);
+  border-color: var(--theme-accent, #dcaa4c);
+  box-shadow: 0 0 10px rgba(220, 170, 76, 0.25), inset 0 0 0 1px rgba(220, 170, 76, 0.3);
+}
+
+.videoTabThumbWrap {
+  position: relative;
+  width: 64px;
+  height: 40px;
+  border-radius: 5px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.videoTabImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.videoTab:hover .videoTabImg {
+  transform: scale(1.08);
+}
+
+.videoTabPlayOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f3c365;
+  font-size: 9px;
+  transition: all 0.2s ease;
+}
+
+.videoTab:hover .videoTabPlayOverlay {
+  background: rgba(0, 0, 0, 0.15);
+  color: #ffffff;
+  transform: scale(1.15);
+}
+
+.videoTabMeta {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.videoTabTopRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.videoTabTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-body);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #f3c365;
+  letter-spacing: 0.02em;
+}
+
+.nowPlayingBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  font-family: var(--font-body);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow: 0 1px 4px rgba(220, 170, 76, 0.4);
+}
+
+.videoTabTitle {
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #f8fafc;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.videoTabActive .videoTabTitle {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ======================================================================
+   Card 2 Media: Guru Randhawa Reveal Spotlight
+   ====================================================================== */
+.cardMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 416;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0b111e;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.cardMedia picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cardImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mainPosterBtn:hover .cardImg {
+  transform: none;
+}
+
+.card2Overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 17, 30, 0.3) 0%, rgba(11, 17, 30, 0.85) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+
+.playBadge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 17, 30, 0.85);
+  border: 1px solid rgba(220, 170, 76, 0.5);
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.playBadgeDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-accent, #dcaa4c);
+  box-shadow: 0 0 6px rgba(220, 170, 76, 0.8);
+}
+
+/* ======================================================================
+   Deferred Zero-Load-Time YouTube Embed Frame
+   ====================================================================== */
+.videoFrameWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 25;
+}
+
+.videoFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.closeVideoBtn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 1px solid rgba(220, 170, 76, 0.55);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.closeVideoBtn:hover {
+  background: #0f172a;
+  border-color: var(--theme-accent, #e7b554);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* Header Close Button: positioned outside the iframe for guaranteed visibility */
+.closeVideoHeaderBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid var(--theme-accent, #dcaa4c);
+  color: #f3c365;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(220, 170, 76, 0.3);
+  transition: all 0.2s ease;
+}
+
+.closeVideoHeaderBtn:hover {
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  border-color: #c49332;
+  transform: scale(1.04);
+}
+
+/* ======================================================================
+   Card Footers (Unified Luxury Theme)
+   ====================================================================== */
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 14px;
+  padding-top: 4px;
+}
+
+.cardDescription {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #334155;
+  font-weight: 500;
+  margin: 0;
+  flex: 1;
+}
+
+.cardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Unified Dark Obsidian Button */
+.cardButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(220, 170, 76, 0.4);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+  transition: background 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.cardButton:hover {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: rgba(220, 170, 76, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+}
+
+/* Unified Champagne Gold Button (Same for Brand Ambassador & Channel CTA) */
+.cardButtonGold {
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  border: none;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(220, 170, 76, 0.35);
+}
+
+.cardButtonGold:hover {
+  background: linear-gradient(135deg, #f0c36b 0%, #d4a342 100%);
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(220, 170, 76, 0.5);
+}
+
+/* Outline button for Watch Film toggle */
+.cardButtonOutline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.04);
+  color: var(--theme-ink, #1e293b);
+  border: 1px solid rgba(220, 170, 76, 0.45);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cardButtonOutline:hover {
+  background: rgba(220, 170, 76, 0.12);
+  border-color: rgba(220, 170, 76, 0.8);
+  transform: translateY(-1px);
+}
+
+/* ======================================================================
+   Responsive Queries
+   ====================================================================== */
+@media (max-width: 900px) {
+  .campaignGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .campaignSection {
+    margin: 36px auto 16px;
+    padding: 0 32px;
+  }
+
+  .campaignTitle {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 768px) {
+  .campaignGridStacked .card1VideoLayout {
+    grid-template-columns: 1fr !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    gap: 8px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .campaignGridStacked .card1MainFrame {
+    width: 100% !important;
+    height: 200px !important;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .campaignGridStacked .card1SideStack {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    height: auto !important;
+    gap: 8px;
+    padding: 2px 2px 6px 2px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .campaignGridStacked .card1SideStack::-webkit-scrollbar {
+    display: none;
+  }
+
+  .campaignGridStacked .videoTab {
+    flex: 0 0 200px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    border-radius: 8px;
+  }
+
+  .campaignGridStacked .cardMedia {
+    height: 190px !important;
+    border-radius: 10px;
+  }
+
+  .campaignGridStacked .categoryPillsRow {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 0 6px;
+    gap: 6px;
+  }
+
+  .campaignGridStacked .categoryPillsRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .campaignGridStacked .campaignCard {
+    padding: 14px 14px 16px;
+    border-radius: 14px;
+  }
+
+  .campaignGridStacked .cardFooter {
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .campaignSection {
+    margin: 28px auto 12px;
+    padding: 0 24px;
+  }
+
+  .campaignTitle {
+    font-size: 19px;
+  }
+
+  .card1VideoLayout {
+    grid-template-columns: 1fr;
+    aspect-ratio: auto;
+    background: transparent;
+    box-shadow: none;
+    gap: 10px;
+  }
+
+  .card1MainFrame {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .card1SideStack {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 8px;
+    padding: 2px 2px 8px 2px;
+    height: auto;
+  }
+
+  .videoTab {
+    flex: 0 0 230px;
+    height: 56px;
+  }
+
+  .cardFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cardActions {
+    width: 100%;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .cardButtonOutline,
+  .cardButton {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+
+/* Embedded campaign: a calmer editorial treatment with readable controls. */
+.campaignGridStacked {
+  gap: 16px;
+}
+
+.campaignGridStacked .campaignCard {
+  padding: clamp(16px, 2.5vw, 24px);
+  border-color: #eadfc9;
+  border-radius: 18px;
+  box-shadow: 0 8px 28px rgba(32, 27, 18, 0.06);
+}
+
+.campaignGridStacked .campaignCard:hover {
+  transform: none;
+  box-shadow: 0 12px 32px rgba(32, 27, 18, 0.1);
+}
+
+.campaignGridStacked .cardHeaderFlex {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.campaignGridStacked .cardCategory {
+  font-size: clamp(16px, 1.7vw, 20px);
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.campaignGridStacked .headerProofBadge {
+  font-size: 11px;
+  padding: 5px 10px;
+  white-space: nowrap;
+  box-shadow: none;
+}
+
+.campaignGridStacked .categoryPillsRow {
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.campaignGridStacked .categoryPill {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 13px;
+  box-shadow: none;
+}
+
+.campaignGridStacked .categoryCount { font-size: 11px; }
+
+.campaignGridStacked .card1VideoLayout {
+  grid-template-columns: minmax(0, 1.4fr) minmax(190px, 1fr);
+  height: clamp(220px, 28vw, 300px);
+  gap: 0;
+  border-radius: 12px;
+}
+
+.campaignGridStacked .card1VideoLayoutPlaying {
+  height: auto !important;
+  aspect-ratio: 16 / 9;
+}
+
+.campaignGridStacked .card1SideStack {
+  height: 100%;
+  gap: 4px;
+  padding: 8px;
+}
+
+.campaignGridStacked .videoTab {
+  min-height: 64px;
+  max-height: none;
+  padding: 7px;
+  border-color: transparent;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.campaignGridStacked .videoTabActive {
+  border-color: var(--theme-accent, #dcaa4c);
+  background: rgba(220, 170, 76, 0.13);
+}
+
+.campaignGridStacked .videoTabThumbWrap { width: 68px; height: 48px; }
+.campaignGridStacked .videoTabTag { font-size: 11px; }
+.campaignGridStacked .videoTabTitle { font-size: 12px; line-height: 1.35; }
+.campaignGridStacked .nowPlayingBadge { font-size: 10px; }
+.campaignGridStacked .mainVideoTitle { font-size: clamp(15px, 1.5vw, 19px); line-height: 1.3; }
+.campaignGridStacked .videoTagPill { font-size: 11px; padding: 5px 9px; }
+.campaignGridStacked .playPulse { width: 52px; height: 52px; }
+.campaignGridStacked .playIconSvg { font-size: 14px; }
+.campaignGridStacked .mainPosterOverlay,
+.campaignGridStacked .card2Overlay { padding: 16px; }
+.campaignGridStacked .cardMedia { height: clamp(220px, 28vw, 300px); border-radius: 12px; }
+.campaignGridStacked .cardMediaPlaying { height: auto !important; aspect-ratio: 16 / 9; }
+.campaignGridStacked .playBadge { font-size: 12px; padding: 7px 11px; }
+.campaignGridStacked .cardFooter { margin-top: 14px; }
+.campaignGridStacked .cardButton,
+.campaignGridStacked .cardButtonOutline { min-height: 40px; padding: 9px 18px; font-size: 13px; }
+
+.campaignGridStacked button:focus-visible,
+.campaignGridStacked a:focus-visible {
+  outline: 3px solid #b78320;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .campaignGridStacked .card1VideoLayout { height: auto !important; }
+  .campaignGridStacked .card1MainFrame { height: auto !important; aspect-ratio: 16 / 9; }
+  .campaignGridStacked .card1SideStack { padding: 2px 0 8px; }
+  .campaignGridStacked .videoTab { flex-basis: 230px !important; min-height: 68px !important; max-height: none !important; }
+  .campaignGridStacked .cardMedia { height: auto !important; aspect-ratio: 16 / 9; }
+  .campaignGridStacked .categoryPillsRow { padding-bottom: 8px; }
+}
+
+@media (max-width: 480px) {
+  .campaignGridStacked .cardHeaderFlex { align-items: flex-start; }
+  .campaignGridStacked .headerProofBadge { font-size: 10px; }
+  .campaignGridStacked .cardActions { flex-wrap: wrap; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .campaignGridStacked *, .campaignGridStacked *::before, .campaignGridStacked *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+
+/* Keep the embedded section at its original compact size. */
+.campaignGridStacked { gap: 12px; }
+.campaignGridStacked .campaignCard { padding: 12px 14px; }
+.campaignGridStacked .cardHeaderFlex { margin-bottom: 8px; }
+.campaignGridStacked .cardCategory { font-size: 14px; }
+.campaignGridStacked .headerProofBadge { padding: 2px 8px; font-size: 10px; }
+.campaignGridStacked .categoryPillsRow { gap: 4px; margin-bottom: 6px; }
+.campaignGridStacked .categoryPill { min-height: 0; padding: 3px 8px; font-size: 10.5px; }
+.campaignGridStacked .categoryCount { font-size: 9px; }
+.campaignGridStacked .card1VideoLayout { height: 150px; }
+.campaignGridStacked .card1SideStack { gap: 5px; padding: 2px; }
+.campaignGridStacked .videoTab { min-height: 42px; max-height: 46px; padding: 4px 7px; }
+.campaignGridStacked .videoTabThumbWrap { width: 52px; height: 32px; }
+.campaignGridStacked .videoTabTag { font-size: 9px; }
+.campaignGridStacked .videoTabTitle { font-size: 10px; }
+.campaignGridStacked .nowPlayingBadge { font-size: 8px; }
+.campaignGridStacked .mainVideoTitle { font-size: 11px; }
+.campaignGridStacked .videoTagPill { font-size: 9px; padding: 2px 7px; }
+.campaignGridStacked .playPulse { width: 38px; height: 38px; }
+.campaignGridStacked .playIconSvg { font-size: 11px; }
+.campaignGridStacked .mainPosterOverlay,
+.campaignGridStacked .card2Overlay { padding: 10px 12px; }
+.campaignGridStacked .cardMedia { height: 150px; }
+.campaignGridStacked .playBadge { font-size: 10px; padding: 3px 9px; }
+.campaignGridStacked .cardFooter { margin-top: 6px; }
+.campaignGridStacked .cardButton,
+.campaignGridStacked .cardButtonOutline { min-height: 0; padding: 5px 13px; font-size: 11px; }
+
+@media (max-width: 768px) {
+  .campaignGridStacked .campaignCard { padding: 14px 14px 16px; }
+  .campaignGridStacked .card1MainFrame { height: 200px !important; aspect-ratio: auto; }
+  .campaignGridStacked .videoTab { flex-basis: 200px !important; min-height: 52px !important; max-height: 52px !important; }
+  .campaignGridStacked .cardMedia { height: 190px !important; aspect-ratio: auto; }
+  .campaignGridStacked .cardMediaPlaying { height: 240px !important; }
+}
+
+/* Desktop video cards share the gallery's restrained editorial treatment. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .campaignCard {
+    border-color: #e9e5dc;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(22, 28, 37, 0.04);
+  }
+  .campaignGridStacked .campaignCard:hover { box-shadow: 0 8px 24px rgba(22, 28, 37, 0.08); }
+  .campaignGridStacked .cardCategory { letter-spacing: -0.015em; }
+  .campaignGridStacked .headerProofBadge { background: transparent; color: var(--theme-accent-text, #806019); border-color: #e7d7b7; }
+  .campaignGridStacked .categoryPill { background: #f7f6f3; border-color: #ebe7df; }
+  .campaignGridStacked .categoryPillActive { background: #e1b254; border-color: #e1b254; }
+  .campaignGridStacked .categoryPill .videoBadgeIconSm { display: none; }
+  .campaignGridStacked .card1VideoLayout, .campaignGridStacked .cardMedia { border-radius: 8px; }
+  .campaignGridStacked .card1SideStack { padding: 4px; }
+  .campaignGridStacked .videoTab { background: transparent; }
+  .campaignGridStacked .videoTabActive { background: rgba(220, 170, 76, 0.12); }
+  .campaignGridStacked .videoTab:hover { background: rgba(255, 255, 255, 0.08); }
+  .campaignGridStacked .mainPosterOverlay { background: linear-gradient(180deg, rgba(8, 15, 26, 0.2), rgba(8, 15, 26, 0.8)); }
+  .campaignGridStacked .playPulse { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.22); }
+  .campaignGridStacked .cardButtonGold { box-shadow: none; }
+}
+
+
+.videoNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 8px;
+  color: #5c6470;
+  font-size: 12px;
+}
+.videoNavigation button {
+  border: 1px solid #e2d5bb;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: var(--theme-surface, #fff);
+  color: #172033;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.videoNavigation button:hover { background: #f8f2e6; border-color: #c49332; }
+.videoNavigation button:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+
+/* Align the two embedded video panels with a subtle vertical separator. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1MainFrame::after,
+  .campaignGridStacked .cardMedia:not(.cardMediaPlaying)::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.8);
+    z-index: 4;
+    pointer-events: none;
+  }
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1MainFrame::after { right: 0; }
+  .campaignGridStacked .cardMedia:not(.cardMediaPlaying)::after { left: 58.3%; }
+}
+
+/* Desktop: white gutters define the paired video cells. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) {
+    gap: 5px;
+    background: var(--theme-surface, #fff);
+    box-shadow: none;
+  }
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1MainFrame,
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1SideStack {
+    background: #0b111e;
+    border-radius: 7px;
+    overflow: hidden;
+  }
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1SideStack {
+    overflow-y: auto;
+  }
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1MainFrame::after {
+    display: none;
+  }
+  .campaignGridStacked .cardMedia:not(.cardMediaPlaying)::after {
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    background: var(--theme-surface, #fff);
+  }
+}
+
+/* Light video-list cell. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1SideStack { background: var(--theme-surface, #fff); }
+  .campaignGridStacked .videoTab { background: var(--theme-surface, #fff); border-color: transparent; }
+  .campaignGridStacked .videoTab:hover { background: var(--theme-soft, #f8f5ee); border-color: #e8d9ba; }
+  .campaignGridStacked .videoTabActive { background: var(--theme-soft, #fbf5e8); border-color: #d5a340; }
+  .campaignGridStacked .videoTabTitle,
+  .campaignGridStacked .videoTabActive .videoTabTitle { color: var(--theme-ink, #172033); text-shadow: none; }
+  .campaignGridStacked .videoTabTag,
+  .campaignGridStacked .videoTabTag .videoBadgeIconSm { color: var(--theme-accent-text, #956812); }
+}
+
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1MainFrame {
+    background: var(--theme-surface, #fff);
+  }
+}
+
+/* Give media more room while keeping the footer actions compact. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .campaignCard { padding-bottom: 12px; }
+  .campaignGridStacked .card1VideoLayout,
+  .campaignGridStacked .cardMedia { height: 176px; }
+  .campaignGridStacked .card1VideoLayoutPlaying,
+  .campaignGridStacked .cardMediaPlaying { height: auto !important; aspect-ratio: 16 / 9; }
+  .campaignGridStacked .cardFooter { margin-top: 4px; padding: 0; min-height: 24px; }
+  .campaignGridStacked .cardButton,
+  .campaignGridStacked .cardButtonOutline { padding: 3px 11px; line-height: 1.25; }
+  .campaignGridStacked .videoNavigation { margin-top: 4px; }
+}
+
+
+
+/* Desktop preview actions sit within the media, reclaiming the footer row. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .campaignCard { padding-bottom: 12px; }
+  .campaignGridStacked .cardFooter:not(.cardFooterPlaying) {
+    position: absolute;
+    right: 20px;
+    bottom: 18px;
+    z-index: 5;
+    margin: 0;
+    padding: 0;
+    min-height: 0;
+  }
+  .campaignGridStacked .cardFooterPlaying { display: none; }
+  .campaignGridStacked .cardMedia:not(.cardMediaPlaying) .card2Overlay { padding-bottom: 40px; }
+  .campaignGridStacked .card1VideoLayout:not(.card1VideoLayoutPlaying) .card1SideStack { padding-bottom: 34px; }
+}
+
+/* Present both films as one connected desktop collection. */
+@media (min-width: 1121px) {
+  .campaignGridStacked {
+    gap: 0;
+    padding: 0 14px;
+    border: 1px solid #e9e5dc;
+    border-radius: 12px;
+    background: var(--theme-surface, #fff);
+    box-shadow: 0 4px 18px rgba(22, 28, 37, 0.04);
+  }
+  .campaignGridStacked .campaignCard,
+  .campaignGridStacked .campaignCard:hover {
+    padding: 12px 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .campaignGridStacked .campaignCard + .campaignCard {
+    border-top: 1px solid #ece7dc;
+  }
+  .campaignGridStacked .cardFooter:not(.cardFooterPlaying) {
+    right: 6px;
+  }
+}
+
+/* Keep playback in the same desktop media slot as the preview. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayoutPlaying,
+  .campaignGridStacked .cardMediaPlaying {
+    height: 176px !important;
+    aspect-ratio: auto;
+  }
+  .campaignGridStacked .videoNavigation {
+    position: absolute;
+    z-index: 30;
+    right: 8px;
+    bottom: 18px;
+    gap: 6px;
+    margin: 0;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: rgba(11, 17, 30, 0.9);
+    color: #fff;
+  }
+  .campaignGridStacked .videoNavigation button { padding: 3px 8px; font-size: 11px; }
+}
+
+
+@media (min-width: 1121px) {
+  .campaignGridStacked .card1VideoLayoutPlaying {
+    grid-template-columns: minmax(0, 1.4fr) minmax(190px, 1fr) !important;
+    gap: 5px;
+    background: var(--theme-surface, #fff);
+    box-shadow: none;
+  }
+  .campaignGridStacked .card1VideoLayoutPlaying .card1MainFrame,
+  .campaignGridStacked .card1VideoLayoutPlaying .card1SideStack {
+    border-radius: 7px;
+  }
+  .campaignGridStacked .card1VideoLayoutPlaying .card1SideStack {
+    height: 100%;
+    overflow-y: auto;
+    background: var(--theme-surface, #fff);
+  }
+  .campaignGridStacked .videoNavigation { right: 8px; bottom: 8px; }
+}
+
+@media (max-width: 1120px) {
+  .campaignGridStacked .card1VideoLayoutPlaying .card1SideStack { display: none !important; }
+  .card1MainFrame .videoNavigation {
+    position: absolute;
+    z-index: 30;
+    right: 8px;
+    bottom: 8px;
+    margin: 0;
+    padding: 3px 5px;
+    border-radius: 999px;
+    background: rgba(11, 17, 30, 0.9);
+    color: #fff;
+  }
+}
+
+
+/* Player navigation sits at the sides without covering YouTube controls. */
+.campaignGridStacked .card1MainFrame .videoNavigation {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: block;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.campaignGridStacked .card1MainFrame .videoNavigation button {
+  position: absolute;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(11, 17, 30, 0.78);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+.campaignGridStacked .card1MainFrame .videoNavigation button:first-child { left: 6px; }
+.campaignGridStacked .card1MainFrame .videoNavigation button:last-child { right: 6px; }
+.campaignGridStacked .card1MainFrame .videoNavigation button:hover { background: #c49332; color: var(--theme-ink, #111); }
+.campaignGridStacked .card1MainFrame .videoNavigation span {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(11, 17, 30, 0.8);
+  color: #fff;
+}
+
+/* Mask the decorative gold strip baked into the ambassador artwork. */
+.campaignGridStacked .cardMedia:not(.cardMediaPlaying) picture::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 33%;
+  height: 17%;
+  background: #0b111e;
+  pointer-events: none;
+}
+
+/* Ambassador preview: let the artwork carry the message, with restrained controls. */
+.campaignGridStacked .cardMedia:not(.cardMediaPlaying) .card2Overlay {
+  background: linear-gradient(90deg, rgba(8, 15, 26, 0.16), rgba(8, 15, 26, 0.04) 58%, rgba(8, 15, 26, 0.08));
+}
+.campaignGridStacked .cardMedia:not(.cardMediaPlaying) .videoTagPill {
+  background: rgba(10, 17, 29, 0.88);
+  border-color: rgba(231, 181, 84, 0.6);
+}
+.campaignGridStacked .cardMedia:not(.cardMediaPlaying) .playBadge {
+  background: rgba(10, 17, 29, 0.88);
+  border-color: rgba(231, 181, 84, 0.5);
+}
+.campaignGridStacked .cardMedia:not(.cardMediaPlaying) .playPulse {
+  background: #e4b554;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3), 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+
+.ambassadorChoices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.ambassadorChoices button { padding: 5px 10px; border: 1px solid #e5d9c4; border-radius: 999px; background: var(--theme-surface, #fff); color: var(--theme-body, #344052); font: 600 11px var(--font-body); cursor: pointer; }
+.ambassadorChoices button[aria-pressed="true"] { background: var(--theme-soft, #f8edda); border-color: #d4a13b; color: var(--theme-accent-text, #765312); }
+.ambassadorChoices button:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+
+
+/* Brand films use the same preview and list layout as the collection above. */
+@media (min-width: 1121px) {
+  .campaignGridStacked .ambassadorGrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(190px, 1fr); gap: 5px; }
+  .campaignGridStacked .ambassadorGrid .cardMedia { height: 176px !important; aspect-ratio: auto; }
+  .campaignGridStacked .ambassadorGrid .cardMedia::after { display: none; }
+  .campaignGridStacked .ambassadorChoices { display: flex; flex-direction: column; flex-wrap: nowrap; gap: 4px; margin: 0; padding: 2px; overflow-y: auto; max-height: 176px; }
+  .campaignGridStacked .ambassadorChoices .videoTab { flex: 0 0 48px; min-height: 48px; max-height: none; }
+}
+@media (max-width: 1120px) {
+  .campaignGridStacked .ambassadorChoices { display: flex; flex-direction: row; flex-wrap: nowrap; overflow-x: auto; }
+  .campaignGridStacked .ambassadorChoices .videoTab { flex: 0 0 200px; min-height: 52px; }
+}
+
+/* Show the complete ambassador artwork inside the preview frame. */
+.campaignGridStacked .ambassadorGrid .cardMedia:not(.cardMediaPlaying) .cardImg {
+  object-fit: contain;
+  object-position: center;
+  background: #0b111e;
+}
+.campaignGridStacked .ambassadorGrid .cardMedia:not(.cardMediaPlaying) picture::after {
+  display: none;
+}
+.campaignGridStacked .ambassadorGrid .card2Overlay {
+  background: transparent;
+}
+.campaignGridStacked .ambassadorGrid .card2Overlay .videoTagPill,
+.campaignGridStacked .ambassadorGrid .card2Overlay .playBadge {
+  display: none;
+}
+
+/* Mobile video list follows the same white, navy and gold palette as desktop. */
+@media (max-width: 768px) {
+  .campaignGridStacked .categoryPill { background: var(--theme-soft, #f8f7f4); border-color: #e9e3d8; color: var(--theme-body, #344052); }
+  .campaignGridStacked .categoryPillActive { background: #e1b254; border-color: #d4a13b; color: #172033; }
+  .campaignGridStacked .card1SideStack,
+  .campaignGridStacked .ambassadorChoices { background: var(--theme-surface, #fff); }
+  .campaignGridStacked .videoTab { background: var(--theme-surface, #fff); border: 1px solid #e9e4da; box-shadow: none; }
+  .campaignGridStacked .videoTabActive { background: var(--theme-soft, #fbf5e8); border-color: #d5a340; }
+  .campaignGridStacked .videoTabTitle,
+  .campaignGridStacked .videoTabActive .videoTabTitle { color: var(--theme-ink, #172033); text-shadow: none; }
+  .campaignGridStacked .videoTabTag,
+  .campaignGridStacked .videoTabTag .videoBadgeIconSm { color: var(--theme-accent-text, #956812); }
+}

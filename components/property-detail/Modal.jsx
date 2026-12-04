@@ -9,8 +9,8 @@ import rsm from "./Modal.module.css";
 import fld from "../shared/forms/formFields.module.css";
 
 const RightSlideModal = ({ isOpen, onClose, title, children, name, id = "defult" }) => {
-  if (!isOpen) return null;
   const [popForm, setPopForm] = useState(false);
+  if (!isOpen) return null;
   const onClickOff = (val) => setPopForm(val);
   const handleform = () => setPopForm(true);
 

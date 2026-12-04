@@ -1,122 +1,174 @@
+/* ================= AWARDS & RECOGNITIONS SECTION (1280PX COMPACT LUXURY ARCHITECTURE) ================= */
+.awardSectionWrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  margin: 0;
+}
+
 .awardContainer {
   position: relative;
   width: 100%;
-  padding: 3rem 0;
-  background: hsla(40, 76%, 77%, 0.29);
-  text-align: center;
   max-width: 1280px;
-  margin: 0px auto;
-}
-.swiperContainer {
-  width: 100%;
-  min-height: 350px; /* 👈 THIS FIXES IT */
+  margin: 0.75rem auto 1.5rem;
+  padding: 22px 24px 22px;
+  background: linear-gradient(180deg, var(--theme-surface, #fbf8f3) 0%, var(--theme-soft, #f7f2e7) 50%, var(--theme-soft, #faf6ee) 100%);
+  border: 1px solid rgba(212, 166, 74, 0.28);
+  border-radius: 20px;
+  box-shadow: 0 10px 32px -10px rgba(30, 20, 5, 0.06);
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
 }
 
 .headingTitle {
   font-family: var(--font-body);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: 700;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
   text-transform: none;
   color: var(--color-ink);
-  margin-bottom: 2rem;
+  margin: 0 0 2px;
+  position: relative;
+  display: inline-block;
 }
+
 .headingTitle::after {
   content: "";
   display: block;
-  width: 64px;
-  height: 4px;
+  width: 48px;
+  height: 3px;
   border-radius: 2px;
   background: var(--color-gold);
-  margin: 12px auto 0;
+  margin: 5px auto 8px;
 }
+
 .swiperContainer {
-  padding: 1rem 5rem;
-}
-
-.slideCard {
-  width: auto;
-
-  transition: transform 0.4s ease;
-}
-
-.slideImages {
   width: 100%;
-  height: auto;
-  object-fit: cover;
+  padding: 0 2rem;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Individual Award Slide Cards */
+.slideCard {
+  width: 100%;
+  max-width: 370px;
+  height: 370px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid rgba(212, 166, 74, 0.25);
+  box-shadow: 0 8px 24px -4px rgba(24, 20, 10, 0.08);
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.4s ease,
+    border-color 0.4s ease,
+    opacity 0.4s ease;
+  box-sizing: border-box;
+  opacity: 0.88;
+  transform: scale(0.92);
 }
 
 .slideImages {
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   display: block;
+}
+
+/* Elevated Center Active Slide */
+.swiper-slide-active .slideCard,
+.swiperContainer :global(.swiper-slide-active) .slideCard {
   opacity: 1;
+  transform: scale(1.04);
+  border-color: rgba(212, 166, 74, 0.7);
+  box-shadow:
+    0 16px 36px -6px rgba(212, 166, 74, 0.26),
+    0 6px 18px rgba(0, 0, 0, 0.08);
+  z-index: 5;
 }
 
-.swiper-slide-active .slideCard {
-  transform: scale(1.05);
-}
-
-/* Navigation Buttons */
-
+/* Luxury Circular Floating Navigation Buttons */
 .navButton {
   position: absolute;
-  top: 50%;
+  top: 57%;
   z-index: 10;
-  width: 40px;
-  height: 40px;
-  margin-top: -20px; /* half height */
-  background: #2f2f2f;
-  color: #d4a64a;
+  width: 44px;
+  height: 44px;
+  margin-top: -22px;
+  background: var(--theme-surface, #ffffff);
+  color: var(--color-gold-dark);
+  border: 1px solid rgba(212, 166, 74, 0.4);
   border-radius: 50%;
   cursor: pointer;
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 24px;
   user-select: none;
-  transition: background-color 0.3s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  transition: all 0.25s ease;
+  padding: 0;
+  outline: none;
+}
+
+.navButton svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+  transition: transform 0.2s ease;
 }
 
 .navButton:hover {
-  background: #2f2f2f;
-  color: #b2882f;
+  background: var(--color-gold);
+  color: var(--theme-on-accent, #ffffff);
+  border-color: var(--color-gold);
+  transform: scale(1.08);
+  box-shadow: 0 6px 20px rgba(212, 166, 74, 0.35);
 }
 
 .prevButton {
-  left: 10px;
+  left: 14px;
 }
 
 .nextButton {
-  right: 10px;
+  right: 14px;
 }
 
-.slideCard {
-  width: 100%;
-  height: 100%; /* match container */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.slideImages {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-/* Responsive adjustments if needed */
-@media (max-width: 768px) {
-  .navButton {
-    width: 30px;
-    height: 30px;
-    font-size: 20px;
-    margin-top: 28px;
+/* ================= RESPONSIVE MEDIA QUERIES ================= */
+@media (max-width: 1024px) {
+  .awardContainer {
+    padding: 18px 16px 20px;
+    margin: 0.5rem auto 1.25rem;
+    border-radius: 18px;
   }
+
   .swiperContainer {
-    padding: 0rem 0rem;
+    padding: 0 1.5rem;
+  }
+
+  .slideCard {
+    max-width: 320px;
+    height: 320px;
+    border-radius: 16px;
+  }
+
+  .navButton {
+    width: 38px;
+    height: 38px;
+    margin-top: -19px;
+  }
+
+  .navButton svg {
+    width: 18px;
+    height: 18px;
   }
 
   .prevButton {
@@ -124,12 +176,74 @@
   }
 
   .nextButton {
-    right: 5px;
-  }
-  .awardContainer {
-    padding: 1rem 0;
-  }
-  .developerSlideSubtext {
-    margin-bottom: 0px;
+    right: 8px;
   }
 }
+
+@media (max-width: 768px) {
+  .awardSectionWrapper {
+    padding: 0 0.75rem;
+  }
+
+  .awardContainer {
+    padding: 14px 10px 16px;
+    border-radius: 16px;
+    margin: 0.5rem auto 1rem;
+  }
+
+  .headingTitle {
+    font-size: 1.35rem;
+    margin-bottom: 2px;
+  }
+
+  .headingTitle::after {
+    width: 40px;
+    margin: 4px auto 6px;
+  }
+
+  .swiperContainer {
+    padding: 0 0.8rem;
+  }
+
+  .slideCard {
+    height: 260px;
+    max-width: 260px;
+    border-radius: 14px;
+  }
+
+  .navButton {
+    width: 32px;
+    height: 32px;
+    margin-top: -16px;
+  }
+
+  .navButton svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .prevButton {
+    left: 4px;
+  }
+
+  .nextButton {
+    right: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .awardContainer {
+    padding: 12px 8px 14px;
+  }
+
+  .swiperContainer {
+    padding: 0 0.5rem;
+  }
+
+  .slideCard {
+    height: 240px;
+    max-width: 240px;
+  }
+}
+
+.headingTitle { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; }

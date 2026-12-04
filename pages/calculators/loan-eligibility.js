@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import Wrapper from "../../components/shared/Wrapper.jsx";
 import EligibilityCalculator from "../../components/calculators/EligibilityCalculator.jsx";
 import CalcHero from "../../components/calculators/CalcHero.jsx";
@@ -104,7 +105,7 @@ function LoanEligibilityPage() {
           <p>
             Use the rate-comparison table above to see how even a 0.5% difference in interest
             changes your eligible amount. Then estimate the monthly instalment with our{" "}
-            <a href="/calculators/home-loan-emi">Home Loan EMI Calculator</a>.
+            <Link href="/calculators/home-loan-emi">Home Loan EMI Calculator</Link>.
           </p>
         </section>
 

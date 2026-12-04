@@ -30,7 +30,9 @@ const MobileMenu = () => {
   }, [open]);
 
   const isActive = (path) => {
-    return router.pathname === `/${path}` ? "#E4A01D" : "#00000";
+    return router.asPath.split(/[?#]/, 1)[0] === `/${path}`
+      ? "var(--theme-accent-text, #76521b)"
+      : "inherit";
   };
 
   const handleNavigation = useCallback(

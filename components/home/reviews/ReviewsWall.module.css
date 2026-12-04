@@ -1,7 +1,7 @@
 .rwWall {
   width: 100%;
-  background: linear-gradient(180deg, #fbf7ee 0%, #ffffff 62%);
-  padding: 48px 6% 52px;
+  background: linear-gradient(180deg, var(--theme-soft, #fbf7ee) 0%, var(--theme-page, #fff) 62%);
+  padding: clamp(32px, 4vw, 48px) 6%;
   box-sizing: border-box;
   overflow: hidden;
 }
@@ -11,7 +11,7 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
-  gap: 48px;
+  gap: clamp(24px, 3vw, 40px);
   /* Top-aligned, not centred: centring the shorter left panel against the 560px
      marquee started the eyebrow well below the first review card, so the two
      halves of the section began at different heights. */
@@ -78,28 +78,55 @@
 }
 
 .rwEyebrow {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
   font-family: var(--font-body);
-  font-size: var(--fs-eyebrow);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-eyebrow);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--color-gold-dark);
-  margin-bottom: 14px;
+  color: #c98f2b;
+  background: rgba(231, 181, 84, 0.12);
+  border: 1px solid rgba(231, 181, 84, 0.38);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+
+.rwEyebrowDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--theme-accent, #dcaa4c);
+  box-shadow: 0 0 8px 1px rgba(231, 181, 84, 0.7);
+  animation: rwDotPulse 2.4s ease-in-out infinite;
+}
+
+@keyframes rwDotPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.7);
+  }
 }
 
 .rwHeading {
   font-family: var(--font-body);
-  font-size: var(--fs-h2);
-  line-height: var(--lh-tight);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-heading);
-  color: var(--color-ink);
-  margin: 0 0 16px;
+  font-size: clamp(18px, 1.25vw, 20px);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  color: var(--theme-ink, #0f172a);
+  margin: 0 0 14px;
 }
 
 .rwHeading span {
-  color: var(--color-gold-dark);
+  color: var(--theme-accent-text, #895b10);
+  font-weight: 800;
 }
 
 .rwRatingRow {
@@ -111,12 +138,15 @@
 }
 
 .rwRatingText {
-  font-size: 15px;
-  color: #5a554b;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--color-body);
 }
 
 .rwRatingText strong {
-  color: #1d1d1f;
+  color: var(--theme-ink, #1d1d1f);
 }
 
 .rwStars {
@@ -192,17 +222,31 @@
 .rwBadge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(231, 181, 84, 0.32);
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(220, 170, 76, 0.35);
   border-radius: 999px;
-  padding: 7px 14px;
+  padding: 6px 13px;
   font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: 0.01em;
-  color: #6b6455;
+  color: var(--theme-body, #334155);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
   white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.rwBadge:hover {
+  background: var(--theme-surface, #ffffff);
+  border-color: var(--theme-accent, #dcaa4c);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 170, 76, 0.18);
+}
+
+.rwBadgeIcon {
+  color: var(--theme-accent-text, #e7b554);
+  font-size: 11px;
 }
 
 .rwGBadge {
@@ -213,7 +257,7 @@
   width: 17px;
   height: 17px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border: 1px solid #e3e6ee;
   color: #4285f4;
   font-weight: 700;
@@ -222,7 +266,6 @@
   font-family: var(--font-body);
 }
 
-/* Unified homepage primary button (matches Submit / View All) */
 /* ---------------- Right marquee columns ---------------- */
 .rwColumns {
   display: grid;
@@ -230,14 +273,6 @@
   gap: 20px;
   height: 560px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 11%,
-    #000 89%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 11%, #000 89%, transparent 100%);
 }
 
 .rwColumn {
@@ -281,69 +316,110 @@
 
 /* ---------------- Card ---------------- */
 .rwCard {
-  background: #fff;
-  border: 1px solid #f1e7d4;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid rgba(220, 170, 76, 0.24);
   border-radius: 16px;
-  padding: 22px 22px 18px;
-  margin-bottom: 20px;
-  box-shadow: 0 6px 22px rgba(120, 90, 20, 0.07);
+  padding: 16px 18px 14px;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
   position: relative;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.rwCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(220, 170, 76, 0.12);
+  border-color: rgba(220, 170, 76, 0.55);
 }
 
 .rwCardHead {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
+}
+
+.rwCardHeadRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rwVerifiedTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  color: #15803d;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+}
+
+:global([data-theme="onyx"]) .rwVerifiedTag {
+  color: #86efac;
+}
+
+.rwCheckIcon {
+  font-size: 9px;
+  font-weight: 900;
 }
 
 .rwCardHead .rwStars {
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .rwQuote {
   display: block;
-  font-family: var(--font-display); /* decorative quote glyph */
-  font-size: 44px;
-  line-height: 0.6;
-  color: #ecd29a;
-  height: 20px;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  line-height: 0.7;
+  color: var(--theme-accent-text, #e7b554);
+  height: 16px;
   margin: 0;
 }
 
 .rwText {
-  font-size: 14.5px;
-  line-height: 1.62;
-  color: #4a463f;
-  margin: 0 0 18px;
+  font-family: var(--font-body);
+  font-size: 13.5px !important;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--theme-body, #334155);
+  margin: 0 0 12px;
+  letter-spacing: 0.01em;
 }
 
 .rwHl {
-  color: #8a6410;
+  color: var(--theme-accent-text, #895b10);
   font-weight: 700;
 }
 
 .rwCardFoot {
   display: flex;
   align-items: center;
-  gap: 12px;
-  border-top: 1px solid #f4ecdd;
-  padding-top: 14px;
+  gap: 10px;
+  border-top: 1px solid rgba(220, 170, 76, 0.18);
+  padding-top: 10px;
 }
 
 .rwAvatar {
   flex-shrink: 0;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-gold), var(--color-gold-dark));
-  color: #fff;
-  font-weight: 700;
-  font-size: 14px;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49332 100%);
+  color: #0b0e14;
+  font-weight: 800;
+  font-size: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  box-shadow: 0 2px 8px rgba(220, 170, 76, 0.35);
 }
 
 .rwAvatar img {
@@ -360,9 +436,9 @@
 }
 
 .rwWho strong {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
-  color: #1d1d1f;
+  color: var(--theme-ink, #0f172a);
   line-height: 1.25;
 }
 
@@ -370,17 +446,15 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
-  color: #9a907c;
+  font-size: 11.5px;
+  color: var(--theme-muted, #64748b);
 }
 
 /* ---------------- Responsive ---------------- */
-/* Stack the info panel on top and keep the two card columns side by side
-   below it (matching the reference mobile layout). */
 @media (max-width: 1024px) {
   .rwInner {
     grid-template-columns: 1fr;
-    gap: 30px;
+    gap: 32px;
   }
 }
 
@@ -389,53 +463,101 @@
     padding: 32px 16px 36px;
   }
 
-  /* Keep two scrolling card columns, just shorter + tighter */
   .rwColumns {
     gap: 12px;
     height: 520px;
   }
+
   .rwCard {
-    padding: 16px 15px 14px;
-    margin-bottom: 14px;
+    padding: 15px 16px 13px;
+    margin-bottom: 12px;
     border-radius: 14px;
   }
-  .rwQuote {
-    font-size: 38px;
-  }
+
   .rwText {
-    font-size: 13px;
-    line-height: 1.55;
-    margin-bottom: 14px;
-  }
-  .rwCardFoot {
-    gap: 9px;
-    padding-top: 12px;
-  }
-  .rwAvatar {
-    width: 36px;
-    height: 36px;
-    font-size: 12px;
-  }
-  .rwWho strong {
-    font-size: 13px;
-  }
-  .rwRole {
-    font-size: 11px;
-  }
-  .rwCardHead .rwStars {
-    font-size: 12px;
+    font-size: 13px !important;
+    line-height: 1.5;
+    margin-bottom: 10px;
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 640px) {
   .rwColumns {
-    gap: 10px;
-    height: 470px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    height: 480px;
   }
+
   .rwCard {
-    padding: 14px 12px 12px;
+    padding: 12px 10px;
   }
+
+  .rwCardHeadRight { gap: 3px; flex-wrap: wrap; justify-content: flex-end; }
+  .rwCardHead .rwStars { gap: 1px; font-size: 11px; }
+  .rwVerifiedTag { padding: 2px 4px; font-size: 9px; }
+  .rwCardFoot { gap: 6px; }
+  .rwAvatar { width: 28px; height: 28px; }
+  .rwWho strong { overflow-wrap: anywhere; }
+
   .rwText {
-    font-size: 12.5px;
+    font-size: 13px !important;
+    line-height: 1.5;
   }
 }
+
+/* Keep the clipped rating layer aligned with the five background stars. */
+.rwRatingStars { flex: 0 0 auto; }
+.rwRatingStarsBase svg, .rwRatingStarsFill svg { flex: 0 0 auto; }
+.rwRatingStarsFill { width: max-content; }
+
+/* A denser desktop reviews section while preserving the two-column marquee. */
+@media (min-width: 1025px) {
+  .rwWall { padding-top: 24px; padding-bottom: 28px; }
+  .rwInner { gap: 24px; }
+  .rwEyebrow { margin-bottom: 8px; padding: 4px 12px; }
+  .rwHeading { margin-bottom: 9px; line-height: 1.18; }
+  .rwRatingRow { margin-bottom: 10px; }
+  .rwBadges { gap: 6px; margin-bottom: 8px; }
+  .rwBadge { padding: 5px 10px; }
+  .rwColumns { gap: 14px; height: 500px; }
+  .rwCard { padding: 13px 15px 12px; margin-bottom: 10px; }
+  .rwText { margin-bottom: 9px; line-height: 1.48; }
+  .rwCardFoot { padding-top: 8px; }
+}
+
+/* A compact trust summary with a clearer headline and quieter supporting badges. */
+.rwEyebrow {
+  gap: 8px;
+  padding: 4px 11px;
+  border-color: var(--theme-border, #ead8b5);
+  background: var(--theme-surface, #fcf8ef);
+  color: var(--theme-accent-text, #895b10);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.rwEyebrowDot { width: 6px; height: 6px; box-shadow: none; animation: none; }
+.rwHeading { max-width: 520px; letter-spacing: -0.035em; }
+.rwRatingRow { gap: 10px; }
+.rwRatingText { color: var(--theme-muted, #556071); }
+.rwBadges { gap: 6px; }
+.rwBadge {
+  background: var(--theme-surface, #fff);
+  border-color: var(--theme-border, #e9e4da);
+  color: var(--theme-body, #334155);
+  box-shadow: none;
+}
+.rwBadge:hover { transform: none; box-shadow: none; }
+
+@media (max-width: 768px) {
+  .rwWall { padding: 24px 16px; }
+  .rwInner { gap: 18px; }
+  .rwEyebrow { margin-bottom: 8px; }
+  .rwHeading { margin-bottom: 8px; line-height: 1.2; }
+  .rwRatingRow { margin-bottom: 10px; }
+  .rwBadges { margin-bottom: 8px; }
+  .rwBadge { padding: 5px 9px; }
+  .rwColumns { height: 390px; }
+  .rwCard { margin-bottom: 8px; }
+}
+
+.rwHeading, .rwHeading span { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; }

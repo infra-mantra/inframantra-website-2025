@@ -27,15 +27,14 @@ function FaqSection({ propertyData, name }) {
           <div
             key={index}
             className={`${styles.faqItem} ${activeIndex === index ? styles.active : ""}`}
-            onClick={() => toggleFAQ(index)}
           >
-            <div className={styles.faqQuestion}>
+            <button type="button" className={styles.faqQuestion} onClick={() => toggleFAQ(index)} aria-expanded={activeIndex === index}>
               <span className={styles.faqNumber}>
                 {index + 1 < 10 ? `0${index + 1}` : index + 1}
               </span>
               <span className={styles.faqText}>{item.question}</span>
-              <span className={styles.icon}>{activeIndex === index ? "-" : "+"}</span>
-            </div>
+              <span className={styles.icon} aria-hidden="true">{activeIndex === index ? "-" : "+"}</span>
+            </button>
 
             {activeIndex === index && <div className={styles.faqAnswer}>{item.answer}</div>}
           </div>

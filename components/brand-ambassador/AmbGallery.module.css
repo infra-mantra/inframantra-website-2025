@@ -3,7 +3,7 @@
   padding: 2em;
   width: 100%;
   margin: 1em;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   box-shadow: 0 0 5em rgba(0, 0, 0, 0.1);
 }
 .ambGalleryHeader {

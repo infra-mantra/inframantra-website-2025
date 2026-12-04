@@ -47,23 +47,25 @@ export default function LocalityPropertiesSection({ data, loading, selectedCity 
   return (
     <div className={styles.localityContainer}>
       <div className={styles.localityContentWrapper}>
-        {/* Section Header */}
-        <div className={styles.localitySectionHeader} data-reveal>
-          <h2 className={styles.localityMainTitle}>
-            Discover Your <span>Dream Home</span>
-          </h2>
-          <p className={styles.localitySubtitle}>
-            Explore premium homes across top localities in {selectedCity}
-          </p>
-        </div>
-
         {/* Display Localities */}
         {displayedLocalities.map((locality, index) => (
           <div key={locality.name || locality._id || index} className={styles.localitySection}>
-            {/* Locality Title */}
-            <h3 className={styles.localityTitle}>
-              Properties in {locality?.locality?.name || "Unknown Area"}
-            </h3>
+            {/* Locality Title Row */}
+            <div className={styles.localityTitleRow}>
+              <h3 className={styles.localityTitle}>
+                Properties in {locality?.locality?.name || "Unknown Area"}
+              </h3>
+              {index === 0 && localitiesWithProperties.length > 2 && (
+                <button
+                  type="button"
+                  className={`${styles.localityViewMoreButton} ${!hasMoreLocalities ? styles.localityViewLessButton : ""}`}
+                  onClick={hasMoreLocalities ? handleViewMore : handleViewLess}
+                  aria-label={hasMoreLocalities ? "View more localities" : "Show fewer localities"}
+                >
+                  {hasMoreLocalities ? "View more Localities" : "Show Less"}
+                </button>
+              )}
+            </div>
 
             {/* Properties Swiper for this locality */}
             <div className={styles.localityCarouselContainer}>
@@ -115,21 +117,6 @@ export default function LocalityPropertiesSection({ data, loading, selectedCity 
             </div>
           </div>
         ))}
-
-        {/* View More/Less Localities Button */}
-        {localitiesWithProperties.length > 2 && (
-          <div className={styles.localityViewMoreContainer}>
-            {hasMoreLocalities ? (
-              <button className={styles.localityViewMoreButton} onClick={handleViewMore}>
-                View more Localities
-              </button>
-            ) : (
-              <button className={styles.localityViewMoreButton} onClick={handleViewLess}>
-                Show Less
-              </button>
-            )}
-          </div>
-        )}
 
         {/* No localities message */}
         {localitiesWithProperties.length === 0 && (

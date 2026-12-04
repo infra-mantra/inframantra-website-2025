@@ -1,0 +1,12 @@
+.editorialBrand {
+  display: block;
+  width: 160px;
+  height: 32px;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 14px;
+}
+
+:global(:root[data-theme="onyx"]) .editorialBrand {
+  content: url("/logos/nav-white-compact.webp");
+}

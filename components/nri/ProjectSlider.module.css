@@ -112,7 +112,7 @@
 
 .badge {
   background: rgba(255, 255, 255, 0.95);
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-size: 12px;
   font-weight: 500;
   padding: 6px 14px;
@@ -139,7 +139,7 @@
 
   transition: opacity 0.2s ease;
   font-size: 14px;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -222,10 +222,10 @@
   width: 100%;
   padding: 14px 0;
   border: 1px solid #1a1a1a;
-  background: #dcaa4c !important;
+  background: var(--theme-accent, #dcaa4c) !important;
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   text-decoration: none;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -236,8 +236,8 @@
 }
 
 .downloadBtn:hover {
-  background: #dcaa4c !important;
-  color: #fff;
+  background: var(--theme-accent, #dcaa4c) !important;
+  color: var(--theme-on-accent, #fff);
 }
 
 .downloadIcon {
@@ -260,7 +260,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   background: transparent;
   border: 1px solid #1a1a1a;
   padding: 13px 32px;
@@ -271,8 +271,8 @@
 }
 
 .loadMoreBtn:hover {
-  background: #dcaa4c !important;
-  color: #fff;
+  background: var(--theme-accent, #dcaa4c) !important;
+  color: var(--theme-on-accent, #fff);
 }
 .badgeContainerLogo {
   position: absolute;

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { FaStar, FaStarHalfAlt } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
 import styles from "./ReviewsWall.module.css";
 import { currentReviews } from "./currentReviews.js";
 import ReviewVideos from "./ReviewVideos.jsx";
@@ -37,9 +37,7 @@ function Stars({ n = 5 }) {
 /* Fractional stars — e.g. 4.8 renders 4 full + ~0.8 of the 5th star. */
 function RatingStars({ value = 4.4 }) {
   const pct = Math.max(0, Math.min(100, (value / 5) * 100));
-  const row = Array.from({ length: 5 }).map((_, i) =>
-    i === 4 ? <FaStarHalfAlt key={i} /> : <FaStar key={i} />
-  );
+  const row = Array.from({ length: 5 }).map((_, i) => <FaStar key={i} />);
   return (
     <span className={styles.rwRatingStars} role="img" aria-label={`${value} out of 5 stars`}>
       <span className={styles.rwRatingStarsBase}>{row}</span>
@@ -67,7 +65,12 @@ function ReviewCard({ review }) {
         <span className={styles.rwQuote} aria-hidden="true">
           &#8220;
         </span>
-        <Stars n={review.rating || 5} />
+        <div className={styles.rwCardHeadRight}>
+          <Stars n={review.rating || 5} />
+          <span className={styles.rwVerifiedTag}>
+            <span className={styles.rwCheckIcon}>✓</span> Verified
+          </span>
+        </div>
       </div>
       <p className={styles.rwText}>{renderText(review.text)}</p>
       <div className={styles.rwCardFoot}>
@@ -190,6 +193,10 @@ function ReviewsWall({ current = [], videos }) {
       <div className={styles.rwInner}>
         {/* Left info panel */}
         <div className={styles.rwLeft}>
+          <span className={styles.rwEyebrow}>
+            <span className={styles.rwEyebrowDot} />
+            Verified Homeowner Trust
+          </span>
           <h2 className={styles.rwHeading}>
             3500+ Homebuyers Rely on <span>Inframantra</span>
           </h2>
@@ -208,14 +215,20 @@ function ReviewsWall({ current = [], videos }) {
           <div className={styles.rwBadges}>
             <span className={styles.rwBadge}>
               <span className={styles.rwGBadge}>G</span>{" "}
-              {/* fallback is the same length as "4.4 on Google", so the badge row never re-wraps */}
               {ratingText ? `${ratingText} on Google` : "Google rated"}
             </span>
             <span className={styles.rwBadge}>
+              <span className={styles.rwBadgeIcon}>★</span>
               {gMeta.total ? `${gMeta.total}+ Google Reviews` : "Verified Google Reviews"}
             </span>
-            <span className={styles.rwBadge}>RERA Approved</span>
-            <span className={styles.rwBadge}>9+ Years</span>
+            <span className={styles.rwBadge}>
+              <span className={styles.rwBadgeIcon}>✓</span>
+              RERA Approved
+            </span>
+            <span className={styles.rwBadge}>
+              <span className={styles.rwBadgeIcon}>◆</span>
+              9+ Years
+            </span>
           </div>
 
           {/* Video testimonials, in the panel rather than a full-width strip.

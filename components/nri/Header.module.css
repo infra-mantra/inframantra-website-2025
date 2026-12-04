@@ -86,7 +86,7 @@
 .bannerRight {
   max-width: 400px;
   width: 100%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding: 30px;
   border-radius: 10px;
 }

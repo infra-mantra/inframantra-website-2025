@@ -22,14 +22,12 @@ import Amenities from "../../components/property-detail/Amenities.jsx";
 import LandMark from "../../components/property-detail/Landmark.jsx";
 import Config from "../../components/property-detail/Config.jsx";
 import EmiCalculator from "../../components/property-detail/EmiCalculator.jsx";
-import PremiumProperty from "../../components/property-detail/PremiumPropertyList.jsx";
-import Sitevisit from "../../components/property-detail/SiteVisitBanner.jsx";
+import useRelatedProperties from "../../components/property-detail/useRelatedProperties.js";
+import PropertyAdvisorPanel from "../../components/property-detail/PropertyAdvisorPanel.jsx";
+import PropertyBrandStory from "../../components/property-detail/PropertyBrandStory.jsx";
 import Developer from "../../components/property-detail/Developer.jsx";
 import FaqSection from "../../components/property-detail/Faq.jsx";
 import CtaForHome from "../../components/shared/forms/SinglePropertyCta.jsx";
-// Developer logo coverflow. Imported normally (server-rendered shell with a fixed-height
-// stage = no layout shift); it fetches the logos itself only when scrolled near.
-import DeveloperShowcase from "../../components/shared/DeveloperShowcase.jsx";
 // Only mounts after 50% scroll, so it is never part of the initial render.
 const PopUpForm = dynamic(() => import("../../components/shared/forms/CTANEW.jsx"), { ssr: false });
 
@@ -176,6 +174,7 @@ const PropertyDetail = ({ allData }) => {
   };
 
   const videos = getPropertyVideos(propertyData);
+  const related = useRelatedProperties(propertyData);
 
   return (
     <Wrapper
@@ -205,13 +204,7 @@ const PropertyDetail = ({ allData }) => {
 
         <div className="property-page">
           <div className="property-left">
-            {/* Hidden entirely when the property has no usable video links. */}
-            {videos.length > 0 && (
-              <section id="Videos">
-                <PropertyMediaGallery videos={videos} projectName={propertyData.name} />
-              </section>
-            )}
-
+            <section className="property-brand-story"><PropertyBrandStory name={propertyData.name} city={schemaInfo.city} /></section>
             <section id="Amenities">
               <Amenities propertyData={propertyData} />
             </section>
@@ -224,28 +217,8 @@ const PropertyDetail = ({ allData }) => {
               />
             </section>
 
-            <section id="Plan & Pricing">
-              <Config
-                floorPlan={propertyData.floorPlan}
-                pdf={propertyData?.brochure?.[0]}
-                name={propertyData.name}
-              />
-            </section>
-
             <section id="EMI Calculator">
               <EmiCalculator price={propertyData?.priceInFigure} name={propertyData.name} />
-            </section>
-
-            <section>
-              <PremiumProperty city={schemaInfo.city} />
-            </section>
-
-            <section>
-              <Sitevisit name={schemaInfo.name} />
-            </section>
-
-            <section id="About Developer">
-              <Developer propertyData={propertyData} />
             </section>
 
             <section id="FAQ's">
@@ -254,12 +227,23 @@ const PropertyDetail = ({ allData }) => {
           </div>
 
           <div className="property-right" ref={rightRef}>
-            <CtaForHome name={schemaInfo.name} id="propertyIndividualRightForm" />
+            <div className="property-sidebar-content">
+              {videos.length > 0 && (
+                <section id="Videos" className="property-sidebar-videos">
+                  <PropertyMediaGallery videos={videos} projectName={propertyData.name} />
+                </section>
+              )}
+              <section id="Plan & Pricing" className="property-sidebar-plans">
+                <Config floorPlan={propertyData.floorPlan} pdf={propertyData?.brochure?.[0]} name={propertyData.name} />
+              </section>
+              <section id="About Developer" className="property-sidebar-developer">
+                <Developer propertyData={propertyData} />
+              </section>
+              <div className="property-sidebar-form"><CtaForHome name={schemaInfo.name} id="propertyIndividualRightForm" /></div>
+              <div className="property-sidebar-related"><PropertyAdvisorPanel property={propertyData} properties={related.properties} city={schemaInfo.city} /></div>
+            </div>
           </div>
         </div>
-
-        {/* Developer logo coverflow, full width under the property details */}
-        <DeveloperShowcase />
 
         <PopUpForm
           popUpenable={popForm}

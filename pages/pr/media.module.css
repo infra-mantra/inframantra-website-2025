@@ -11,7 +11,7 @@
   flex-direction: column;
 }
 .heading_section > h2 {
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
   font-family: var(--font-body);
   font-size: 27px;
   font-style: normal;
@@ -21,7 +21,7 @@
 .search-bar {
   display: flex;
   align-items: center;
-  background: #f7f7f7;
+  background: var(--theme-soft, #f7f7f7);
   border-radius: 30px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   overflow: hidden;
@@ -45,12 +45,17 @@
   padding: 12px 16px 12px 60px;
   font-size: 16px;
   background: transparent;
-  color: #4a4a4a;
+  color: var(--theme-ink, #4a4a4a);
+}
+
+.search-bar:focus-within {
+  outline: 2px solid var(--theme-accent-text, #946922);
+  outline-offset: 2px;
 }
 .search-button {
-  background: #dcaa4c;
+  background: var(--theme-accent, #dcaa4c);
   width: 121px;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   border: none;
   border-radius: 20px;
   font-size: 10px;
@@ -88,13 +93,19 @@
   padding-left: 20px;
   padding-right: 20px;
 }
-.media-content h2 {
+.media-content > h1 {
   font-size: 35px;
   font-weight: 700;
   margin-bottom: 20px;
 }
+
+.pressArticleBody a {
+  color: var(--theme-accent-text, #946922);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
 .heading_section > h2 {
-  color: #dcaa4c;
+  color: var(--theme-accent-text, #dcaa4c);
   font-family: var(--font-body);
   font-size: 27px;
   font-style: normal;
@@ -157,7 +168,7 @@
     transform 0.2s ease;
 }
 .media-sidebar-item:hover {
-  background: #faf4e6;
+  background: var(--theme-soft, #faf4e6);
   transform: translateX(3px);
 }
 .media-sidebar-item p {
@@ -170,7 +181,7 @@
   font-weight: 400;
   margin-top: 6px;
   margin-bottom: 6px;
-  color: #333;
+  color: var(--theme-body, #333);
   line-height: 1.4;
   transition: color 0.2s ease;
 }

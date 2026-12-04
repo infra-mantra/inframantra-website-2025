@@ -4,17 +4,13 @@ import Wrapper from "../../components/shared/Wrapper.jsx";
 import PageHeader from "../../components/shared/PageHeaderNews.jsx";
 import BlogContentNews from "../../components/blog/BlogContentNews.jsx";
 import ArticleSchema from "../../components/shared/ArticleSchema.jsx";
+import BrandingBanner from "../../components/shared/BrandingBanner.jsx";
 import moment from "moment";
 
-import style from "./news.module.css";
+const FLYOVER_SLUG = "shiv-murti-to-ambience-mall-2-7-km-flyover-planned-to-ease-gurgaon-traffic";
+const FLYOVER_BANNER = "/banner/hero/shiv-murti-ambience-flyover.webp";
 
 const BlogDetail = ({ allData }) => {
-  const data = {
-    title: allData?.detail?.title,
-    ...(allData.detail.image && { image: allData.detail.image }),
-    date: allData.detail.date,
-  };
-
   const router = useRouter();
   const { detail } = allData || {};
   const { id, blogType, slug } = detail || {};
@@ -62,6 +58,14 @@ const BlogDetail = ({ allData }) => {
     );
   }
 
+  if (!detail) {
+    return (
+      <Wrapper title="Story unavailable">
+        <PageHeader data={{ title: "This story is temporarily unavailable" }} />
+      </Wrapper>
+    );
+  }
+
   return (
     !redirecting && (
       <Wrapper
@@ -71,13 +75,17 @@ const BlogDetail = ({ allData }) => {
         keyword={allData.detail.metaKeyword}
       >
         <ArticleSchema detail={detail} type="NewsArticle" path={`/news/${slug}`} />
-        <PageHeader classes="" date={data.date} data={data} />
+        <PageHeader
+          data={detail}
+          illustration={slug === FLYOVER_SLUG ? FLYOVER_BANNER : null}
+        />
+        <BrandingBanner compact />
         <BlogContentNews
           detailContent={allData.detail}
           name={allData.detail.name}
           recent={allData.recent}
           data="news"
-          date={data.date}
+          date={detail.date}
           slug={allData.detail.slug}
         />
       </Wrapper>
@@ -254,6 +262,7 @@ export async function getStaticProps({ params }) {
           title: r.title,
           image: r.image,
           slug: r.slug,
+          date: r.date,
         })),
       },
     },

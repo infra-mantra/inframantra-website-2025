@@ -15,7 +15,7 @@
 }
 
 .offerCard {
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   color: #fff;
   padding: 70px 30px;
   width: 80%;
@@ -87,7 +87,7 @@
   position: relative;
   width: 100%;
   padding: 2rem;
-  background-color: #fafafa;
+  background-color: var(--theme-soft, #fafafa);
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -113,7 +113,7 @@
   content: "";
   width: 360px;
   height: 360px;
-  background-color: #fafafa;
+  background-color: var(--theme-soft, #fafafa);
   top: calc(50% - 180px);
   left: calc(50% - 180px);
 }
@@ -121,7 +121,7 @@
 .form {
   width: 90%;
   min-width: 820px;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   border-radius: 10px;
   box-shadow: 0 0 20px 1px rgba(0, 0, 0, 0.1);
   z-index: 99;
@@ -215,7 +215,7 @@
 
 .btn {
   padding: 0.6rem 1.3rem;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   border: 2px solid #fafafa;
   color: #daa520;
   font-size: 20px;

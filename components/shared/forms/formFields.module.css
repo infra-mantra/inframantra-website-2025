@@ -27,8 +27,8 @@
   --imFld-ink: var(--color-ink, #1a1a1a);
   --imFld-muted: var(--color-ink-muted, #707070);
   --imFld-line: #e5e0d6;
-  --imFld-surface: #fff;
-  --imFld-error: #c0392b;
+  --imFld-surface: var(--theme-surface, #fff);
+  --imFld-error: var(--theme-error, #c0392b);
 
   display: flex;
   flex-direction: column;
@@ -66,7 +66,7 @@
 }
 
 .imFldInput:hover {
-  border-color: #d6cfc0;
+  border-color: var(--theme-border, #d6cfc0);
 }
 
 /* Gold ring on focus; keyboard focus gets the same ring so it is always visible. */
@@ -189,7 +189,7 @@
   this palette, with the divider kept so the flag reads as separate from the number.
 */
 .imFldPhone :global(.react-tel-input .flag-dropdown) {
-  background: #faf7f1;
+  background: var(--theme-soft, #faf7f1);
   border: 1px solid var(--imFld-line, #e5e0d6);
   border-right: 1px solid var(--imFld-line, #e5e0d6);
   border-radius: 12px 0 0 12px;
@@ -202,7 +202,7 @@
 .imFldPhone :global(.react-tel-input .selected-flag:hover),
 .imFldPhone :global(.react-tel-input .selected-flag:focus),
 .imFldPhone :global(.react-tel-input .flag-dropdown.open .selected-flag) {
-  background: #f3ede1;
+  background: var(--theme-border, #f3ede1);
 }
 
 /* The country list must sit above the field that follows it. */
@@ -211,6 +211,41 @@
   text-align: left;
   border-radius: 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+
+:global(:root[data-theme="onyx"]) .imFldStack {
+  --imFld-surface: var(--theme-soft, #211b14);
+  --imFld-line: var(--theme-border, #705e40);
+}
+
+:global(:root[data-theme="onyx"]) .imFldGroup .imFldInput,
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .form-control) {
+  background-color: var(--imFld-surface, #211b14);
+}
+
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .selected-flag .arrow) {
+  border-top-color: var(--theme-ink, #faf0dc);
+}
+
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .selected-flag .arrow.up) {
+  border-bottom-color: var(--theme-ink, #faf0dc);
+}
+
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .country-list),
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .country-list .search),
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.react-tel-input .country-list .search-box) {
+  background: var(--theme-surface, #191612);
+  color: var(--theme-ink, #faf0dc);
+}
+
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.country-list .country:hover),
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.country-list .country.highlight) {
+  background: var(--theme-soft, #211b14);
+}
+
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.country-list .dial-code),
+:global(:root[data-theme="onyx"]) .imFldPhone :global(.country-list .search-box::placeholder) {
+  color: var(--color-ink-muted, #c6b89f);
 }
 
 /* --------------------------------------------------------------------- chips */
@@ -246,7 +281,7 @@
   font-size: 13.5px;
   font-weight: 500;
   line-height: 1;
-  color: #454b53;
+  color: var(--theme-body, #454b53);
   background: var(--imFld-surface, #fff);
   border: 1px solid var(--imFld-line, #dfe3e8);
   border-radius: 999px;
@@ -259,14 +294,14 @@
 
 /* Chips keep the deeper gold: white text needs the contrast. */
 .imFldChip:hover .imFldChipText {
-  border-color: #b8860b;
-  color: #b8860b;
+  border-color: var(--theme-accent, #b8860b);
+  color: var(--theme-accent-text, #b8860b);
 }
 
 .imFldChip input:checked + .imFldChipText {
-  background: #b8860b;
-  border-color: #b8860b;
-  color: #fff;
+  background: var(--theme-accent, #b8860b);
+  border-color: var(--theme-accent, #b8860b);
+  color: var(--theme-on-accent, #fff);
 }
 
 /* Keyboard users need to see which pill is focused; hover alone is not enough. */
@@ -286,7 +321,7 @@
   font-size: var(--fs-h4, 16px);
   font-weight: var(--fw-semibold, 600);
   letter-spacing: 0.01em;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   /* Gold gradient from the brand tokens; text-shadow keeps white legible on it. */
   background: linear-gradient(135deg, var(--color-gold, #e7b554), var(--color-gold-dark, #d9a23c));
   text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);

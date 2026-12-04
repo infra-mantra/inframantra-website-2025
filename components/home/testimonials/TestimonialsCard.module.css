@@ -1,107 +1,533 @@
-/* One testimonial card */
-.card {
+/* One luxury testimonial card */
+.tstCard {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
   min-width: 0;
-  padding: 24px;
-  border: 1px solid #f0e6d2;
-  border-radius: 16px;
-  background: var(--color-surface);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  padding: 20px 20px 18px;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid rgba(212, 166, 74, 0.22);
+  border-radius: 18px;
+  box-shadow:
+    0 8px 24px -4px rgba(24, 20, 10, 0.05),
+    0 2px 6px rgba(0, 0, 0, 0.02);
   font-family: var(--font-body);
+  overflow: hidden;
+  box-sizing: border-box;
   transition:
-    transform 0.25s ease,
-    box-shadow 0.25s ease,
-    border-color 0.25s ease;
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
 }
 
-.card:hover {
-  transform: translateY(-4px);
-  border-color: var(--color-gold-light);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
+.tstCard:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 166, 74, 0.55);
+  box-shadow:
+    0 18px 36px -8px rgba(212, 166, 74, 0.22),
+    0 0 0 1px rgba(212, 166, 74, 0.35);
 }
 
-/* Big gold quote mark */
-.quoteMark {
-  display: block;
-  height: 28px;
-  font-family: Georgia, serif; /* decorative glyph only */
-  font-size: 56px;
+.tstCardVideo {
+  background: var(--theme-surface, #ffffff);
+  border-color: rgba(212, 166, 74, 0.35);
+}
+
+/* Subtle top metallic gold shimmer accent */
+.tstCardTopAccent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #d4a64a 0%, #f3d489 50%, #d4a64a 100%);
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.tstCard:hover .tstCardTopAccent {
+  opacity: 1;
+}
+
+/* Header: Rating, Verified Badge & Quote Mark */
+.tstCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.tstHeaderLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* 5 Gold Stars */
+.tstRatingStars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  color: #d4a64a;
+}
+
+.tstStarIcon {
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 1px 2px rgba(212, 166, 74, 0.25));
+}
+
+/* Verified Homebuyer Pill Badge */
+.tstVerifiedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.28);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #16a34a;
+  letter-spacing: 0.02em;
+  width: fit-content;
+}
+
+.tstCheckIcon {
+  width: 12px;
+  height: 12px;
+}
+
+/* Google Review Badge */
+.tstGoogleBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  background: rgba(66, 133, 244, 0.08);
+  border: 1px solid rgba(66, 133, 244, 0.3);
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--theme-accent-text, #1a73e8);
+  letter-spacing: 0.02em;
+  width: fit-content;
+}
+
+.tstCardGBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-surface, #ffffff);
+  border: 1px solid #d2e3fc;
+  color: #4285f4;
+  font-weight: 700;
+  font-size: 9px;
   line-height: 1;
-  color: var(--color-gold);
 }
 
-.text {
-  margin: 8px 0 0;
-  font-size: var(--fs-body);
-  line-height: 1.65;
+/* Video Badge in Card */
+.tstVideoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--theme-soft, #fbf7ee);
+  border: 1px solid rgba(212, 166, 74, 0.4);
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-gold-dark);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tstBadgePlayDot {
+  font-size: 0.65rem;
+  color: var(--color-gold-dark);
+}
+
+.tstVideoPill {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #8c826e;
+  background: var(--theme-soft, #fbf7ee);
+  border: 1px solid rgba(212, 166, 74, 0.25);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Decorative Quote Watermark SVG */
+.tstQuoteSvg {
+  width: 32px;
+  height: 32px;
+  color: rgba(212, 166, 74, 0.25);
+  flex-shrink: 0;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.tstCard:hover .tstQuoteSvg {
+  color: rgba(212, 166, 74, 0.45);
+  transform: scale(1.08);
+}
+
+/* ================= VIDEO CARD MEDIA ================= */
+.tstCardMediaWrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 0 0 10px;
+  background: #111115;
+  border: 1px solid rgba(212, 166, 74, 0.25);
+  position: relative;
+}
+
+.tstMediaCornerBadge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: rgba(18, 18, 22, 0.76);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(212, 166, 74, 0.45);
+  border-radius: 20px;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #f3d489;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tstCardIframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+
+.tstCardVideoBtn {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: block;
+}
+
+.tstCardVideoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.tstCardVideoBtn:hover .tstCardVideoImg {
+  transform: scale(1.05);
+}
+
+.tstCardVideoOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.tstCardPlayBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49335 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 0 5px rgba(255, 255, 255, 0.28),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.tstCardVideoBtn:hover .tstCardPlayBtn {
+  transform: scale(1.1);
+  box-shadow:
+    0 0 0 7px rgba(231, 181, 84, 0.45),
+    0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.tstCardPlayIcon {
+  display: block;
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 13px solid #ffffff;
+  margin-left: 3px;
+}
+
+.tstCardDurationHint {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: rgba(18, 18, 22, 0.72);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 3px 12px;
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+
+.tstCardVideoTitle {
+  font-family: var(--font-body);
+  font-size: var(--fs-card-title);
+  font-weight: 500;
   color: var(--color-ink);
-  opacity: 0.85;
-  white-space: pre-line; /* keep the line breaks from the API */
+  line-height: 1.35;
+  margin: 6px 0 3px;
+}
+
+.tstVideoDesc {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--color-body);
+  margin: 0 0 10px;
+}
+
+/* Testimonial Quote Text */
+.tstText {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+  color: var(--color-body);
+  white-space: pre-line;
   overflow-wrap: anywhere;
 }
 
-/* Show only the first 5 lines until "Read more" is clicked */
-.clamped {
+/* Line clamp when collapsed */
+.tstClamped {
   display: -webkit-box;
-  -webkit-line-clamp: 5;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.readMore {
+/* Read More / Show Less Button */
+.tstReadMore {
   align-self: flex-start;
-  margin-top: 8px;
+  margin-top: 10px;
   padding: 0;
   border: 0;
   background: none;
-  font-family: inherit;
+  font-family: var(--font-body);
   font-size: var(--fs-subtitle);
   font-weight: var(--fw-semibold);
   color: var(--color-gold-dark);
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
 
-.readMore:hover {
-  text-decoration: underline;
+.tstReadMore:hover {
+  color: var(--color-gold);
+  transform: translateX(3px);
+  text-decoration: none;
 }
 
-.readMore:focus-visible {
+.tstReadMore:focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* Author row pinned to the bottom of the card */
-.author {
+/* ================= AUTHOR FOOTER ================= */
+.tstAuthor {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
-  padding-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(212, 166, 74, 0.16);
 }
 
-.avatar {
-  flex: 0 0 48px;
-  display: inline-flex;
+.tstAvatarWrapper {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+
+.tstAvatarImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid var(--color-gold);
+  object-fit: cover;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.tstAvatarMonogram {
+  display: flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
-  border: 2px solid var(--color-gold-light);
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  object-fit: cover;
-  background: #fff6e3;
-  font-size: var(--fs-subtitle);
-  font-weight: var(--fw-semibold);
-  color: var(--color-gold-dark);
+  background: linear-gradient(135deg, var(--theme-accent, #e7b554) 0%, #c49335 100%);
+  border: 2px solid #ffffff;
+  box-shadow: 0 3px 8px rgba(212, 166, 74, 0.35);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--theme-on-accent, #ffffff);
+  letter-spacing: 0.05em;
 }
 
-.name {
+.tstAvatarGoogle {
+  background: linear-gradient(135deg, #285ebb 0%, #1e51a9 100%);
+  color: #fff;
+  box-shadow: 0 3px 8px rgba(66, 133, 244, 0.35);
+}
+
+.tstAvatarVideoIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #2a251b;
+  border: 2px solid var(--color-gold);
+  color: var(--color-gold);
+  font-size: 0.9rem;
+}
+
+.tstAvatarVerifiedBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--theme-soft, #fbf7ee);
+  border: 2px solid var(--color-gold);
+  color: var(--color-gold-dark);
+  box-shadow: 0 2px 8px rgba(212, 166, 74, 0.2);
+}
+
+.tstAvatarVerifiedBadge .tstCheckIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.tstWatchPillBtn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  background: var(--theme-soft, #fbf7ee);
+  border: 1px solid rgba(212, 166, 74, 0.4);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-gold-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.tstWatchPillBtn:hover {
+  background: var(--color-gold);
+  color: var(--theme-on-accent, #ffffff);
+  border-color: var(--color-gold);
+  transform: translateY(-1px);
+}
+
+.tstAuthorDetails {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tstAuthorName {
   margin: 0;
-  font-size: var(--fs-card-title);
-  font-weight: var(--fw-semibold);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-ink);
   text-transform: capitalize;
+  line-height: 1.3;
+}
+
+.tstClientRole {
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-light);
+  color: var(--color-ink-muted);
+  margin-top: 2px;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 640px) {
+  .tstCard {
+    padding: 16px 14px;
+  }
+
+  .tstText,
+  .tstVideoDesc {
+    font-size: 0.8125rem;
+    font-weight: 300;
+    line-height: 1.45;
+  }
+
+  .tstClamped {
+    -webkit-line-clamp: 4;
+  }
+
+  .tstAvatarWrapper {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .tstAvatarMonogram {
+    font-size: 0.88rem;
+  }
 }

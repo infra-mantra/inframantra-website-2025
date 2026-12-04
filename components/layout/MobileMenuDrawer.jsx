@@ -39,7 +39,8 @@ const MobileMenuDrawer = ({ toggleDrawer, handleNavigation, isActive, shortlistC
       overflowY: "auto",
       display: "flex",
       flexDirection: "column",
-      backgroundColor: "#fff",
+      backgroundColor: "var(--theme-surface, #fff)",
+      color: "var(--theme-ink, #1a1a1a)",
       padding: "20px",
       overflowX: "hidden",
     }}
@@ -50,11 +51,11 @@ const MobileMenuDrawer = ({ toggleDrawer, handleNavigation, isActive, shortlistC
         display: "flex",
         justifyContent: "space-between",
         alignItems: "center",
-        color: "#0000",
       }}
     >
       <img
-        src="/logos/logo-black.webp"
+        className="navLogoOnSurface"
+        src="/logos/nav-black-compact.webp"
         alt="Inframantra Logo"
         width={150}
         height={30}
@@ -63,7 +64,7 @@ const MobileMenuDrawer = ({ toggleDrawer, handleNavigation, isActive, shortlistC
       <IoClose
         size={30}
         onClick={toggleDrawer(false)}
-        style={{ cursor: "pointer", color: "#000" }}
+        style={{ cursor: "pointer" }}
       />
     </div>
 
@@ -186,10 +187,10 @@ const MobileMenuDrawer = ({ toggleDrawer, handleNavigation, isActive, shortlistC
 
     {/* Company Details */}
     <div style={{ marginTop: "10px" }}>
-      <DetailItem icon={<IoMdCall style={{ color: "#E4A951" }} />} text="+91 86 9800 9900" />
-      <DetailItem icon={<IoMdMail style={{ color: "#E4A951" }} />} text="info@inframantra.com" />
+      <DetailItem icon={<IoMdCall />} text="+91 86 9800 9900" />
+      <DetailItem icon={<IoMdMail />} text="info@inframantra.com" />
       <DetailItem
-        icon={<IoMdPin style={{ color: "#E4A951" }} />}
+        icon={<IoMdPin />}
         text="95, Institutional Area, Sector 32, Gurugram, Haryana 122002"
       />
     </div>
@@ -215,13 +216,20 @@ const MenuItem = ({ icon, text, path, onClick, activeColor }) => (
 
 const DetailItem = ({ icon, text }) => (
   <div style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}>
-    {icon}
+    <span style={{ color: "var(--theme-accent-text, #76521b)" }}>{icon}</span>
     <p style={{ marginLeft: "10px" }}>{text}</p>
   </div>
 );
 
 const Divider = () => (
-  <div style={{ width: "100%", height: "1px", backgroundColor: "#ccc", margin: "15px 0" }} />
+  <div
+    style={{
+      width: "100%",
+      height: "1px",
+      backgroundColor: "var(--theme-border, #ccc)",
+      margin: "15px 0",
+    }}
+  />
 );
 
 export default MobileMenuDrawer;

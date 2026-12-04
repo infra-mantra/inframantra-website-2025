@@ -22,7 +22,6 @@ function ServicesSection() {
             title={service.title}
             Icon={service.icon}
             description={service.description}
-            alt={service.alt}
             id={service.title.replace(/\s+/g, "-")}
             index={index}
           />

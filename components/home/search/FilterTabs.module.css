@@ -380,9 +380,15 @@
 
 /* phones: the active chip stays gold, so its count is dark */
 @media (max-width: 1180px) {
+  .ftList li.ftOn .ftTab,
+  .ftList li.ftOn .ftIcon,
+  .ftList li.ftOn .ftGo,
+  .ftOn .ftTab .count {
+    color: var(--theme-on-accent, #1a1a1a);
+  }
+
   .ftOn .ftTab .count {
     background: rgba(26, 26, 26, 0.14);
-    color: var(--color-ink);
   }
 }
 

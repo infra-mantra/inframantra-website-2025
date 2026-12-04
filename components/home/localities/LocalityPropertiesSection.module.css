@@ -1,4 +1,16 @@
 /* Locality Properties Container Styles */
+.localityContainer {
+  width: 100%;
+  padding: 48px 0 28px;
+  box-sizing: border-box;
+  background-color: var(--theme-surface, #ffffff);
+}
+
+.localityContainer.home-alt-bg,
+:global(.home-alt-bg).localityContainer {
+  background-color: var(--theme-soft, #fcfbf9);
+  padding: 48px 0 36px;
+}
 
 .localityContentWrapper {
   padding: 0 6%;
@@ -16,9 +28,9 @@
 .localityMainTitle {
   color: var(--color-ink);
   font-family: var(--font-body);
-  font-size: var(--fs-h2);
+  font-size: clamp(18px, 1.25vw, 20px);
   font-style: normal;
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   letter-spacing: var(--ls-heading);
   line-height: var(--lh-tight);
   align-self: stretch;
@@ -41,7 +53,31 @@
 
 /* Locality Section */
 .localitySection {
-  margin-bottom: 25px;
+  margin-bottom: 36px;
+}
+
+.localitySection:last-child {
+  margin-bottom: 0;
+}
+
+/* Locality Title Row (Title on left, View More button on top right) */
+.localityTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.localityTitleRow .localityTitle {
+  margin: 0;
+}
+
+.localityTitleRow .localityViewMoreButton {
+  flex-shrink: 0;
+  padding: 8px 22px;
+  font-size: 13.5px;
+  white-space: nowrap;
 }
 
 /* Sub-section title ("Properties in Dwarka Expressway"): token h3 size */
@@ -51,8 +87,8 @@
   font-weight: var(--fw-semibold);
   color: var(--color-ink);
   letter-spacing: -0.2px;
-  margin-top: 3px;
-  margin-bottom: 16px;
+  margin-top: 0;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -80,7 +116,7 @@
   justify-content: center;
   align-items: center;
   /* Glass circle with a gold outline (same look on every home slider) */
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: var(--theme-surface, rgba(255, 255, 255, 0.85));
   backdrop-filter: blur(6px);
   border: 1.5px solid var(--color-gold);
   color: var(--color-gold-dark);
@@ -96,7 +132,7 @@
 }
 
 .localityNavButton:hover {
-  background-color: #ffffff;
+  background-color: var(--theme-surface, #ffffff);
   transform: scale(1.08);
 }
 /* Chevron drawn from two borders (points right) */
@@ -137,7 +173,7 @@
 }
 
 .localityLoadingText {
-  color: #666;
+  color: var(--theme-muted, #666);
   font-size: 16px;
   margin: 0;
 }
@@ -159,8 +195,8 @@
      carries a gold "Enquire Now", so a solid gold section button competed with
      four of them at once; outlined, it reads as the section-level action. The
      heavy gold glow went with it. */
-  background: #ffffff;
-  color: #8a6410;
+  background: var(--theme-surface, #ffffff);
+  color: var(--theme-accent-text, #8a6410);
   border: 1.5px solid var(--color-gold);
   border-radius: 999px;
   padding: 12px 30px;
@@ -195,12 +231,20 @@
   transform: translateY(-2px);
   background: var(--color-gold);
   border-color: var(--color-gold);
-  color: #ffffff;
+  color: var(--theme-on-accent, #ffffff);
   box-shadow: 0 10px 22px rgba(217, 162, 60, 0.34);
 }
 
 .localityViewMoreButton:hover::after {
   transform: rotate(45deg) translate(2px, -2px);
+}
+
+.localityViewLessButton::after {
+  transform: rotate(-135deg);
+}
+
+.localityViewLessButton:hover::after {
+  transform: rotate(-135deg) translate(-2px, -2px);
 }
 
 .localityViewMoreButton:focus-visible {
@@ -219,6 +263,25 @@
 }
 
 @media (max-width: 768px) {
+  .localityContainer {
+    padding: 32px 0 16px;
+  }
+  .localityContainer.home-alt-bg,
+  :global(.home-alt-bg).localityContainer {
+    padding: 32px 0 20px;
+  }
+  .localitySection {
+    margin-bottom: 28px;
+  }
+  .localityTitleRow {
+    padding-right: 16px;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .localityTitleRow .localityViewMoreButton {
+    padding: 6px 16px;
+    font-size: 12.5px;
+  }
   .localityTitle {
     font-size: 16.5px;
     margin-bottom: 12px;
@@ -250,6 +313,11 @@
 }
 
 @media (max-width: 480px) {
+  .localityTitleRow {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
   .localityTitle {
     /* 600, not 500 — it is still a heading. The step below the section title is
        carried by size, which is what keeps the two apart without making this
@@ -310,4 +378,13 @@
     border: 2px solid #000;
     color: #000;
   }
+}
+
+@media (max-width: 768px) {
+  .localityContainer, .localityContainer.home-alt-bg, :global(.home-alt-bg).localityContainer { padding-top: 22px; padding-bottom: 16px; }
+  .localitySectionHeader { padding-bottom: 12px; }
+}
+
+@media (min-width: 769px) {
+  .localityContainer, .localityContainer.home-alt-bg, :global(.home-alt-bg).localityContainer { padding-top: 24px; }
 }

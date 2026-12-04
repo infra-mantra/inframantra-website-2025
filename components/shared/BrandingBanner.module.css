@@ -1,0 +1,31 @@
+.articleAd {
+  width: min(440px, calc(100% - 32px));
+  margin: 16px auto 24px;
+}
+
+.adLabel {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--theme-muted, #645a4b);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.compactBanner {
+  display: block;
+}
+
+.compactBanner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+@media (max-width: 767px) {
+  .articleAd {
+    width: min(240px, calc(100% - 32px));
+  }
+}

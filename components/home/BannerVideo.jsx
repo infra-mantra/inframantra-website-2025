@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./Banner.module.css";
-import { BRAND, PROJECTS, PHOTO_VERSION } from "./heroProjects";
+import { BRAND, BRAND_AMBASSADOR, PROJECTS, PHOTO_VERSION } from "./heroProjects";
 import { BrandScene, BrandCopy } from "./BrandSlide";
 
 /*
@@ -14,13 +14,13 @@ import { BrandScene, BrandCopy } from "./BrandSlide";
     - Phones/tablets (1180px and below): a coloured band with logos on
       the left and text on the right, the 6:5 photo below               <HeroPoster>
 
-  Slides change every 5 seconds, with the arrows, or by swiping.
+  Slides advance after their configured duration, with the arrows, or by swiping.
   Holding a finger on the banner pauses it.
 */
 
 const SLIDE_MS = 5000; // default time per slide (a slide can set its own `durationMs`)
 const IMG = "/banner/hero";
-const SLIDES = [BRAND, ...PROJECTS];
+const SLIDES = [BRAND, BRAND_AMBASSADOR, ...PROJECTS];
 
 // Where a click on the banner goes for a slide.
 const slideLink = (p) => p.href || `/property/${p.slug}`;
@@ -65,7 +65,7 @@ const srcSet = (base, size, widths, ext, version = "") =>
 // The slide photo: the 6:5 phone crop up to 1180px, the 3:1 desktop band above.
 // `priority` = the always-on copy of slide 1: loaded first, and given an empty
 // alt because the same slide appears again in the rotation.
-function HeroPicture({ p, priority }) {
+function HeroPicture({ p, priority, isBrandImage }) {
   const base = `${IMG}/${p.key}`;
   const phone = [780, 1170];
   const desktop = [1440, 1920, 2560, 3200];
@@ -92,7 +92,7 @@ function HeroPicture({ p, priority }) {
         src={`${base}-d1920.webp${PHOTO_VERSION}`}
         srcSet={srcSet(base, "d", desktop, "webp", PHOTO_VERSION)}
         sizes="100vw"
-        alt={priority ? "" : `${p.name}, ${p.location}`}
+        alt={priority ? "" : isBrandImage ? p.name : `${p.name}, ${p.location}`}
         className={styles.heroImg}
         draggable="false"
         width="1920"
@@ -269,6 +269,38 @@ function HeroOverlay({ p }) {
   );
 }
 
+function BrandAmbassadorSlide({ p, priority }) {
+  return (
+    <div className={styles.brandAmbassadorSlide}>
+      <picture className={styles.brandAmbassadorPicture}>
+        <source
+          media="(max-width: 1180px)"
+          srcSet={`/banner/banner-750x436.webp${PHOTO_VERSION}`}
+          sizes="100vw"
+        />
+        <source
+          type="image/avif"
+          srcSet={`${IMG}/brand-ambassador-d1920.avif${PHOTO_VERSION}`}
+          sizes="100vw"
+        />
+        <img
+          src={`${IMG}/brand-ambassador-d1920.webp${PHOTO_VERSION}`}
+          srcSet={`${IMG}/brand-ambassador-d1920.webp${PHOTO_VERSION}`}
+          sizes="100vw"
+          alt="Inframantra Real Estate Guidance Banner"
+          className={styles.brandAmbassadorImg}
+          draggable="false"
+          width="1920"
+          height="640"
+          loading={priority ? "eager" : "lazy"}
+          fetchpriority={priority ? "high" : "low"}
+          decoding={priority ? "sync" : "async"}
+        />
+      </picture>
+    </div>
+  );
+}
+
 // Everything inside one slide. Also used by the Featured Project card.
 export function HeroSlide({ p, priority = false }) {
   if (p.isBrand) {
@@ -278,6 +310,9 @@ export function HeroSlide({ p, priority = false }) {
         <BrandCopy p={p} />
       </>
     );
+  }
+  if (p.isBrandImage) {
+    return <BrandAmbassadorSlide p={p} priority={priority} />;
   }
   return (
     <>
@@ -305,23 +340,11 @@ const BannerVideo = () => {
   // `active` = slide on screen, `prev` = slide fading out underneath it (-1 = none).
   const [{ active, prev }, setSlide] = useState({ active: 0, prev: -1 });
 
-  // Slides 2-8 mount 2s after the page has loaded (or on the first scroll/tap/
-  // mouse move, if sooner), so their images never compete with the first photo
-  // while the page loads, yet are ready before the first change at 5s.
+  // Mount neighbouring slides after first paint so their images can load before autoplay.
   const [showSlides, setShowSlides] = useState(false);
   useEffect(() => {
-    const reveal = () => setShowSlides(true);
-    const events = ["scroll", "mousemove", "touchstart", "keydown", "click"];
-    events.forEach((e) => window.addEventListener(e, reveal, { passive: true, once: true }));
-    let timer;
-    const afterLoad = () => (timer = setTimeout(reveal, 2000));
-    if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad, { once: true });
-    return () => {
-      events.forEach((e) => window.removeEventListener(e, reveal));
-      window.removeEventListener("load", afterLoad);
-      clearTimeout(timer);
-    };
+    const timer = setTimeout(() => setShowSlides(true), 2000);
+    return () => clearTimeout(timer);
   }, []);
 
   // Which rotating slides are in the page. Only the one on screen and its two
@@ -342,28 +365,23 @@ const BannerVideo = () => {
   }, [active]);
 
   const goTo = (index) => {
+    const next = (index + SLIDES.length) % SLIDES.length;
     setShowSlides(true);
+    setMounted((current) => current.has(next) ? current : new Set([...current, next]));
     setSlide(({ active: current }) => {
-      const next = (index + SLIDES.length) % SLIDES.length;
       return next === current ? { active: current, prev: -1 } : { active: next, prev: current };
     });
   };
 
-  // Arrows and swipes: someone flicking through quickly can get ahead of the
-  // one-slide lookahead above, so from the first manual change every slide is
-  // mounted (and its photo starts loading), as all of them used to be.
-  const goToByHand = (index) => {
-    setMounted(new Set(SLIDES.map((p, i) => i)));
-    goTo(index);
-  };
-
-  // Every slide shows for a full 5s, from page load on. The clock stops while
-  // the tab is hidden or a finger is held on the banner, and restarts from 5s
-  // when the visitor comes back / lets go (changing `restart` re-runs the timer).
+  // Start autoplay on the opening slide. Give the current slide its full duration
+  // again when the visitor returns to the tab or releases the banner.
   const holding = useRef(false);
   const [restart, setRestart] = useState(0);
   const restartClock = () => setRestart((n) => n + 1);
   useEffect(() => {
+    if (document.hidden) {
+      return undefined;
+    }
     const timer = setTimeout(() => {
       if (!document.hidden && !holding.current) goTo(active + 1);
     }, SLIDES[active].durationMs || SLIDE_MS);
@@ -382,14 +400,17 @@ const BannerVideo = () => {
     touch.current = { startX: e.touches[0].clientX, swiped: false };
     holding.current = true;
   };
+  const resumeAfterTouch = () => {
+    holding.current = false;
+    restartClock();
+  };
   const onTouchEnd = (e) => {
     const dx = e.changedTouches[0].clientX - touch.current.startX;
     if (Math.abs(dx) > 40) {
       touch.current.swiped = true;
-      goToByHand(active + (dx < 0 ? 1 : -1));
+      goTo(active + (dx < 0 ? 1 : -1));
     }
-    holding.current = false;
-    restartClock(); // a full 5s again after letting go
+    resumeAfterTouch();
   };
   const openProject = () => {
     if (touch.current.swiped) {
@@ -416,7 +437,7 @@ const BannerVideo = () => {
               mounted.has(index) ? (
                 <div
                   key={p.key}
-                  className={slideClasses(index, active, prev)}
+                  className={`${slideClasses(index, active, prev)} ${p.isBrandImage ? styles.slideBrandAmbassador : ""}`}
                   style={{ "--mbg": p.mobile.bg }}
                   aria-hidden={index !== active}
                 >
@@ -433,6 +454,7 @@ const BannerVideo = () => {
         onClick={openProject}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
+        onTouchCancel={resumeAfterTouch}
         role="link"
         aria-label={`Open ${SLIDES[active].name}`}
       />
@@ -441,13 +463,13 @@ const BannerVideo = () => {
         direction="prev"
         label="Previous slide"
         className={styles.heroArrowLeft}
-        onClick={() => goToByHand(active - 1)}
+        onClick={() => goTo(active - 1)}
       />
       <SlideArrow
         direction="next"
         label="Next slide"
         className={styles.heroArrowRight}
-        onClick={() => goToByHand(active + 1)}
+        onClick={() => goTo(active + 1)}
       />
     </>
   );

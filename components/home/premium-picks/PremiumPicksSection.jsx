@@ -43,9 +43,6 @@ export default function PremiumPicksSection({
           <h1 className={styles.premiumMainTitle}>
             Premium <span>Picks</span>
           </h1>
-          <p className={styles.premiumSubtitle}>
-            Explore the finest homes across premium locations.
-          </p>
         </div>
 
         {/* Location Status */}
@@ -62,9 +59,19 @@ export default function PremiumPicksSection({
           </div>
         )}
 
-        {/* City Selector */}
-        <div className={styles.premiumCitySelectorContainer}>
-          <CitySelector selectedCity={selectedCity} onCityChange={handleCityChange} />
+        {/* City Selector and View All Header Row */}
+        <div className={styles.premiumHeaderRow}>
+          <div className={styles.premiumCitySelectorContainer}>
+            <CitySelector selectedCity={selectedCity} onCityChange={handleCityChange} />
+          </div>
+          <button
+            type="button"
+            className={`${styles.localityViewMoreButton} ${styles.viewAllDesktop}`}
+            onClick={handleViewMore}
+            aria-label={`View all properties in ${selectedCity}`}
+          >
+            View All
+          </button>
         </div>
 
         {/* Swiper Carousel — skeleton cards while a city's data loads */}
@@ -101,7 +108,7 @@ export default function PremiumPicksSection({
                   480: { slidesPerView: 1.8, spaceBetween: 16 },
                   768: { slidesPerView: 2.5, spaceBetween: 20 },
                   1024: {
-                    slidesPerView: Math.min(4, data.length),
+                    slidesPerView: 4,
                     spaceBetween: 24,
                   },
                 }}
@@ -118,12 +125,15 @@ export default function PremiumPicksSection({
           )
         )}
 
-        {/* View All Button */}
-        <div className={styles.localityViewMoreContainer}>
-          <button className={styles.localityViewMoreButton} onClick={handleViewMore}>
-            View All
-          </button>
-        </div>
+        <button
+          type="button"
+          className={`${styles.localityViewMoreButton} ${styles.viewAllMobile}`}
+          onClick={handleViewMore}
+          aria-label={`View all properties in ${selectedCity}`}
+        >
+          View All
+        </button>
+
       </div>
     </div>
   );

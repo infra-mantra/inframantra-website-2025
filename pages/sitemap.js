@@ -30,7 +30,7 @@ const SiteMapPage = ({ sections, total }) => (
   >
     <div className={styles.sitemapPage}>
       <header className={styles.sitemapHeader}>
-        <h1 className={styles.sitemapTitle}>Sitemap</h1>
+        <h1 className={`section-title ${styles.sitemapTitle}`}>Sitemap</h1>
         <p className={styles.sitemapIntro}>
           Every page on Inframantra, grouped by section — {total} links in total.
         </p>

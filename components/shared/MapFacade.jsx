@@ -1,21 +1,41 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import styles from "./MapFacade.module.css";
 
-/*
-  Office map that shows instantly.
-  A live Google Maps embed downloads ~1 MB of Google's code every visit (it can't
-  be cached by us), so we first show a saved picture of the same map
-  (/public/maps/inframantra-office.*, ~40 KB) and load the real map only when
-  the visitor clicks it.
-
-  To refresh the picture after the office moves: re-capture the embed below and
-  save it over the two files in /public/maps/.
-*/
 export const OFFICE_MAP_EMBED =
   "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d14032.085916196966!2d77.0413113!3d28.4487689!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d193e2433c0cf%3A0xef40ba926f65e0ec!2sINFRAMANTRA!5e0!3m2!1sen!2sin!4v1731478063313!5m2!1sen!2sin";
 
+const cities = [
+  { name: "Mohali", lon: 76.72, lat: 30.7, labelX: 249, labelY: 43 },
+  { name: "Noida", lon: 77.39, lat: 28.54, labelX: 284, labelY: 68 },
+  { name: "Jaipur", lon: 75.79, lat: 26.91, labelX: 130, labelY: 91 },
+  { name: "Pune", lon: 73.86, lat: 18.52, labelX: 121, labelY: 160 },
+  // Use the office coordinates from the interactive Gurgaon map.
+  { name: "Gurgaon", lon: 77.0413113, lat: 28.4487689, labelX: 248, labelY: 110, featured: true },
+];
+
+// Crop bounds in the original 3600 × 1800 NASA image, at 10 pixels per degree.
+const nightMapCrop = { left: 2320, top: 510, width: 500, height: 250 };
+
 export default function MapFacade({ width = 560, height = 300, className = "" }) {
   const [live, setLive] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [imageReady, setImageReady] = useState(false);
+  const previewRef = useRef(null);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setVisible(true);
+        observer.disconnect();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(previewRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div className={`${styles.mfMap} ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
@@ -31,23 +51,53 @@ export default function MapFacade({ width = 560, height = 300, className = "" })
         />
       ) : (
         <button
+          ref={previewRef}
           type="button"
           className={styles.mfPreview}
           onClick={() => setLive(true)}
-          aria-label="Load interactive map of the Inframantra office"
+          aria-label="Night map centered on Gurgaon, with Mohali, Noida, Jaipur, and Pune. Open the Gurgaon office map."
         >
-          <picture>
-            <source srcSet="/maps/inframantra-office.avif" type="image/avif" />
-            <img
-              src="/maps/inframantra-office.webp"
-              alt="Map: Inframantra office, 95 Institutional Area, Sector 32, Gurugram"
-              width={width}
-              height={height}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <span className={styles.mfHint}>Tap to explore the map</span>
+          {/* NASA Earth Observatory, Black Marble 2016 global color composite, cropped around India. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/maps/world-at-night.webp"
+            className={styles.mfNightImage}
+            width={nightMapCrop.width}
+            height={nightMapCrop.height}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            ref={(image) => { if (image?.complete) setImageReady(true); }}
+            onLoad={() => setImageReady(true)}
+            onError={() => setImageReady(true)}
+          />
+          <svg
+            viewBox="0 0 400 200"
+            className={styles.mfWorldOverlay}
+            data-reveal-cities={visible && imageReady}
+            aria-hidden="true"
+          >
+            {cities.map(({ name, lon, lat, labelX, labelY, featured }, index) => {
+              const x = (((lon + 180) * 10 - nightMapCrop.left) * 400) / nightMapCrop.width;
+              const y = (((90 - lat) * 10 - nightMapCrop.top) * 200) / nightMapCrop.height;
+              const direction = Math.sign(labelX - x);
+              const endX = labelX - direction * 5;
+              return (
+                <g
+                  key={name}
+                  className={featured ? styles.mfFeaturedCity : styles.mfCity}
+                  style={{ "--mf-city-index": index }}
+                >
+                  <path d={`M${x} ${y} Q${x + direction * 24} ${labelY} ${endX} ${labelY}`} />
+                  <circle cx={x} cy={y} r={featured ? 2.1 : 1.1} />
+                  <text x={labelX} y={labelY} dy="0.32em" textAnchor={direction > 0 ? "start" : "end"}>
+                    {name}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+          <span className={styles.mfHint}>Open office map</span>
         </button>
       )}
     </div>

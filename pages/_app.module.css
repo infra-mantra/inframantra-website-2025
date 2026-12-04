@@ -8,7 +8,7 @@
 }
 
 .bottom_cta .left {
-  background: white;
+  background: var(--theme-surface, white);
 }
 
 .bottom_cta .right {
@@ -37,7 +37,7 @@
 }
 
 .bottom_cta a.contact {
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   font-family: var(--font-body);
   font-size: 14px;
   font-style: normal;
@@ -82,7 +82,7 @@
   position: fixed;
   top: 46%;
   right: -50px;
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   background-color: var(--color-gold);
   z-index: 99;
   transform: translateY(-50%) rotate(270deg);
@@ -113,7 +113,7 @@
   box-shadow: 0px 4px 10px 0px #00000040;
   padding: 16px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   z-index: 99;
 }
 
@@ -133,7 +133,7 @@
   box-shadow: 0px 4px 10px 0px #00000040;
   padding: 14px;
   border-radius: 50%;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   z-index: 99;
 }
 
@@ -195,7 +195,7 @@
 /* Phone */
 .btnfloating.phone {
   bottom: 145px;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   color: #34af23;
   /* A white circle on a white page needs an edge of its own. */
   border: 1px solid #dbe0e6;
@@ -210,7 +210,7 @@
 /* WhatsApp */
 .btnfloating.whatsapp {
   bottom: 25px;
-  background-color: #fff;
+  background-color: var(--theme-surface, #fff);
   color: #34af23;
   border: 1px solid #dbe0e6;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
@@ -273,7 +273,7 @@
 .btnfloating.enquire {
   bottom: 85px;
   background-color: var(--color-gold);
-  color: #fff;
+  color: var(--theme-on-accent, #fff);
   border: 0;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16);
 }
@@ -302,7 +302,7 @@
   border-radius: 8px;
   cursor: pointer;
 
-  color: #333;
+  color: var(--theme-on-accent, #333);
   font-family: var(--font-body);
   font-size: 14px;
   font-weight: 600;

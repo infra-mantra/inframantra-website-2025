@@ -72,7 +72,7 @@
 /* CONTENT */
 .perkContent {
   font-size: 14px;
-  color: #555;
+  color: var(--theme-body, #555);
   font-weight: 350;
   margin: 0;
 }

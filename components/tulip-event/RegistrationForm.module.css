@@ -4,7 +4,7 @@
 
 .formCard {
   position: relative;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   padding: 22px 22px;
   border: 1px solid #d4a64a;
   display: flex;
@@ -110,7 +110,7 @@
   background: transparent;
   border: none;
   border-bottom: 1px solid #e8e4dc;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-size: 12px;
   padding: 6px 0 0px;
   outline: none;
@@ -180,8 +180,8 @@
 }
 
 .select option {
-  background: #ffffff;
-  color: #1a1a1a;
+  background: var(--theme-surface, #ffffff);
+  color: var(--theme-ink, #1a1a1a);
   padding: 8px;
 }
 
@@ -337,7 +337,7 @@
 }
 
 .successSubtext strong {
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-weight: 500;
 }
 

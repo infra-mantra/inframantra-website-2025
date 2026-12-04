@@ -26,8 +26,7 @@ function ArrowIcon({ direction }) {
   );
 }
 
-function VideoCard({ video, index, projectName }) {
-  const [playing, setPlaying] = useState(false);
+function VideoCard({ video, index, projectName, playing, onPlay, onClose }) {
   const thumbnail = getVideoThumbnail(video);
   const label = VIDEO_LABELS[video.type];
   const isVertical = video.aspect === "9:16";
@@ -38,6 +37,7 @@ function VideoCard({ video, index, projectName }) {
       className={`${styles["pm-card"]} ${isVertical ? styles["pm-vertical"] : styles["pm-landscape"]}`}
     >
       {playing ? (
+        <>
         <iframe
           className={styles["pm-frame"]}
           src={getEmbedUrl(video)}
@@ -45,11 +45,13 @@ function VideoCard({ video, index, projectName }) {
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
           allowFullScreen
         />
+        <button type="button" className={styles["pm-close"]} onClick={onClose} aria-label={`Close ${title}`}>Close</button>
+        </>
       ) : (
         <button
           type="button"
           className={styles["pm-facade"]}
-          onClick={() => setPlaying(true)}
+          onClick={onPlay}
           aria-label={`Play ${title}`}
         >
           {thumbnail ? (
@@ -73,6 +75,7 @@ function PropertyMediaGallery({ videos = [], projectName }) {
   const trackRef = useRef(null);
   const [canPrev, setCanPrev] = useState(false);
   const [canNext, setCanNext] = useState(false);
+  const [playingKey, setPlayingKey] = useState(null);
 
   // Enable/disable the arrows based on where the row is scrolled to.
   const updateArrows = useCallback(() => {
@@ -85,7 +88,9 @@ function PropertyMediaGallery({ videos = [], projectName }) {
   useEffect(() => {
     updateArrows();
     window.addEventListener("resize", updateArrows);
-    return () => window.removeEventListener("resize", updateArrows);
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateArrows) : null;
+    if (trackRef.current) observer?.observe(trackRef.current);
+    return () => { window.removeEventListener("resize", updateArrows); observer?.disconnect(); };
   }, [updateArrows, videos.length]);
 
   const scrollByPage = (direction) => {
@@ -100,7 +105,7 @@ function PropertyMediaGallery({ videos = [], projectName }) {
     <div className={styles["pm-root"]}>
       <div className={styles["pm-head"]}>
         <div>
-          <p className={styles["pm-eyebrow"]}>Videos &amp; Reels</p>
+          <p className={styles["pm-eyebrow"]}>Videos &amp; Reels {videos.length > 1 && `(${videos.length})`}</p>
           <h2 className={`Header ${styles["pm-title"]}`}>Watch {projectName || "the project"}</h2>
         </div>
         {showArrows && (
@@ -134,6 +139,9 @@ function PropertyMediaGallery({ videos = [], projectName }) {
             video={video}
             index={i}
             projectName={projectName}
+            playing={playingKey === `${video.type}-${video.id}`}
+            onPlay={() => setPlayingKey(`${video.type}-${video.id}`)}
+            onClose={() => setPlayingKey(null)}
           />
         ))}
       </ul>

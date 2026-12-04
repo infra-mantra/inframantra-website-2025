@@ -145,7 +145,7 @@
   width: max-content; /* size to content so short numbers stay on one line */
   max-width: min(460px, calc(100vw - 32px));
   box-sizing: border-box;
-  background: #ffffff;
+  background: var(--theme-surface, #ffffff);
   border-radius: 12px;
   padding: 16px 20px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
@@ -153,7 +153,7 @@
   z-index: 999;
 
   font-size: 14px;
-  color: #333;
+  color: var(--theme-body, #333);
   line-height: 1.6;
   border-left: 4px solid var(--color-gold);
   border-right: 4px solid var(--color-gold);
@@ -177,7 +177,7 @@
   font-size: 16px;
   font-weight: 700;
   margin-bottom: 12px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--theme-border, #eee);
   padding-bottom: 6px;
 }
 
@@ -187,7 +187,7 @@
   display: block;
   margin: 0;
   font-weight: 600;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   overflow-wrap: anywhere;
   word-break: break-word;
   white-space: normal;
@@ -197,7 +197,7 @@
 .rera-hover-box p {
   margin-bottom: 10px;
   font-size: 14px;
-  color: #555;
+  color: var(--theme-body, #555);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -232,8 +232,8 @@ ul {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  color: #333;
-  background-color: #fff;
+  color: var(--theme-body, #333);
+  background-color: var(--theme-surface, #fff);
   font-size: 12px;
   font-weight: bold;
   line-height: 1;
@@ -263,7 +263,7 @@ ul {
   justify-content: center;
   align-items: center;
   background: var(--color-gold);
-  color: #333;
+  color: var(--theme-on-accent, var(--theme-body, #333));
   border: none;
   padding: 12px 28px;
   border-radius: 30px;
@@ -288,7 +288,7 @@ ul {
 }
 
 .card {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #e0e0e0;
   border-radius: 8px;
   padding: 20px;
@@ -335,7 +335,7 @@ ul {
 .price-text {
   font-size: 25px;
   font-weight: bold;
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
 }
 
 .boldline1 {
@@ -369,11 +369,11 @@ ul {
 
 .status-label {
   font-weight: bold;
-  color: #333;
+  color: var(--theme-body, #333);
 }
 
 .status-value {
-  color: #555;
+  color: var(--theme-body, #555);
 }
 
 .separator {
@@ -384,7 +384,7 @@ ul {
 
 .rera-btn {
   background: var(--color-gold);
-  color: #333;
+  color: var(--theme-on-accent, var(--theme-body, #333));
   border: none;
   padding: 12px 28px;
   border-radius: 30px;
@@ -427,12 +427,12 @@ ul {
 .unit-label {
   font-weight: bold;
   font-size: 15px;
-  color: #333;
+  color: var(--theme-body, #333);
 }
 
 .unit-config {
   font-size: 14px;
-  color: #666;
+  color: var(--theme-muted, #666);
 }
 
 .unit-separator {
@@ -658,14 +658,14 @@ ul {
     font-weight: 700;
     letter-spacing: -0.2px;
     line-height: 1.22;
-    color: #141414;
+    color: var(--theme-ink, #141414);
   }
   .propertyPageWrapper .property-header-high .property-image {
     height: 36px;
     max-width: 92px;
     padding: 5px 8px;
     box-sizing: border-box;
-    background: #fff;
+    background: var(--theme-surface, #fff);
     border: 1px solid #eef0f2;
     border-radius: 10px;
     box-shadow: 0 3px 10px rgba(17, 17, 17, 0.06);
@@ -678,7 +678,7 @@ ul {
     letter-spacing: 0;
     font-size: 14px;
     line-height: 1.65;
-    color: #3f3f46;
+    color: var(--theme-body, #3f3f46);
   }
   .propertyPageWrapper .container-card .card-width-high {
     padding: 18px 16px;

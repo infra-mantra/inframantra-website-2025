@@ -29,6 +29,7 @@ function SearchBar({
 }) {
   const router = useRouter();
   const boxRef = useRef(null);
+  const suggestRequest = useRef(0);
 
   const [searchValue, setSearchValue] = useState("");
   const [sortValue, setSortValue] = useState("relevance");
@@ -75,7 +76,7 @@ function SearchBar({
 
   // ✅ Debounced suggestions fetch
   const fetchSuggestions = useCallback(
-    debounce(async (value) => {
+    debounce(async (value, request) => {
       if (!value.trim()) {
         setSuggestions([]);
         setSuggestLoading(false);
@@ -87,23 +88,35 @@ function SearchBar({
           method: "GET",
           params: { q: value },
         });
-        setSuggestions(response?.data?.suggestions || []);
+        if (request === suggestRequest.current) setSuggestions(response?.data?.suggestions || []);
       } catch (error) {
         console.error("Error fetching suggestions:", error);
       } finally {
-        setSuggestLoading(false); // hide the skeleton once the fetch settles
+        if (request === suggestRequest.current) setSuggestLoading(false);
       }
     }, 300),
     []
   );
 
   useEffect(() => {
+    suggestRequest.current += 1;
+    fetchSuggestions.cancel();
     setSearchValue("");
-  }, [name, type]);
+    setSuggestions([]);
+    setSuggestLoading(false);
+  }, [name, type, fetchSuggestions]);
+
+  useEffect(() => () => {
+    suggestRequest.current += 1;
+    fetchSuggestions.cancel();
+  }, [fetchSuggestions]);
 
   useEffect(() => {
     function handleClickOutside(e) {
       if (boxRef.current && !boxRef.current.contains(e.target)) {
+        suggestRequest.current += 1;
+        fetchSuggestions.cancel();
+        setSuggestLoading(false);
         setSuggestions([]); // hide suggestions
       }
     }
@@ -112,13 +125,14 @@ function SearchBar({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
-  }, []);
+  }, [fetchSuggestions]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     if (!searchValue.trim()) return;
+    suggestRequest.current += 1;
     setSuggestions([]);
-    setSuggestions([]);
+    setSuggestLoading(false);
     fetchSuggestions.cancel();
     const encodedSearch = slugify(searchValue, { lower: true });
     router.push(`/property-listing/search/${encodedSearch}`);
@@ -134,9 +148,10 @@ function SearchBar({
   const handleInputChange = (e) => {
     const value = e.target.value;
     setSearchValue(value);
+    setSuggestions([]);
     // Show the skeleton straight away (the fetch itself is debounced by 300ms).
     setSuggestLoading(!!value.trim());
-    fetchSuggestions(value);
+    fetchSuggestions(value, ++suggestRequest.current);
   };
 
   const handleSelect = (option) => {
@@ -156,6 +171,7 @@ function SearchBar({
         break;
     }
 
+    suggestRequest.current += 1;
     setSearchValue(option.title);
     setSuggestions([]);
     setSuggestLoading(false);

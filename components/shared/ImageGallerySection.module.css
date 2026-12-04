@@ -1,13 +1,13 @@
 /* ============================================================
-   Frames of Excellence — interactive expanding-panel gallery
-   with staggered entrance, story progress bar & light sweep
+   Frames of Excellence & #RealEstateKeRealExperts
+   Interactive Expanding-Panel Gallery alongside Stacked Cards
    ============================================================ */
 .igGallery {
   position: relative;
   width: 100%;
-  padding: 48px 4% 52px;
+  padding: 32px 4% 36px;
   box-sizing: border-box;
-  background: linear-gradient(180deg, #ffffff 0%, #fbf7ee 55%, #ffffff 100%);
+  background: linear-gradient(180deg, var(--theme-surface, #ffffff), var(--theme-soft, #fbf7ee), var(--theme-surface, #ffffff));
   overflow: hidden;
 }
 
@@ -38,25 +38,37 @@
 .igInner {
   position: relative;
   z-index: 1;
-  max-width: 1560px;
+  max-width: 1440px;
   margin: 0 auto;
-  display: grid;
-  grid-template-columns: 0.85fr 1.6fr;
-  gap: 54px;
-  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
-/* ---------------- Header ---------------- */
+/* ---------------- Top Section Header ---------------- */
 .igHeader {
-  text-align: left;
-  margin-bottom: 0;
-  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
   opacity: 0;
   transform: translateY(24px);
 }
 
 .igGallery.in .igHeader {
   animation: riseIn 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.igHeaderLeft {
+  max-width: 780px;
+}
+
+.igHeader h2 {
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.25;
 }
 
 .igEyebrow {
@@ -71,9 +83,9 @@
   color: #c98f2b;
   background: rgba(231, 181, 84, 0.12);
   border: 1px solid rgba(231, 181, 84, 0.38);
-  padding: 7px 16px;
+  padding: 6px 16px;
   border-radius: 100px;
-  margin-bottom: 18px;
+  margin-bottom: 12px;
 }
 
 .igEyebrowDot {
@@ -99,31 +111,90 @@
 
 .igTitle {
   font-family: var(--font-body);
-  font-size: 24px;
-  font-weight: 600;
+  font-size: 26px;
+  font-weight: 700;
   letter-spacing: -0.4px;
-  line-height: 1.2;
-  color: #1a1a1a;
-  margin: 0 0 6px;
+  line-height: 1.25;
+  color: var(--theme-ink, #1a1a1a);
+  margin: 0 0 8px;
 }
 
 .igTitle span {
-  color: var(--color-gold-dark);
+  background: linear-gradient(135deg, var(--theme-accent, #dcaa4c) 0%, #c49332 50%, #a67520 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: #c49332;
+  font-weight: 800;
 }
 
 .igSubtitle {
-  font-size: 14px;
-  line-height: 1.6;
-  color: #707070;
-  max-width: 460px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--theme-body, #555555);
+  max-width: 680px;
   margin: 0;
+}
+
+.igHeaderRight {
+  flex-shrink: 0;
+  padding-bottom: 4px;
+}
+
+.channelLinkBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  border: 1px solid rgba(220, 170, 76, 0.45);
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  transition: all 0.2s ease;
+}
+
+.channelLinkBadge:hover {
+  background: #1e293b;
+  border-color: var(--theme-accent, #dcaa4c);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(220, 170, 76, 0.25);
+}
+
+.videoBadgeIcon {
+  font-size: 9.5px;
+  color: var(--theme-accent-text, #e7b554);
+}
+
+/* ---------------- 2-Column Body Layout ---------------- */
+.igBodyGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.igCardsStackCol {
+  min-width: 0;
+  width: 100%;
+}
+
+.igGalleryCol {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
 /* ---------------- Expanding panels ---------------- */
 .igAccordion {
   display: flex;
   gap: 10px;
-  height: 470px;
+  height: 460px;
 }
 
 .igPanel {
@@ -139,7 +210,6 @@
   transition:
     flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1),
     box-shadow 0.5s ease;
-  /* Hidden until the section reveals */
   opacity: 0;
   transform: translateY(46px) scale(0.96);
 }
@@ -153,21 +223,6 @@
   box-shadow: 0 22px 50px rgba(40, 32, 12, 0.22);
 }
 
-/*
-  Two layers, and which one you see depends on whether the panel is open.
-
-  Previously BOTH layers were painted at all times: a heavy blur behind, and the
-  sharp photo contained on top. In a collapsed panel — a ~60px-wide strip — the
-  contained photo shrinks to a postage stamp floating in the middle of a dark
-  blurred rectangle, which is what made the closed panels read as empty grey
-  slabs with a thumbnail stuck to them.
-
-  Now the sharp layer only appears once a panel opens. Collapsed panels show the
-  cover-fitted image itself (a real slice of the photo, which is what an
-  accordion spine should be), and on opening that same layer blurs back into a
-  matte while the full uncropped photo fades in over it. Fading rather than
-  swapping object-fit keeps the change smooth — object-fit cannot be animated.
-*/
 .igPanelBg {
   position: absolute;
   inset: 0;
@@ -175,7 +230,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  /* Collapsed: the visible image. Only dimmed enough for the vertical label. */
   filter: blur(0px) brightness(0.8) saturate(1.06);
   transform: scale(1.04);
   transition:
@@ -187,15 +241,12 @@
   filter: blur(0px) brightness(0.86) saturate(1.08);
 }
 
-/* Open: recedes into a soft matte behind the real photo. */
 .igPanel.active .igPanelBg,
 .igPanel.active:hover .igPanelBg {
   filter: blur(26px) brightness(0.55) saturate(1.15);
   transform: scale(1.35);
 }
 
-/* Foreground = the full photo, contained so it is NEVER trimmed left/right.
-   Only painted on the open panel. */
 .igPanelImg {
   position: absolute;
   inset: 0;
@@ -225,7 +276,7 @@
   pointer-events: none;
 }
 
-/* Diagonal light sweep that fires when a panel opens */
+/* Diagonal light sweep */
 .igShine {
   position: absolute;
   top: 0;
@@ -247,7 +298,7 @@
   animation: sweep 0.95s ease 0.05s;
 }
 
-/* Gold ring on the active panel */
+/* Gold ring on active panel */
 .igRing {
   position: absolute;
   inset: 0;
@@ -261,7 +312,7 @@
   box-shadow: inset 0 0 0 2px rgba(231, 181, 84, 0.8);
 }
 
-/* Story-style auto-play progress bar on the active panel */
+/* Story-style auto-play progress bar */
 .igProgress {
   position: absolute;
   top: 0;
@@ -282,7 +333,7 @@
   animation-play-state: paused;
 }
 
-/* Vertical caption shown while a panel is collapsed (gallery-spine style) */
+/* Vertical caption */
 .igVLabel {
   position: absolute;
   left: 0;
@@ -305,10 +356,6 @@
   font-weight: 600;
   letter-spacing: 0.5px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-
-  /* In vertical writing the block axis is the panel's height, so this caps how
-     far a caption may run before it ellipsises — "Celebrating Our Brand
-     Ambassador" otherwise reached almost the full panel. */
   max-height: 72%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -318,7 +365,7 @@
   opacity: 0;
 }
 
-/* Horizontal caption shown on the active panel */
+/* Horizontal caption */
 .igLabel {
   position: absolute;
   left: 0;
@@ -382,19 +429,15 @@
   }
 }
 
-/* Moved with transform, not `left`: animating `left` counted as layout shift (CLS).
-   436% of the shine's own width (55% of the panel) = the old -90% -> 150% travel. */
 @keyframes sweep {
   0% {
     transform: translateX(0) skewX(-18deg);
-    opacity: 0;
   }
   25% {
     opacity: 1;
   }
   100% {
     transform: translateX(436%) skewX(-18deg);
-    opacity: 0;
   }
 }
 
@@ -420,43 +463,35 @@
 }
 
 /* ---------------- Responsive ---------------- */
-@media (max-width: 1024px) {
-  /* Stack (heading on top, panels below) on tablet/mobile */
-  .igInner {
+@media (max-width: 1120px) {
+  .igBodyGrid {
     grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  /* Left, matching desktop and every other section heading on the page. */
-  .igHeader {
-    text-align: left;
-    margin-bottom: 4px;
-  }
-  .igSubtitle {
-    margin: 0;
-  }
-  .igTitle {
-    font-size: 22px;
+    gap: 32px;
   }
   .igAccordion {
-    height: 400px;
+    height: 460px;
+    min-height: auto;
   }
 }
 
-/* On touch screens the hover accordion becomes a clean stacked gallery
-   with captions always visible. */
 @media (max-width: 768px) {
   .igGallery {
     padding: 34px 16px 38px;
   }
   .igHeader {
-    margin-bottom: 30px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .igTitle {
+    font-size: 22px;
   }
   .igSubtitle {
     font-size: 13.5px;
   }
-  /* Keep the SAME expanding-accordion design as desktop, just shorter */
   .igAccordion {
-    height: 360px;
+    height: 380px;
     gap: 8px;
   }
   .igVLabel span {
@@ -489,4 +524,77 @@
   .igLabelText {
     font-size: 12.5px;
   }
+}
+
+/* Desktop editorial treatment: quieter chrome gives the photography priority. */
+@media (min-width: 1121px) {
+  .igGallery { background: var(--theme-soft, #faf9f6); }
+  .igGlowA, .igGlowB { display: none; }
+  .igBodyGrid { gap: 22px; align-items: stretch; }
+  .igAccordion { gap: 6px; }
+  .igPanel { border-radius: 12px; box-shadow: none; }
+  .igPanel.active { flex-grow: 6; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); }
+  .igRing { border-radius: 12px; }
+  .igPanel.active .igRing { box-shadow: inset 0 0 0 1px rgba(231, 181, 84, 0.7); }
+  .igScrim { background: linear-gradient(to top, rgba(7, 13, 23, 0.86), rgba(7, 13, 23, 0.08) 55%, transparent); }
+  .igPanel.active .igShine { animation: none; }
+  .igProgress { height: 2px; box-shadow: none; }
+  .igLabel { padding: 20px 18px; gap: 10px; align-items: flex-end; }
+  .igIndex { background: transparent; color: var(--theme-accent-text, #e7b554); padding: 2px 0; font-size: 11px; }
+  .igLabelText { white-space: normal; min-width: 0; line-height: 1.25; font-size: 15px; }
+  .igVLabel span { font-size: 11px; letter-spacing: 0.04em; }
+}
+
+/* Desktop gallery: clearer image-led panels and a quieter caption treatment. */
+@media (min-width: 1121px) {
+  .igAccordion { gap: 8px; }
+  .igPanel {
+    border-radius: 14px;
+    background: #101827;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  }
+  .igPanel.active { flex-grow: 6.5; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
+  .igPanel.active .igPanelBg { filter: blur(20px) brightness(0.58); }
+  .igScrim { background: linear-gradient(to top, rgba(8, 14, 23, 0.92), rgba(8, 14, 23, 0.1) 42%, transparent 70%); }
+  .igRing { border-radius: 14px; }
+  .igPanel.active .igRing { box-shadow: inset 0 0 0 1px rgba(231, 181, 84, 0.7); }
+  .igLabel { display: block; padding: 22px 20px; }
+  .igIndex {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: #efc877;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+  }
+  .igLabelText { display: block; font-size: 16px; line-height: 1.3; }
+  .igVLabel { bottom: 22px; }
+  .igVLabel span { font-size: 11px; letter-spacing: 0.025em; }
+  .igProgress { height: 3px; }
+}
+
+/* Section eyebrow: compact and understated, with a gold accent. */
+.igEyebrow {
+  gap: 8px;
+  padding: 5px 11px;
+  margin-bottom: 9px;
+  border-color: #ead8b5;
+  background: #fcf8ef;
+  color: #956812;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.igEyebrowDot {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  box-shadow: none;
+  animation: none;
+}
+
+@media (max-width: 768px) {
+  .igGallery { padding: 24px 16px; }
+  .igInner { gap: 12px; }
+  .igHeader { margin-bottom: 0; }
+  .igBodyGrid { gap: 18px; }
+  .igLabelText { white-space: normal; line-height: 1.25; }
 }

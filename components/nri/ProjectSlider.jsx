@@ -351,7 +351,7 @@ export default function ProjectsSection({ name }) {
     <section className={styles.sectionSlider} id="discover-projects">
       <div className={styles.header}>
         <p className={styles.eyebrow}>Iconic Residences</p>
-        <h2 className={styles.title}>Discover Gurgaon's Premium Luxury Residences</h2>
+        <h2 className={styles.title}>Discover Gurgaon&apos;s Premium Luxury Residences</h2>
         <p className={styles.subtitle}>
           Explore extraordinary homes crafted by the master developer across Gurgaon
         </p>

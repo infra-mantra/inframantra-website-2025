@@ -4,17 +4,17 @@
 .emiWrapper {
   --emi-accent: #e7b554;
   --emi-accent-dark: #d9a23c;
-  --emi-light: #fff8e1;
+  --emi-light: var(--theme-soft, #fff8e1);
   --emi-interest: #f0d9a6;
-  --emi-ink: #333;
-  --emi-muted: #6b7280;
-  --emi-border: #e0e0e0;
+  --emi-ink: var(--theme-ink, #333);
+  --emi-muted: var(--theme-muted, #6b7280);
+  --emi-border: var(--theme-border, #e0e0e0);
 
   /* Match the sibling property-left sections (.amenities-container /
      .Config-wrapper): white bg, 20px padding, no border/shadow — so the
      left edge & heading align with the rest of the page. */
   width: 100%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 12px;
   padding: 20px;
   box-sizing: border-box;
@@ -106,7 +106,7 @@
   height: 42px;
   padding: 0 12px;
   box-sizing: border-box;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #eadfc4;
   border-radius: 10px;
   transition:
@@ -171,7 +171,7 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 5px solid var(--emi-accent);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -183,7 +183,7 @@
   height: 20px;
   box-sizing: border-box;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 5px solid var(--emi-accent);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   cursor: pointer;
@@ -208,8 +208,8 @@
   align-items: center;
   gap: 18px;
   padding: 22px 20px 20px;
-  background: linear-gradient(180deg, #fffaf0 0%, #fff4dc 100%);
-  border: 1px solid #f1e3bf;
+  background: linear-gradient(180deg, var(--theme-surface, #fffaf0), var(--theme-soft, #fff4dc));
+  border: 1px solid var(--theme-border, #f1e3bf);
   border-radius: 18px;
   box-shadow: 0 8px 24px rgba(214, 158, 52, 0.08);
 }
@@ -219,7 +219,7 @@
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 999px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
 }
@@ -249,7 +249,7 @@
 
 .periodBtn.active {
   background: linear-gradient(180deg, #e9bb63 0%, #dfa63c 100%);
-  color: #fff;
+  color: var(--theme-on-accent);
   box-shadow: 0 3px 10px rgba(214, 158, 52, 0.35);
 }
 
@@ -273,7 +273,7 @@
   width: 146px;
   height: 146px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -320,7 +320,7 @@
   column-gap: 7px;
   row-gap: 6px;
   padding: 12px 14px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 12px;
   font-size: 12.5px;
 }
@@ -398,7 +398,7 @@
 }
 
 .chartCard {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid var(--emi-border);
   border-radius: 8px;
   padding: 16px;
@@ -526,7 +526,7 @@
 }
 
 .scheduleToggle:hover .toggleIcon {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   color: var(--emi-accent);
 }
 
@@ -760,4 +760,63 @@
   .amountBox {
     width: 100%;
   }
+}
+
+
+/* Compact calculator, with charts available on demand. */
+.emiSub { margin-bottom: 14px; font-family: var(--font-body); font-size: 14px; }
+.emiBody { gap: 20px; }
+.emiControls { gap: 16px; }
+.field { gap: 7px; }
+.fieldTop label { font-family: var(--font-body); font-size: 13px; font-weight: 600; }
+.emiResult { gap: 10px; padding: 14px; border-radius: 14px; }
+.donut { width: 150px; height: 150px; }
+.donutHole { width: 116px; height: 116px; }
+.donutValue { font-size: 17px; font-weight: 700; }
+.breakdown { gap: 6px; }
+.breakdown li { padding: 8px; }
+.chartToggle { margin-top: 14px; padding: 8px 14px; border: 1px solid #e6d4af; border-radius: 999px; background: var(--theme-surface, #fff); color: #79540f; font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; }
+.chartToggle:hover { background: #fbf5e8; }
+.chartToggle:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+.charts { margin-top: 12px; padding-top: 14px; gap: 12px; }
+@media (max-width: 768px) { .emiBody { gap: 16px; } .emiControls { gap: 14px; } .emiResult { padding: 12px; } }
+
+
+/* Compact overview and one row for optional details. */
+.emiControls { gap: 10px; }
+.field { gap: 5px; }
+.amountBox { height: 38px; }
+.emiResult { gap: 8px; padding: 10px 12px; }
+.donut { width: 126px; height: 126px; }
+.donutHole { width: 98px; height: 98px; }
+.donutValue { font-size: 15px; }
+.periodBtn { padding: 6px 14px; }
+.breakdown li { padding: 7px 9px; }
+.detailControls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.detailControls .chartToggle, .detailControls .scheduleToggle { min-height: 36px; margin: 0; padding: 7px 12px; border: 1px solid #e6d4af; border-radius: 999px; background: var(--theme-surface, #fff); color: #79540f; font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+.detailControls .scheduleToggle:hover { background: #fbf5e8; color: #79540f; }
+.scheduleWrap { margin-top: 0; }
+@media (max-width: 600px) { .detailControls { gap: 6px; } .detailControls button { flex: 1 1 auto; justify-content: center; } }
+
+/* Tighter slider rows while keeping input and touch targets usable. */
+.emiControls { gap: 6px; padding-top: 0; }
+.field { gap: 3px; }
+.amountBox { height: 36px; }
+.slider { margin: 3px 0; }
+.rangeHints { font-size: 11px; line-height: 1.25; }
+.emiResult { gap: 6px; padding: 10px; }
+@media (max-width: 600px) {
+  .emiControls { gap: 9px; }
+  .field { gap: 4px; }
+  .slider { margin: 5px 0; }
+}
+
+/* Match the developer description's body typography. */
+.emiControls .fieldTop label,
+.emiControls .rangeHints {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: normal;
 }

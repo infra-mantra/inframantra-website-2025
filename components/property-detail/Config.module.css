@@ -3,9 +3,9 @@
   padding-bottom: 0px;
 }
 .property-card {
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border-radius: 6.922px 13.843px 13.843px 13.843px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   box-shadow: 0 1.384px 5.537px 0 rgba(0, 0, 0, 0.15);
   width: 343px;
 }

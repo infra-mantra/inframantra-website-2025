@@ -1,21 +1,27 @@
 .aboutVisionWrapper {
-  padding: 10px 20px;
+  width: 100%;
+  padding: 0.5rem 0;
+  margin: 1.5rem auto;
+  max-width: 1280px;
+  box-sizing: border-box;
 }
 
 .aboutVisionContainer {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
+  padding: 0 1rem;
+  box-sizing: border-box;
 }
 
 .aboutVisionHeading {
   font-family: var(--font-body);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-bold);
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
   text-transform: none;
   color: var(--color-ink);
-  margin-bottom: 50px;
+  margin-bottom: 1.25rem;
   position: relative;
   display: inline-block; /* important for underline width */
 }
@@ -25,8 +31,8 @@
   content: "";
   position: absolute;
   left: 0;
-  bottom: -6px; /* space below text */
-  width: 64px;
+  bottom: -8px; /* space below text */
+  width: 60px;
   height: 4px;
   border-radius: 2px;
   background-color: var(--color-gold);
@@ -43,17 +49,29 @@
 
 .aboutVisionContent {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 60px;
+  width: 100%;
 }
 
 .aboutVisionIconBox {
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .aboutVisionIcon {
-  width: 300px;
+  width: 100%;
+  max-width: 1280px;
   height: auto;
+  max-height: 280px;
+  display: block;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0;
 }
 
 .aboutVisionText {
@@ -68,16 +86,41 @@
 /* ================= MOBILE ================= */
 
 @media (max-width: 768px) {
-  .aboutVisionHeading {
-    text-align: center;
-  }
   .aboutVisionWrapper {
-    padding: 20px 20px;
+    padding: 1.5rem 0.5rem;
+  }
+
+  .aboutVisionContainer {
+    padding: 0 0.75rem;
+  }
+
+  .aboutVisionHeading {
+    font-size: 1.35rem;
+    font-weight: var(--fw-bold);
+    margin-bottom: 1.25rem;
+  }
+
+  .aboutVisionIconBox {
+    border-radius: 8px;
+  }
+
+  .aboutVisionIcon {
+    border-radius: 8px;
+    max-height: 180px;
+    object-fit: cover;
   }
 
   .aboutVisionContent {
     flex-direction: column;
     text-align: center;
-    gap: 30px;
+    gap: 20px;
   }
 }
+
+@media (max-width: 480px) {
+  .aboutVisionIcon {
+    max-height: 150px;
+  }
+}
+
+.aboutVisionHeading { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; }

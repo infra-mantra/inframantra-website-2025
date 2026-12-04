@@ -63,7 +63,7 @@
   padding: 0 6px;
   border-radius: 999px;
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   font-size: var(--fs-small);
 }
 
@@ -99,7 +99,7 @@
   padding: 6px 28px 6px 6px;
   border: 1px solid #ece6d6;
   border-radius: 12px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
 }
 
 .cmptr_thumb {
@@ -204,7 +204,7 @@
   padding: 11px 22px;
   border: 0;
   background: var(--color-gold);
-  color: var(--color-ink);
+  color: var(--theme-on-accent, var(--color-ink));
   box-shadow: 0 6px 16px rgba(214, 158, 52, 0.3);
   transition:
     background 0.2s ease,

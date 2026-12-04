@@ -161,3 +161,11 @@
     padding-right: max(16px, calc((100% - 720px) / 2));
   }
 }
+:global([data-theme="onyx"]) .sheet :global(.inputWrapper) {
+  border: 2px solid #bc944f;
+  border-radius: 14px;
+}
+
+:global([data-theme="onyx"]) .sheet :global(.inputWrapper:focus-within) {
+  border-color: var(--color-gold-light);
+}

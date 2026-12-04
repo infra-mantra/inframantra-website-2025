@@ -82,7 +82,9 @@ const nextConfig = {
   images: {
     // Serve AVIF/WebP; add small widths so tiny card thumbnails aren't sent at
     // 640px+. This is what cuts the multi-MB "improve image delivery" savings.
-    formats: ['image/avif', 'image/webp'],
+    // Use WebP for on-demand variants to keep cold image requests inexpensive.
+    // Responsive assets encoded ahead of time still use AVIF where available.
+    formats: ['image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 63072000,
@@ -101,7 +103,7 @@ const nextConfig = {
 
   env: {
     apiUrl: 'https://api.inframantra.com/api',
-    apiUrl1: 'https://apitest.inframantra.com/api/v1',
+    apiUrl1:  'http://localhost:5001/api/v1',
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: 'AIzaSyDh6uhpwkkniyiztlDDWEHO7Ph_sBxuJFw',
   },
 

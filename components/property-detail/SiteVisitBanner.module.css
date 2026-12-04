@@ -65,7 +65,7 @@
 
 .sv-eyebrow svg {
   flex-shrink: 0;
-  color: #d9a23c;
+  color: var(--theme-accent-text, #d9a23c);
 }
 
 /* Headline: dark for contrast, "Site Visit" in gold with an underline swash */
@@ -83,7 +83,7 @@
 
 .sv-accent {
   position: relative;
-  color: #d9a23c;
+  color: var(--theme-accent-text, #d9a23c);
   white-space: nowrap;
 }
 
@@ -153,7 +153,7 @@
 }
 
 .sv-call strong {
-  color: #1a1a1a;
+  color: var(--theme-ink, #1a1a1a);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -169,7 +169,7 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   border: 1px solid #f1e3bf;
   color: #2e9e5b;
 }

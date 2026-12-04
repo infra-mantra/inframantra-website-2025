@@ -9,7 +9,7 @@
   width: 88%; /* lines up with the home sections around it */
   max-width: 1720px;
   margin: 0 auto;
-  padding: 50px 0;
+  padding: 18px 0 22px;
   box-sizing: border-box;
 }
 
@@ -17,9 +17,9 @@
   position: relative;
   aspect-ratio: 3 / 1; /* same frame as the hero, so the copy sits the same */
   overflow: hidden;
-  border-radius: 0;
+  border-radius: 14px;
   background: #15171c;
-  box-shadow: 0 14px 36px rgba(17, 17, 17, 0.16);
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.12);
   font-family: "Lexend Deca", sans-serif;
   isolation: isolate;
 }
@@ -48,14 +48,14 @@
   .imgContainer {
     width: auto;
     max-width: none;
-    padding: 35px 16px;
+    padding: 16px 16px 20px;
   }
 
   /* logo/text band + the 6:5 photo (card width = 100vw - 32px) */
   .adCard {
     aspect-ratio: auto;
     height: calc(96px + (100vw - 32px) * 0.834);
-    border-radius: 0;
+    border-radius: 12px;
   }
 
   .adTag {
@@ -70,4 +70,57 @@
   .adCard {
     height: min(calc(26vw + (100vw - 32px) * 0.834), 85svh);
   }
+}
+
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--theme-accent-text, #956812);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.title {
+  margin: 0;
+  color: var(--theme-ink, #142037);
+  font-family: var(--font-body);
+  font-size: clamp(18px, 1.25vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.title span { color: #bd8825; }
+.projectLink {
+  flex-shrink: 0;
+  color: var(--theme-accent-text, #79540f);
+  border: 1px solid #e5d4b3;
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  background: var(--theme-surface, #fff);
+}
+.projectLink:hover { background: var(--theme-soft, #faf4e7); border-color: #c49332; }
+.projectLink:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .sectionHeader { align-items: center; }
+  .projectLink { padding: 7px 11px; font-size: 12px; }
+}
+
+/* Phone typography and controls for the featured-project card. */
+@media (max-width: 600px) {
+  .imgContainer { padding: 16px 16px 20px; }
+  .sectionHeader { align-items: flex-end; gap: 12px; margin-bottom: 10px; }
+  .eyebrow { margin-bottom: 4px; font-family: var(--font-body); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; }
+  .title { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+  .projectLink { display: inline-flex; align-items: center; min-height: 40px; padding: 8px 12px; box-sizing: border-box; font-family: var(--font-body); font-size: 12px; font-weight: 600; }
+  .adTag { padding: 6px 10px; font-family: var(--font-body); font-size: 11px; font-weight: 600; }
 }

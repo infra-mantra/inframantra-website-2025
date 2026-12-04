@@ -1,6 +1,6 @@
 .eventContainer {
   padding: 0px 70px;
-  background: #fff;
+  background: var(--theme-surface, #fff);
   padding-top: 30px;
   max-width: 1403px;
   margin: 0 auto;
@@ -43,7 +43,7 @@
 /* Story Text */
 
 .storyText {
-  color: #555;
+  color: var(--theme-body, #555);
   font-size: 15px;
   line-height: 1.9;
   text-align: justify;

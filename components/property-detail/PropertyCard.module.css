@@ -49,6 +49,6 @@
 }
 
 .muted {
-  color: #666;
+  color: var(--theme-muted, #666);
   font-size: 14px;
 }
