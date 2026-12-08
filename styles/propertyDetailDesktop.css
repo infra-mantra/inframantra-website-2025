@@ -1231,14 +1231,14 @@
 @media (min-width: 769px) {
   .propertyPageWrapper .property-page { padding-top: 24px; padding-bottom: 40px; }
   .propertyPageWrapper .property-left > section { padding-bottom: 26px; margin-bottom: 26px; }
-  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 20px; }
+  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 14px; }
   .propertyPageWrapper .property-right { position: static; }
 }
 
 @media (max-width: 768px) {
   .propertyPageWrapper .property-right { position: static; display: block; padding: 0 16px 24px; box-sizing: border-box; }
   .propertyPageWrapper .property-right .homeCtaMainWrapper { padding: 0; }
-  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 18px; border-radius: 14px !important; }
+  .propertyPageWrapper .property-right .homeCtaInnerWrapper { padding: 12px; border-radius: 14px !important; }
 }
 
 /* Keep the enquiry and related homes available as the detail page scrolls. */
@@ -1261,7 +1261,24 @@
 
 /* Let the form and recommendations follow the page scroll naturally. */
 @media (min-width: 1101px) {
+  .propertyPageWrapper .property-page {
+    align-items: stretch;
+  }
+
+  .propertyPageWrapper .property-left,
   .propertyPageWrapper .property-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .propertyPageWrapper .property-right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .propertyPageWrapper .property-sidebar-content {
+    flex: 1 0 auto;
     position: static;
     max-height: none;
     overflow: visible;
@@ -1344,11 +1361,16 @@
 
 /* Restore the original reading order when the two columns stack on phones. */
 @media (max-width: 768px) {
-  .propertyPageWrapper .property-page { display: flex; flex-direction: column; }
+  .propertyPageWrapper .property-page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
   .propertyPageWrapper .property-left,
   .propertyPageWrapper .property-right,
   .propertyPageWrapper .property-sidebar-content { display: contents; }
-  .propertyPageWrapper .property-page > section,
+  .propertyPageWrapper .property-left > section,
+  .propertyPageWrapper .property-sidebar-content > section,
   .propertyPageWrapper .property-sidebar-form,
   .propertyPageWrapper .property-sidebar-related { width: 100%; min-width: 0; box-sizing: border-box; }
   .propertyPageWrapper .property-brand-story { order: 0; }

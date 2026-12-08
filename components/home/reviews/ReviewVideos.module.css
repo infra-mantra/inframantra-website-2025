@@ -81,6 +81,12 @@
   color: var(--theme-accent-text, #e7b554);
 }
 
+.rvidPlayerToolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
 .rvidCloseHeaderBtn {
   display: inline-flex;
   align-items: center;
@@ -208,33 +214,6 @@
   height: 100%;
   border: 0;
   display: block;
-}
-
-.rvidFloatingClose {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 10;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.9);
-  border: 1px solid rgba(220, 170, 76, 0.6);
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 700;
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
-  transition: all 0.2s ease;
-}
-
-.rvidFloatingClose:hover {
-  background: #e11d48;
-  border-color: #f43f5e;
-  transform: scale(1.05);
 }
 
 .rvidPosterBtn {
@@ -602,7 +581,7 @@
 .rvidPillActive { box-shadow: none; }
 .rvidSideTab { border-color: transparent; box-shadow: none; }
 .rvidSideTabActive { border-color: var(--theme-accent, #dcaa4c); background: rgba(220, 170, 76, 0.13); }
-.rvidCloseHeaderBtn:hover, .rvidFloatingClose:hover { background: #c49332; border-color: #c49332; color: #0b0e14; }
+.rvidCloseHeaderBtn:hover { background: #c49332; border-color: #c49332; color: #0b0e14; }
 .rvidCard button:focus-visible, .rvidCard a:focus-visible { outline: 3px solid #b78320; outline-offset: 3px; }
 
 
@@ -639,8 +618,52 @@
 @media (max-width: 640px) {
   .rvidCard { margin-top: 10px; padding: 10px; }
   .rvidMainFrame { height: 170px; }
-  .rvidSideStack { gap: 6px; padding-bottom: 4px; }
-  .rvidSideTab { flex-basis: 175px; }
+  .rvidSideStack {
+    gap: 8px;
+    padding: 4px 4px 8px;
+    scroll-padding-inline: 4px;
+    scroll-snap-type: x proximity;
+  }
+
+  .rvidSideTab {
+    flex: 0 0 min(78%, 250px);
+    min-height: 64px;
+    max-height: none;
+    padding: 7px 9px;
+    border-color: var(--theme-border, #e8dfce);
+    border-radius: 10px;
+    background: var(--theme-surface, #fff);
+    scroll-snap-align: start;
+  }
+
+  .rvidSideTab:hover,
+  .rvidSideTabActive {
+    border-color: var(--theme-accent, #d5a340);
+    background: var(--theme-soft, #fbf5e8);
+    transform: none;
+  }
+
+  .rvidThumbWrap {
+    width: 60px;
+    height: 40px;
+    border-radius: 6px;
+  }
+
+  .rvidTabMeta { gap: 4px; }
+
+  .rvidTabTitle {
+    color: var(--theme-ink, #172033);
+    font-size: 12px;
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .rvidTabTag,
+  .rvidTabTag .rvidBadgeIconSm {
+    color: var(--theme-accent-text, #895b10);
+  }
+
   .rvidCardFooter { margin-top: 7px; padding-top: 7px; gap: 6px; }
   .rvidTestimonialsBtn { min-height: 38px; box-sizing: border-box; }
 }

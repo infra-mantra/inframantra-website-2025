@@ -549,7 +549,7 @@ function PropertyHeaderImageGallery({
         )}
 
         <aside className={styles["property-side-form"]}>
-          <Form name={propertyData.name} />
+          <Form name={propertyData.name} showEnquiryArtwork />
         </aside>
       </div>
     </div>

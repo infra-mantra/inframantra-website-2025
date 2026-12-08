@@ -106,106 +106,108 @@ export default function BlogLibrary({ data, posts, loadMore, isLoading, hasMore,
   const canShowMore = feed.length > limit;
 
   return (
-    <div className={styles.journalPage}>
-      <BrandingBanner className={styles.journalBrandingBanner} />
-      <header className={styles.journalMasthead}>
-        <div className={styles.journalBrand}>
-          <EditorialBrand />
-          <h1>Real estate insights</h1>
-        </div>
-        <div className={styles.journalSearch}>
-          <FiSearch aria-hidden="true" />
-          <input type="search" aria-label="Search stories" placeholder="Search stories" value={query}
-            onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} />
-          {query && (
-            <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setLimit(PAGE_SIZE); }}>
-              <FiX aria-hidden="true" />
-            </button>
-          )}
-        </div>
-      </header>
-      <section className={styles.journalLibrary} aria-label="Stories">
-        <div className={styles.journalFilters} role="group" aria-label="Story categories">
-          {categories.map(([key, label]) => (
-            <button key={key} type="button" aria-pressed={category === key}
-              onClick={() => { setCategory(key); setLimit(PAGE_SIZE); }}>{label}</button>
-          ))}
-        </div>
-        {showFrontPage && (
-          <div className={styles.journalFrontPage}>
-            <StoryLink href={lead.href} className={styles.journalLead}>
-              <div className={styles.journalLeadBody}>
-                <span className={styles.journalFeatureLabel}>Latest blog</span>
-                <h2>{lead.title}</h2>
-                <StoryMeta item={lead} />
-                <span className={styles.journalReadStory} aria-hidden="true">
-                  Read story <FiArrowRight />
-                </span>
-              </div>
-              <StoryImage
-                key={lead.images.join("|")}
-                images={lead.images}
-                priority
-              />
-            </StoryLink>
-            {headlines.length > 0 && (
-              <aside className={styles.journalHeadlines} aria-labelledby="latest-headlines">
-                <h2 id="latest-headlines">Latest headlines</h2>
-                <ul>
-                  {headlines.map((item) => (
-                    <li key={item.href}>
-                      <StoryLink href={item.href}>
-                        <StoryMeta item={item} />
-                        <h3>{item.title}</h3>
-                      </StoryLink>
-                    </li>
-                  ))}
-                </ul>
-              </aside>
-            )}
+    <div className={styles.journalTheme}>
+      <div className={styles.journalPage}>
+        <BrandingBanner className={styles.journalBrandingBanner} />
+        <header className={styles.journalMasthead}>
+          <div className={styles.journalBrand}>
+            <EditorialBrand />
+            <h1>Real estate insights</h1>
           </div>
-        )}
-        {(!showFrontPage || feed.length > 0) && (
-          <div className={styles.journalFeedHeader}>
-            <h2>{category === "all" ? "Latest stories" : categories.find(([key]) => key === category)[1]}</h2>
-            <p role="status">{visible.length} {visible.length === 1 ? "story" : "stories"}</p>
-          </div>
-        )}
-        {feed.length ? (
-          <ul className={styles.journalGrid}>
-            {feed.slice(0, limit).map((item) => (
-              <li key={item.href} className={styles.journalCard}>
-                <StoryLink href={item.href}>
-                  <StoryImage key={item.images.join("|")} images={item.images} />
-                  <div className={styles.journalCardBody}>
-                    <StoryMeta item={item} />
-                    <h3>{item.title}</h3>
-                    {item.summary && <p>{item.summary}</p>}
-                  </div>
-                </StoryLink>
-              </li>
-            ))}
-          </ul>
-        ) : !showFrontPage && (
-          <div className={styles.journalEmpty}>
-            <FiSearch size={26} aria-hidden="true" />
-            <h3>{search ? "No matching stories" : "No stories in this category yet"}</h3>
-            {search && <p>Try a different keyword or select another category.</p>}
-          </div>
-        )}
-        {(canShowMore || canLoad || loadError) && (
-          <div className={styles.journalMore}>
-            {loadError && <p role="status">{loadError}</p>}
-            {canShowMore ? (
-              <button type="button" onClick={() => setLimit(limit + PAGE_SIZE)}>Show more stories</button>
-            ) : canLoad && (
-              <button type="button" disabled={isLoading} onClick={loadMore}>
-                {isLoading ? "Loading stories…" : "Load more blogs"}
+          <div className={styles.journalSearch}>
+            <FiSearch aria-hidden="true" />
+            <input type="search" aria-label="Search stories" placeholder="Search stories" value={query}
+              onChange={(event) => { setQuery(event.target.value); setLimit(PAGE_SIZE); }} />
+            {query && (
+              <button type="button" aria-label="Clear search" onClick={() => { setQuery(""); setLimit(PAGE_SIZE); }}>
+                <FiX aria-hidden="true" />
               </button>
             )}
           </div>
-        )}
-      </section>
+        </header>
+        <section className={styles.journalLibrary} aria-label="Stories">
+          <div className={styles.journalFilters} role="group" aria-label="Story categories">
+            {categories.map(([key, label]) => (
+              <button key={key} type="button" aria-pressed={category === key}
+                onClick={() => { setCategory(key); setLimit(PAGE_SIZE); }}>{label}</button>
+            ))}
+          </div>
+          {showFrontPage && (
+            <div className={styles.journalFrontPage}>
+              <StoryLink href={lead.href} className={styles.journalLead}>
+                <div className={styles.journalLeadBody}>
+                  <span className={styles.journalFeatureLabel}>Latest blog</span>
+                  <h2>{lead.title}</h2>
+                  <StoryMeta item={lead} />
+                  <span className={styles.journalReadStory} aria-hidden="true">
+                    Read story <FiArrowRight />
+                  </span>
+                </div>
+                <StoryImage
+                  key={lead.images.join("|")}
+                  images={lead.images}
+                  priority
+                />
+              </StoryLink>
+              {headlines.length > 0 && (
+                <aside className={styles.journalHeadlines} aria-labelledby="latest-headlines">
+                  <h2 id="latest-headlines">Latest headlines</h2>
+                  <ul>
+                    {headlines.map((item) => (
+                      <li key={item.href}>
+                        <StoryLink href={item.href}>
+                          <StoryMeta item={item} />
+                          <h3>{item.title}</h3>
+                        </StoryLink>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+            </div>
+          )}
+          {(!showFrontPage || feed.length > 0) && (
+            <div className={styles.journalFeedHeader}>
+              <h2>{category === "all" ? "Latest stories" : categories.find(([key]) => key === category)[1]}</h2>
+              <p role="status">{visible.length} {visible.length === 1 ? "story" : "stories"}</p>
+            </div>
+          )}
+          {feed.length ? (
+            <ul className={styles.journalGrid}>
+              {feed.slice(0, limit).map((item) => (
+                <li key={item.href} className={styles.journalCard}>
+                  <StoryLink href={item.href}>
+                    <StoryImage key={item.images.join("|")} images={item.images} />
+                    <div className={styles.journalCardBody}>
+                      <StoryMeta item={item} />
+                      <h3>{item.title}</h3>
+                      {item.summary && <p>{item.summary}</p>}
+                    </div>
+                  </StoryLink>
+                </li>
+              ))}
+            </ul>
+          ) : !showFrontPage && (
+            <div className={styles.journalEmpty}>
+              <FiSearch size={26} aria-hidden="true" />
+              <h3>{search ? "No matching stories" : "No stories in this category yet"}</h3>
+              {search && <p>Try a different keyword or select another category.</p>}
+            </div>
+          )}
+          {(canShowMore || canLoad || loadError) && (
+            <div className={styles.journalMore}>
+              {loadError && <p role="status">{loadError}</p>}
+              {canShowMore ? (
+                <button type="button" onClick={() => setLimit(limit + PAGE_SIZE)}>Show more stories</button>
+              ) : canLoad && (
+                <button type="button" disabled={isLoading} onClick={loadMore}>
+                  {isLoading ? "Loading stories…" : "Load more blogs"}
+                </button>
+              )}
+            </div>
+          )}
+        </section>
+      </div>
     </div>
   );
 }

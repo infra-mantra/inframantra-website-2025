@@ -17,10 +17,25 @@ const cities = [
 const nightMapCrop = { left: 2320, top: 510, width: 500, height: 250 };
 
 export default function MapFacade({ width = 560, height = 300, className = "" }) {
-  const [live, setLive] = useState(false);
+  const [selectedCity, setSelectedCity] = useState(null);
   const [visible, setVisible] = useState(false);
   const [imageReady, setImageReady] = useState(false);
   const previewRef = useRef(null);
+  const backRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  const openCity = (city, event) => {
+    triggerRef.current = event.currentTarget.dataset.city;
+    setSelectedCity(city);
+  };
+
+  useEffect(() => {
+    if (selectedCity) {
+      backRef.current?.focus();
+    } else if (triggerRef.current) {
+      previewRef.current?.querySelector(`[data-city="${triggerRef.current}"]`)?.focus();
+    }
+  }, [selectedCity]);
 
   useEffect(() => {
     if (!window.IntersectionObserver) {
@@ -39,24 +54,30 @@ export default function MapFacade({ width = 560, height = 300, className = "" })
 
   return (
     <div className={`${styles.mfMap} ${className}`} style={{ aspectRatio: `${width} / ${height}` }}>
-      {live ? (
-        <iframe
-          title="Inframantra office location"
-          src={OFFICE_MAP_EMBED}
-          width={width}
-          height={height}
-          className={styles.mfFrame}
-          allowFullScreen
-          referrerPolicy="no-referrer-when-downgrade"
-        />
+      {selectedCity ? (
+        <>
+          <iframe
+            title={selectedCity.featured ? "Inframantra Gurgaon office" : `${selectedCity.name} city map`}
+            src={selectedCity.featured
+              ? OFFICE_MAP_EMBED
+              : `https://www.google.com/maps?q=${selectedCity.lat},${selectedCity.lon}&z=12&output=embed`}
+            width={width}
+            height={height}
+            className={styles.mfFrame}
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+          <button
+            ref={backRef}
+            type="button"
+            className={`${styles.mfHint} ${styles.mfBack}`}
+            onClick={() => setSelectedCity(null)}
+          >
+            Back to cities
+          </button>
+        </>
       ) : (
-        <button
-          ref={previewRef}
-          type="button"
-          className={styles.mfPreview}
-          onClick={() => setLive(true)}
-          aria-label="Night map centered on Gurgaon, with Mohali, Noida, Jaipur, and Pune. Open the Gurgaon office map."
-        >
+        <div ref={previewRef} className={styles.mfPreview}>
           {/* NASA Earth Observatory, Black Marble 2016 global color composite, cropped around India. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -75,9 +96,11 @@ export default function MapFacade({ width = 560, height = 300, className = "" })
             viewBox="0 0 400 200"
             className={styles.mfWorldOverlay}
             data-reveal-cities={visible && imageReady}
-            aria-hidden="true"
+            role="group"
+            aria-label="Explore our cities on the map"
           >
-            {cities.map(({ name, lon, lat, labelX, labelY, featured }, index) => {
+            {cities.map((city, index) => {
+              const { name, lon, lat, labelX, labelY, featured } = city;
               const x = (((lon + 180) * 10 - nightMapCrop.left) * 400) / nightMapCrop.width;
               const y = (((90 - lat) * 10 - nightMapCrop.top) * 200) / nightMapCrop.height;
               const direction = Math.sign(labelX - x);
@@ -87,9 +110,21 @@ export default function MapFacade({ width = 560, height = 300, className = "" })
                   key={name}
                   className={featured ? styles.mfFeaturedCity : styles.mfCity}
                   style={{ "--mf-city-index": index }}
+                  role="button"
+                  tabIndex={0}
+                  data-city={name}
+                  aria-label={featured ? "Open Gurgaon office map" : `Explore ${name} on the map`}
+                  onClick={(event) => openCity(city, event)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      openCity(city, event);
+                    }
+                  }}
                 >
                   <path d={`M${x} ${y} Q${x + direction * 24} ${labelY} ${endX} ${labelY}`} />
                   <circle cx={x} cy={y} r={featured ? 2.1 : 1.1} />
+                  <rect x={direction > 0 ? labelX - 5 : labelX - 70} y={labelY - 15} width="75" height="30" rx="6" />
                   <text x={labelX} y={labelY} dy="0.32em" textAnchor={direction > 0 ? "start" : "end"}>
                     {name}
                   </text>
@@ -97,8 +132,15 @@ export default function MapFacade({ width = 560, height = 300, className = "" })
               );
             })}
           </svg>
-          <span className={styles.mfHint}>Open office map</span>
-        </button>
+          <button
+            type="button"
+            className={styles.mfHint}
+            data-city="office"
+            onClick={(event) => openCity(cities.find((city) => city.featured), event)}
+          >
+            Open office map
+          </button>
+        </div>
       )}
     </div>
   );

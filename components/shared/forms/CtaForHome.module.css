@@ -8,24 +8,44 @@
   align-items: flex-start;
   box-sizing: border-box;
 }
-.homePopUpHead {
-  color: #1d1d1f;
-  text-align: left !important;
+.homePopUpHead,
+.homePopUpHead2 {
   font-family: var(--font-body);
   font-size: 18px;
   font-weight: 600;
-  margin-bottom: 2px;
+  line-height: var(--lh-tight);
+  text-align: center;
+}
+.homePopUpHead {
+  color: #1d1d1f;
+  margin: 0 0 2px;
 }
 .homePopUpHead2 {
-  font-family: var(--font-body);
-  font-size: var(--fs-h3);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-tight);
-  letter-spacing: normal;
-  text-transform: none;
   color: var(--color-gold-dark);
-  text-align: left;
   margin: 0 0 6px;
+}
+
+.propertySidebarCta .homePopUpHead,
+.propertySidebarCta .homePopUpHead2 {
+  font-size: 16px;
+}
+
+.propertySidebarCta :global(.headingForm) {
+  margin: 8px 0 12px;
+}
+
+.propertySidebarCta :global(.formGroup) {
+  margin-bottom: 10px;
+}
+
+.propertySidebarCta :global(.formGroup) > input {
+  padding: 9px 11px;
+  font-size: 14px;
+}
+
+.propertySidebarCta :global(.imFldSubmit) {
+  min-height: 40px;
+  padding-block: 8px;
 }
 
 /* Polished gradient submit button */
@@ -1113,7 +1133,6 @@ a.ctaValue:hover {
 
 
 .ctaKeyVisual { position: relative; overflow: hidden; min-height: 240px; border-radius: 16px; background: #101a2b; }
-.ctaKeyVisual img { display: block; width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; object-position: center 45%; }
 .ctaKeyVisual::after { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(9, 16, 29, 0.88)); pointer-events: none; }
 .ctaKeyCaption { position: absolute; z-index: 1; left: 16px; right: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 5px; color: #fff; }
 .ctaKeyCaption span { color: #f0c875; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; }
@@ -1122,14 +1141,13 @@ a.ctaValue:hover {
   .ctaBody:has(.ctaKeyVisual) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(190px, 0.65fr); }
   .ctaKeyVisual { min-height: 100%; }
 }
-@media (max-width: 768px) { .ctaKeyVisual { min-height: 300px; } .ctaKeyVisual img { object-position: center 50%; } }
+@media (max-width: 768px) { .ctaKeyVisual { min-height: 300px; } }
 
 
 /* Local property artwork behind the ambassador cutout. */
 .ctaKeyVisual {
   background: linear-gradient(rgba(10, 19, 34, 0.12), rgba(10, 19, 34, 0.3)), url("/banner/hero/satya-d1440.webp") center / cover no-repeat;
 }
-.ctaKeyVisual img { object-fit: contain; object-position: center bottom; }
 
 .ctaKeyVisual { background: transparent; }
 .ctaKeyVisual::after { display: none; }
@@ -1141,8 +1159,10 @@ a.ctaValue:hover {
   .ctaInner { width: 100%; max-width: 1440px; padding-left: 4%; padding-right: 4%; box-sizing: border-box; }
 }
 
-.ctaHeader { text-align: left; }
-.ctaSubtitle { margin-left: 0; margin-right: 0; }
+@media (width > 768px) {
+  .ctaHeader { text-align: left; }
+  .ctaSubtitle { margin-left: 0; margin-right: 0; }
+}
 
 
 /* Advisor journey: visible at rest, with a gentle step-by-step entrance. */
@@ -1168,7 +1188,7 @@ a.ctaValue:hover {
 
 /* Illustrated advisor and a gentle animated journey. */
 .ctaGuide { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 8px 10px; border: 1px solid #f0e3ca; border-radius: 12px; background: #fffbf3; }
-.ctaGuideCharacter { display: block; flex: 0 0 52px; width: 52px; height: 52px; animation: ctaGuideFloat 3s ease-in-out infinite; }
+.ctaGuideCharacter { display: block; flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center top; animation: ctaGuideFloat 3s ease-in-out infinite; }
 .ctaGuide span { color: #73541c; font-size: 12px; font-weight: 600; line-height: 1.35; }
 .ctaFlowIcon { font-size: 16px; animation: ctaStepGlow 5s ease-in-out infinite; }
 .ctaFlowList li:nth-child(2) .ctaFlowIcon { animation-delay: 1.25s; }
@@ -1188,14 +1208,4 @@ a.ctaValue:hover {
 @media (prefers-reduced-motion: reduce) { .ctaFlowList .ctaRoadTraveler { display: none; animation: none; } }
 
 
-/* Five clear stops from the first enquiry to the handover. */
 .ctaFlowList { gap: 12px; margin-top: 14px; }
-.ctaFlowList li:nth-child(6) .ctaFlowIcon { animation-delay: 4s; }
-@keyframes ctaTravel {
-  0%, 8% { top: 0; }
-  19%, 27% { top: 23%; }
-  38%, 46% { top: 47%; }
-  57%, 65% { top: 70%; }
-  77%, 89% { top: calc(100% - 38px); }
-  100% { top: 0; }
-}

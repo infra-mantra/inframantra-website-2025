@@ -1,9 +1,9 @@
 import React from "react";
 
-const PropertyWrapper = ({ children, id }, ref) => {
+const PropertyWrapper = ({ children, id, className }, ref) => {
   // console.log('Children:', children);
   return (
-    <div className="propertyWrapper" id={id}>
+    <div className={className ? `propertyWrapper ${className}` : "propertyWrapper"} id={id}>
       {children}
     </div>
   );

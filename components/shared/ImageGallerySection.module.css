@@ -42,7 +42,7 @@
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 12px;
 }
 
 /* ---------------- Top Section Header ---------------- */
@@ -52,7 +52,6 @@
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  margin-bottom: 4px;
   opacity: 0;
   transform: translateY(24px);
 }
@@ -116,7 +115,7 @@
   letter-spacing: -0.4px;
   line-height: 1.25;
   color: var(--theme-ink, #1a1a1a);
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .igTitle span {
@@ -186,233 +185,190 @@
 .igGalleryCol {
   min-width: 0;
   width: 100%;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  align-content: start;
+  gap: 12px;
 }
 
-/* ---------------- Expanding panels ---------------- */
-.igAccordion {
-  display: flex;
-  gap: 10px;
-  height: 460px;
+
+.igRecognition {
+  padding: clamp(12px, 1.6vw, 20px);
+  border: 1px solid var(--theme-border, #e6ded0);
+  border-radius: 16px;
+  background: var(--theme-soft, #faf7f0);
+  color: var(--theme-ink, #172033);
 }
 
-.igPanel {
-  position: relative;
-  flex-grow: 1;
-  flex-basis: 0;
-  min-width: 0;
+.igRecognitionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+
+.igRecognitionHeader h3 {
   margin: 0;
-  border-radius: 18px;
+  color: var(--theme-ink, #0f172a);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.igRecognitionGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
   overflow: hidden;
-  cursor: pointer;
-  box-shadow: 0 14px 34px rgba(40, 32, 12, 0.13);
-  transition:
-    flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.5s ease;
-  opacity: 0;
-  transform: translateY(46px) scale(0.96);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--theme-border, #e6ded0);
+  border-radius: 10px;
+  background: var(--theme-border, #e6ded0);
+  list-style: none;
 }
 
-.igGallery.in .igPanel {
-  animation: panelIn 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
+.igRecognitionGrid li { min-width: 0; }
 
-.igPanel.active {
-  flex-grow: 5.2;
-  box-shadow: 0 22px 50px rgba(40, 32, 12, 0.22);
-}
-
-.igPanelBg {
-  position: absolute;
-  inset: 0;
+.igRecognitionGrid button {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  padding: 0;
+  border: 0;
+  background: var(--theme-soft, #faf7f0);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: zoom-in;
+}
+
+.igWallFrame {
+  position: relative;
+  isolation: isolate;
   display: block;
-  filter: blur(0px) brightness(0.8) saturate(1.06);
-  transform: scale(1.04);
-  transition:
-    filter 0.55s ease,
-    transform 6s linear;
+  min-height: clamp(112px, 13vw, 154px);
+  min-width: 0;
+  overflow: hidden;
+  background: var(--theme-soft, #faf7f0);
 }
 
-.igPanel:hover .igPanelBg {
-  filter: blur(0px) brightness(0.86) saturate(1.08);
+.igWallFrame::before {
+  position: absolute;
+  inset: -12px;
+  z-index: -1;
+  background: var(--ig-photo) center / cover no-repeat;
+  filter: blur(14px) brightness(0.7);
+  content: "";
 }
 
-.igPanel.active .igPanelBg,
-.igPanel.active:hover .igPanelBg {
-  filter: blur(26px) brightness(0.55) saturate(1.15);
-  transform: scale(1.35);
-}
-
-.igPanelImg {
+.igRecognitionGrid img {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
-  opacity: 0;
-  filter: saturate(1.06) brightness(1.02);
-  transition: opacity 0.45s ease 0.1s;
 }
 
-.igPanel.active .igPanelImg {
-  opacity: 1;
-}
-
-/* Legibility scrim */
-.igScrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(12, 9, 4, 0.72) 0%,
-    rgba(12, 9, 4, 0.14) 46%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-/* Diagonal light sweep */
-.igShine {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -90%;
-  width: 55%;
-  background: linear-gradient(
-    100deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.38) 50%,
-    transparent 100%
-  );
-  transform: skewX(-18deg);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.igPanel.active .igShine {
-  animation: sweep 0.95s ease 0.05s;
-}
-
-/* Gold ring on active panel */
-.igRing {
-  position: absolute;
-  inset: 0;
-  border-radius: 18px;
-  box-shadow: inset 0 0 0 0 rgba(231, 181, 84, 0);
-  transition: box-shadow 0.5s ease;
-  pointer-events: none;
-}
-
-.igPanel.active .igRing {
-  box-shadow: inset 0 0 0 2px rgba(231, 181, 84, 0.8);
-}
-
-/* Story-style auto-play progress bar */
-.igProgress {
-  position: absolute;
-  top: 0;
-  left: 0;
-  height: 4px;
-  width: 100%;
-  transform-origin: left;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, #f6d894, var(--color-gold), #c98f2b);
-  box-shadow: 0 0 12px rgba(231, 181, 84, 0.75);
-  border-radius: 0 4px 4px 0;
-  pointer-events: none;
-  z-index: 3;
-  animation: fill 3.6s linear forwards;
-}
-
-.igAccordion.paused .igProgress {
-  animation-play-state: paused;
-}
-
-/* Vertical caption */
-.igVLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 20px;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
-  opacity: 1;
-  transition: opacity 0.35s ease;
-}
-
-.igVLabel span {
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  color: #fff;
+.igWallCaption {
+  display: grid;
+  align-content: center;
+  min-height: calc(2.7em + 12px);
+  padding: 6px;
+  color: var(--theme-ink, #172033);
   font-family: var(--font-body);
-  font-size: 12.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
-  max-height: 72%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
-.igPanel.active .igVLabel {
-  opacity: 0;
+.igRecognitionGrid button:hover .igWallCaption {
+  color: var(--theme-accent-text, #755016);
 }
 
-/* Horizontal caption */
-.igLabel {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+@media (min-width: 1121px) {
+  .igGalleryCol {
+    align-content: stretch;
+  }
+
+  .igRecognition {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .igRecognitionGrid {
+    flex: 1;
+    grid-template-rows: repeat(2, minmax(min-content, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .igRecognitionGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.igDialog {
+  position: fixed;
+  width: min(calc(100% - 24px), 900px);
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 1px solid var(--theme-border, #e6ded0);
+  border-radius: 14px;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-ink, #172033);
+}
+
+.igDialog::backdrop { background: rgb(8 14 24 / 82%); }
+
+.igDialogPhoto {
+  display: block;
+  width: 100%;
+  height: min(70dvh, 620px);
+  object-fit: contain;
+  background: #101827;
+}
+
+.igDialogCaption {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 24px 22px 22px;
-  pointer-events: none;
-  opacity: 0;
-  transform: translateY(12px);
-  transition:
-    opacity 0.45s ease 0.12s,
-    transform 0.45s ease 0.12s;
-}
-
-.igPanel.active .igLabel {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.igIndex {
-  flex-shrink: 0;
-  font-family: var(--font-body);
-  font-size: 13px;
-  font-weight: 800;
-  color: #1d1d1f;
-  background: linear-gradient(135deg, #f6d894, var(--color-gold));
-  padding: 5px 9px;
-  border-radius: 8px;
-  line-height: 1;
-}
-
-.igPanel.active .igIndex {
-  animation: pop 0.5s cubic-bezier(0.2, 1.3, 0.4, 1) 0.1s both;
-}
-
-.igLabelText {
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 16px;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  text-align: center;
   font-weight: 600;
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
 }
+
+.igDialog button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--theme-border, #e6ded0);
+  border-radius: 50%;
+  background: var(--theme-surface, #fff);
+  color: var(--theme-ink, #172033);
+  cursor: pointer;
+}
+
+.igDialogClose {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.igRecognitionGrid button:focus-visible,
+.igDialog button:focus-visible {
+  outline: 2px solid var(--theme-accent, #c49332);
+  outline-offset: 2px;
+}
+
 
 /* ---------------- Keyframes ---------------- */
 @keyframes riseIn {
@@ -422,55 +378,11 @@
   }
 }
 
-@keyframes panelIn {
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes sweep {
-  0% {
-    transform: translateX(0) skewX(-18deg);
-  }
-  25% {
-    opacity: 1;
-  }
-  100% {
-    transform: translateX(436%) skewX(-18deg);
-  }
-}
-
-@keyframes fill {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes pop {
-  0% {
-    transform: scale(0) rotate(-12deg);
-  }
-  60% {
-    transform: scale(1.18) rotate(3deg);
-  }
-  100% {
-    transform: scale(1) rotate(0);
-  }
-}
-
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1120px) {
   .igBodyGrid {
     grid-template-columns: 1fr;
-    gap: 32px;
-  }
-  .igAccordion {
-    height: 460px;
-    min-height: auto;
+    gap: 16px;
   }
 }
 
@@ -482,30 +394,11 @@
     flex-direction: column;
     align-items: flex-start;
     gap: 12px;
-    margin-bottom: 20px;
   }
   .igTitle {
     font-size: 22px;
   }
   .igSubtitle {
-    font-size: 13.5px;
-  }
-  .igAccordion {
-    height: 380px;
-    gap: 8px;
-  }
-  .igVLabel span {
-    font-size: 11px;
-    letter-spacing: 0.4px;
-  }
-  .igLabel {
-    padding: 16px 14px 14px;
-  }
-  .igIndex {
-    font-size: 11px;
-    padding: 4px 7px;
-  }
-  .igLabelText {
     font-size: 13.5px;
   }
 }
@@ -517,66 +410,20 @@
   .igSubtitle {
     font-size: 13px;
   }
-  .igAccordion {
-    height: 320px;
-    gap: 6px;
-  }
-  .igLabelText {
-    font-size: 12.5px;
-  }
 }
 
 /* Desktop editorial treatment: quieter chrome gives the photography priority. */
 @media (min-width: 1121px) {
   .igGallery { background: var(--theme-soft, #faf9f6); }
   .igGlowA, .igGlowB { display: none; }
-  .igBodyGrid { gap: 22px; align-items: stretch; }
-  .igAccordion { gap: 6px; }
-  .igPanel { border-radius: 12px; box-shadow: none; }
-  .igPanel.active { flex-grow: 6; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16); }
-  .igRing { border-radius: 12px; }
-  .igPanel.active .igRing { box-shadow: inset 0 0 0 1px rgba(231, 181, 84, 0.7); }
-  .igScrim { background: linear-gradient(to top, rgba(7, 13, 23, 0.86), rgba(7, 13, 23, 0.08) 55%, transparent); }
-  .igPanel.active .igShine { animation: none; }
-  .igProgress { height: 2px; box-shadow: none; }
-  .igLabel { padding: 20px 18px; gap: 10px; align-items: flex-end; }
-  .igIndex { background: transparent; color: var(--theme-accent-text, #e7b554); padding: 2px 0; font-size: 11px; }
-  .igLabelText { white-space: normal; min-width: 0; line-height: 1.25; font-size: 15px; }
-  .igVLabel span { font-size: 11px; letter-spacing: 0.04em; }
-}
-
-/* Desktop gallery: clearer image-led panels and a quieter caption treatment. */
-@media (min-width: 1121px) {
-  .igAccordion { gap: 8px; }
-  .igPanel {
-    border-radius: 14px;
-    background: #101827;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
-  }
-  .igPanel.active { flex-grow: 6.5; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14); }
-  .igPanel.active .igPanelBg { filter: blur(20px) brightness(0.58); }
-  .igScrim { background: linear-gradient(to top, rgba(8, 14, 23, 0.92), rgba(8, 14, 23, 0.1) 42%, transparent 70%); }
-  .igRing { border-radius: 14px; }
-  .igPanel.active .igRing { box-shadow: inset 0 0 0 1px rgba(231, 181, 84, 0.7); }
-  .igLabel { display: block; padding: 22px 20px; }
-  .igIndex {
-    display: inline-block;
-    margin-bottom: 6px;
-    color: #efc877;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-  }
-  .igLabelText { display: block; font-size: 16px; line-height: 1.3; }
-  .igVLabel { bottom: 22px; }
-  .igVLabel span { font-size: 11px; letter-spacing: 0.025em; }
-  .igProgress { height: 3px; }
+  .igBodyGrid { gap: 16px; align-items: stretch; }
 }
 
 /* Section eyebrow: compact and understated, with a gold accent. */
 .igEyebrow {
   gap: 8px;
   padding: 5px 11px;
-  margin-bottom: 9px;
+  margin-bottom: 6px;
   border-color: #ead8b5;
   background: #fcf8ef;
   color: #956812;
@@ -592,9 +439,7 @@
 }
 
 @media (max-width: 768px) {
-  .igGallery { padding: 24px 16px; }
-  .igInner { gap: 12px; }
-  .igHeader { margin-bottom: 0; }
-  .igBodyGrid { gap: 18px; }
-  .igLabelText { white-space: normal; line-height: 1.25; }
+  .igGallery { padding: var(--home-gallery-section-padding, 24px 16px); }
+  .igInner { gap: 10px; }
+  .igBodyGrid { gap: 14px; }
 }

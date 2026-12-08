@@ -1,5 +1,5 @@
 import { useState, useRef, useLayoutEffect } from "react";
-import { TEL_HREF, WHATSAPP_URL } from "../../lib/siteConfig.js";
+import { DEVELOPER_PARTNER_COUNT_LABEL, TEL_HREF, WHATSAPP_URL } from "../../lib/siteConfig.js";
 import ReCAPTCHA from "react-google-recaptcha";
 import { toast } from "react-toastify";
 import Ajax1 from "../../lib/ajax1.js";
@@ -15,7 +15,7 @@ import { IoMdCall } from "react-icons/io";
 import { MdMail, MdLock } from "react-icons/md";
 import { FcApproval } from "react-icons/fc";
 import { FaWhatsapp } from "react-icons/fa";
-import { FiCalendar, FiCheckCircle, FiCompass, FiKey, FiList, FiMessageSquare } from "react-icons/fi";
+import { FiCheckCircle, FiCompass, FiKey, FiList, FiMessageSquare } from "react-icons/fi";
 import { useRecaptchaEnabled } from "../../lib/recaptcha.js";
 
 import MapFacade from "../MapFacade.jsx";
@@ -365,26 +365,50 @@ function App({ name, displayMap = true, showMapOnMobile = false, countryCode = "
             <div className={style.ctaKeyVisual}>
               <span className={style.ctaFlowEyebrow}>YOUR PROPERTY JOURNEY</span>
               <h3>How we work</h3>
-              <p className={style.ctaFlowIntro}>Expert guidance at every step.</p>
-              <div className={style.ctaGuide} aria-hidden="true">
-                <svg viewBox="0 0 100 100" className={style.ctaGuideCharacter}>
-                  <circle cx="50" cy="50" r="46" fill="#fbf0d9" />
-                  <path d="M18 91c3-20 15-29 32-29s29 9 32 29" fill="#172b43" />
-                  <path d="M35 40c0-13 6-21 16-21s16 8 16 21v9c0 12-7 19-16 19s-16-7-16-19z" fill="#dca87c" />
-                  <path d="M34 42c-4-18 5-28 18-28 12 0 19 9 16 25-4-3-8-8-10-12-6 6-15 9-24 9z" fill="#24201e" />
-                  <circle cx="45" cy="44" r="1.5" fill="#24201e" /><circle cx="57" cy="44" r="1.5" fill="#24201e" />
-                  <path d="M46 54q5 4 10 0" fill="none" stroke="#7d4d3e" strokeWidth="2" strokeLinecap="round" />
-                  <path d="M43 64l8 10 8-10" fill="#fff" />
-                </svg>
+              <p className={style.ctaFlowIntro}>What you can expect from our property advisors.</p>
+              <div className={style.ctaGuide}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/guruCollection/guru-randhawa-avatar.webp"
+                  alt="Illustrated avatar of Guru Randhawa"
+                  width={52}
+                  height={52}
+                  loading="lazy"
+                  decoding="async"
+                  className={style.ctaGuideCharacter}
+                />
                 <span>Let&rsquo;s find your home together</span>
               </div>
               <ol className={style.ctaFlowList}>
                 <li className={style.ctaRoadTraveler} aria-hidden="true"><span><FiCompass /></span></li>
-                <li><span className={style.ctaFlowIcon} aria-hidden="true"><FiMessageSquare /></span><div><strong>Share your enquiry</strong><p>Tell us what you are looking for.</p></div></li>
-                <li><span className={style.ctaFlowIcon} aria-hidden="true"><FiList /></span><div><strong>Shortlist properties</strong><p>Explore options selected for you.</p></div></li>
-                <li><span className={style.ctaFlowIcon} aria-hidden="true"><FiCalendar /></span><div><strong>Visit your favourites</strong><p>Tour projects with an advisor.</p></div></li>
-                <li><span className={style.ctaFlowIcon} aria-hidden="true"><FiCheckCircle /></span><div><strong>Book your home</strong><p>Get guidance through the process.</p></div></li>
-                <li><span className={style.ctaFlowIcon} aria-hidden="true"><FiKey /></span><div><strong>Key handover</strong><p>Start your next chapter at home.</p></div></li>
+                <li>
+                  <span className={style.ctaFlowIcon} aria-hidden="true"><FiMessageSquare /></span>
+                  <div>
+                    <strong>Expert Guidance, Every Step</strong>
+                    <p>Find a property that fits your needs and budget.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className={style.ctaFlowIcon} aria-hidden="true"><FiList /></span>
+                  <div>
+                    <strong>Access to {DEVELOPER_PARTNER_COUNT_LABEL} Developers</strong>
+                    <p>Explore properties from our developer network.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className={style.ctaFlowIcon} aria-hidden="true"><FiCheckCircle /></span>
+                  <div>
+                    <strong>Transparency at Every Step</strong>
+                    <p>Get honest advice and clear updates.</p>
+                  </div>
+                </li>
+                <li>
+                  <span className={style.ctaFlowIcon} aria-hidden="true"><FiKey /></span>
+                  <div>
+                    <strong>Support Beyond the Purchase</strong>
+                    <p>Get help from your first enquiry through post-sales.</p>
+                  </div>
+                </li>
               </ol>
             </div>
           )}

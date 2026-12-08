@@ -8,11 +8,18 @@ import PopUpForm from "../shared/forms/CTANEW.jsx";
 import rsm from "./Modal.module.css";
 import fld from "../shared/forms/formFields.module.css";
 
-const RightSlideModal = ({ isOpen, onClose, title, children, name, id = "defult" }) => {
+const RightSlideModal = ({ isOpen, onClose, onEnquire, title, children, name, id = "defult" }) => {
   const [popForm, setPopForm] = useState(false);
   if (!isOpen) return null;
   const onClickOff = (val) => setPopForm(val);
-  const handleform = () => setPopForm(true);
+  const handleform = () => {
+    if (onEnquire) {
+      onClose();
+      onEnquire();
+      return;
+    }
+    setPopForm(true);
+  };
 
   return (
     <>
@@ -36,13 +43,15 @@ const RightSlideModal = ({ isOpen, onClose, title, children, name, id = "defult"
           Request Callback
         </button>
       </div>
-      <PopUpForm
-        popUpenable={popForm}
-        onClickOff={onClickOff}
-        text="To Connect With Our Property Advisor"
-        name={name}
-        id={id}
-      />
+      {!onEnquire && (
+        <PopUpForm
+          popUpenable={popForm}
+          onClickOff={onClickOff}
+          text="To Connect With Our Property Advisor"
+          name={name}
+          id={id}
+        />
+      )}
     </>
   );
 };

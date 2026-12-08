@@ -70,11 +70,11 @@ const BrandAmbassador = () => {
               <ul className={styles.storyFeatureList}>
                 <li className={styles.storyFeatureItem}>
                   <span className={styles.storyFeatureCheck}>✔</span>
-                  <span>Celebrated global artist inspiring vibrant energy, youth culture, and credibility</span>
+                  <span>Celebrated global artist inspiring vibrant energy, youth culture, and credibility.</span>
                 </li>
                 <li className={styles.storyFeatureItem}>
                   <span className={styles.storyFeatureCheck}>✔</span>
-                  <span>Inspiring confidence, transparency, and trust among homebuyers and investors</span>
+                  <span>Inspiring confidence, transparency, and trust among homebuyers and investors.</span>
                 </li>
               </ul>
 
@@ -95,7 +95,6 @@ const BrandAmbassador = () => {
                     background: "linear-gradient(135deg, #e7b554 0%, #c49332 100%)",
                     color: "#0b0e14",
                     border: "none",
-                    fontWeight: 700,
                   }}
                   aria-label="Watch Guru Randhawa Reveal Video"
                 >

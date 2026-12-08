@@ -1,10 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
+import { FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import styles from "./ImageGallerySection.module.css";
 import BrandInspirationSection from "../home/campaign/BrandInspirationSection.jsx";
 
-const AUTOPLAY_MS = 3600;
-
-/* Real moments at Inframantra, shown as an interactive expanding-panel gallery
+/* Real moments at Inframantra, shown in a photo gallery
    alongside the #RealEstateKeRealExperts video and advisory cards stacked vertically. */
 const itemData = [
   { img: `/gallery/img2514.webp`, caption: "Celebrating Our Milestones" },
@@ -15,20 +14,13 @@ const itemData = [
   { img: `/gallery/brand.webp`, caption: "Celebrating Our Brand Ambassador" },
 ];
 
-const ImageGallerySection = () => {
+const ImageGallerySection = ({ cultureVideos, ambassadorVideos }) => {
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const dialogRef = useRef(null);
   const [inView, setInView] = useState(false);
   const ref = useRef(null);
 
-  // Gentle auto-play so the gallery is alive on load and on touch devices.
-  useEffect(() => {
-    if (paused) return undefined;
-    const id = setInterval(() => setActive((a) => (a + 1) % itemData.length), AUTOPLAY_MS);
-    return () => clearInterval(id);
-  }, [paused]);
-
-  // Reveal panels with a staggered entrance once the section scrolls into view.
+  // Reveal the section as it scrolls into view.
   useEffect(() => {
     if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
       setInView(true);
@@ -48,6 +40,14 @@ const ImageGallerySection = () => {
     ob.observe(el);
     return () => ob.disconnect();
   }, []);
+
+  const current = itemData[active];
+  const openGallery = (index) => {
+    setActive(index);
+    dialogRef.current.showModal();
+  };
+  const stepPhoto = (direction) =>
+    setActive((index) => (index + direction + itemData.length) % itemData.length);
 
   return (
     <section ref={ref} className={`${styles.igGallery} ${inView ? styles.in : ""}`}>
@@ -69,59 +69,50 @@ const ImageGallerySection = () => {
 
         </div>
 
-        {/* 2-Column Body:
-            Left Column: Stacked Cards (Card 1: Culture/Events/Reviews/Hosting on top, Card 2: Guru Randhawa below)
-            Right Column: Interactive Expanding Accordion Gallery */}
         <div className={styles.igBodyGrid}>
-          {/* Left Column: Stacked Cards in place of the circled text */}
           <div className={styles.igCardsStackCol}>
-            <BrandInspirationSection embedded={true} />
+            <BrandInspirationSection
+              embedded
+              cultureVideos={cultureVideos}
+              ambassadorVideos={ambassadorVideos}
+            />
           </div>
 
-          {/* Right Column: Expanding Accordion Gallery */}
           <div className={styles.igGalleryCol}>
-            <div
-              className={`${styles.igAccordion} ${paused ? styles.paused : ""}`}
-              onMouseLeave={() => setPaused(false)}
-            >
-              {itemData.map((it, i) => (
-                <figure
-                  key={i}
-                  className={`${styles.igPanel} ${i === active ? styles.active : ""}`}
-                  style={{ animationDelay: `${0.12 + i * 0.09}s` }}
-                  onMouseEnter={() => {
-                    setActive(i);
-                    setPaused(true);
-                  }}
-                  onClick={() => setActive(i)}
-                >
-                  <img
-                    src={it.img}
-                    alt=""
-                    aria-hidden="true"
-                    loading="lazy"
-                    className={styles.igPanelBg}
-                  />
-                  <img src={it.img} alt={it.caption} loading="lazy" className={styles.igPanelImg} />
-                  <span className={styles.igScrim} aria-hidden="true" />
-                  <span className={styles.igShine} aria-hidden="true" />
-                  <span className={styles.igRing} aria-hidden="true" />
-
-                  <span className={styles.igVLabel} aria-hidden="true">
-                    <span>{it.caption}</span>
-                  </span>
-
-                  <figcaption className={styles.igLabel}>
-                    <span className={styles.igIndex}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={styles.igLabelText}>{it.caption}</span>
-                  </figcaption>
-
-                  {i === active && (
-                    <span key={active} className={styles.igProgress} aria-hidden="true" />
-                  )}
-                </figure>
-              ))}
-            </div>
+            <section className={styles.igRecognition} aria-labelledby="home-recognition-heading">
+              <div className={styles.igRecognitionHeader}>
+                <h3 id="home-recognition-heading">Milestones &amp; Recognition</h3>
+              </div>
+              <ul className={styles.igRecognitionGrid}>
+                {itemData.map(({ img, caption }, index) => (
+                  <li key={img}>
+                    <button type="button" onClick={() => openGallery(index)} aria-haspopup="dialog">
+                      <span className={styles.igWallFrame} style={{ "--ig-photo": `url("${img}")` }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={img} alt="" loading="lazy" decoding="async" />
+                      </span>
+                      <span className={styles.igWallCaption}>{caption}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <dialog ref={dialogRef} className={styles.igDialog} aria-label="Milestone photo">
+              <button type="button" className={styles.igDialogClose} onClick={() => dialogRef.current.close()} aria-label="Close photo">
+                <FiX aria-hidden="true" />
+              </button>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className={styles.igDialogPhoto} src={current.img} alt={current.caption} loading="lazy" />
+              <div className={styles.igDialogCaption}>
+                <button type="button" onClick={() => stepPhoto(-1)} aria-label="Previous photo">
+                  <FiChevronLeft aria-hidden="true" />
+                </button>
+                <span aria-live="polite">{current.caption}</span>
+                <button type="button" onClick={() => stepPhoto(1)} aria-label="Next photo">
+                  <FiChevronRight aria-hidden="true" />
+                </button>
+              </div>
+            </dialog>
           </div>
         </div>
       </div>

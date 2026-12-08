@@ -20,7 +20,6 @@
   position: relative;
   padding: 0;
   background: none;
-  cursor: pointer;
 }
 
 .mfNightImage,
@@ -33,6 +32,20 @@
 
 .mfCity { color: #e0e8f4; }
 .mfFeaturedCity { color: #ffcf72; }
+
+.mfWorldOverlay g[role="button"] {
+  cursor: pointer;
+}
+
+.mfWorldOverlay rect {
+  fill: transparent;
+}
+
+.mfWorldOverlay g:is(:hover, :focus-visible) rect {
+  fill: #10192a;
+  stroke: #ffcf72;
+  stroke-width: 1;
+}
 
 .mfCity path,
 .mfFeaturedCity path {
@@ -93,15 +106,21 @@
   font-family: var(--font-body);
   font-size: var(--fs-small);
   font-weight: var(--fw-medium);
+  cursor: pointer;
   transition: background 0.2s ease;
 }
 
-.mfPreview:hover .mfHint,
-.mfPreview:focus-visible .mfHint {
+.mfHint:hover,
+.mfHint:focus-visible {
   border-color: #ffcf72;
 }
 
-.mfPreview:focus-visible {
+.mfHint:focus-visible {
   outline: 2px solid #ffcf72;
   outline-offset: -2px;
+}
+
+.mfBack {
+  bottom: auto;
+  top: 10px;
 }

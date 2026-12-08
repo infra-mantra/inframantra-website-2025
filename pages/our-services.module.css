@@ -52,7 +52,7 @@
 
 .srvInfoTitle {
   font-family: var(--font-body);
-  font-size: clamp(18px, 1.25vw, 20px);
+  font-size: clamp(20px, 1.6vw, 24px);
   font-weight: 500;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
@@ -64,21 +64,11 @@
   width: fit-content;
 }
 
-.srvInfoTitle::after {
-  content: "";
-  display: block;
-  width: 60px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--color-gold);
-  margin-top: 8px;
-}
-
 .srvInfoText {
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   position: relative;
   text-align: left;
@@ -103,15 +93,15 @@
   border-radius: 999px;
   padding: 5px 12px;
   font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.8125rem;
+  font-weight: var(--fw-light, 300);
   color: var(--theme-body, #555047);
   white-space: nowrap;
 }
 
 .srvBadgePill strong {
   color: var(--theme-ink, #1a1a1a);
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
 }
 
 .srvBadgeIcon {
@@ -128,6 +118,54 @@
   max-width: 1280px;
   margin: 0 auto 1.5rem;
   box-sizing: border-box;
+}
+
+.srvAssistance {
+  padding-block: clamp(14px, 3vw, 28px);
+}
+
+.srvAssistanceHeader {
+  margin: 0 auto 20px;
+  max-width: 680px;
+  text-align: center;
+}
+
+.srvAssistanceHeader h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 8px;
+  color: var(--theme-accent-text, #895b10);
+  font-family: var(--font-body);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+}
+
+.srvAssistanceHeader h2 svg {
+  flex: 0 0 auto;
+  width: 1.35em;
+  height: 1.35em;
+  padding: 0.25em;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.srvAssistanceHeader p {
+  margin: 0;
+  color: var(--color-body);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
+}
+
+.srvAssistanceList {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .srvItem {
@@ -162,6 +200,63 @@
 
   .srvItemReverse {
     flex-direction: row-reverse;
+  }
+}
+
+.srvItem.srvAssistanceStep {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+
+.srvAssistanceStep .srvItemMedia {
+  grid-column: 1 / -1;
+  max-width: none;
+  border-bottom: 3px solid var(--theme-accent, #dcaa4c);
+}
+
+.srvStepNumber {
+  color: var(--theme-muted, #817970);
+  font-size: clamp(18px, 2.1vw, 28px);
+  font-weight: var(--fw-light);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .srvItem.srvAssistanceStep {
+    grid-template-columns: minmax(220px, 320px) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(18px, 2.5vw, 34px);
+  }
+
+  .srvAssistanceStep .srvItemMedia {
+    grid-column: auto;
+  }
+
+  .srvAssistanceList > li:nth-child(even) .srvAssistanceStep {
+    grid-template-columns: auto minmax(0, 1fr) minmax(220px, 320px);
+  }
+
+  .srvAssistanceList > li:nth-child(even) .srvAssistanceStep > * {
+    grid-row: 1;
+  }
+
+  .srvAssistanceList > li:nth-child(even) .srvItemMedia {
+    grid-column: 3;
+  }
+
+  .srvAssistanceList > li:nth-child(even) .srvStepNumber {
+    grid-column: 1;
+  }
+
+  .srvAssistanceList > li:nth-child(even) .srvItemContent {
+    grid-column: 2;
+  }
+
+  .srvStepNumber {
+    align-self: start;
   }
 }
 
@@ -211,7 +306,7 @@
   border-radius: 6px;
   font-family: var(--font-body);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
   color: var(--theme-accent-text, #79531b);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -231,15 +326,15 @@
   margin: 0 0 10px;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
 }
 
 .srvFeatureList {
   list-style: none;
   padding: 0;
-  margin: 0 0 14px;
+  margin: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -251,8 +346,9 @@
   align-items: center;
   gap: 8px;
   font-family: var(--font-body);
-  font-size: 0.84rem;
-  font-weight: var(--fw-medium);
+  font-size: 0.875rem;
+  font-weight: var(--fw-light, 300);
+  line-height: 1.45;
   color: var(--theme-body, #3b362e);
 }
 
@@ -266,7 +362,7 @@
   background: rgba(212, 166, 74, 0.18);
   color: var(--color-gold-dark);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
   flex-shrink: 0;
 }
 
@@ -280,7 +376,7 @@
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: var(--fs-button);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   text-decoration: none;
   transition: all 0.2s ease;
@@ -334,7 +430,7 @@
   color: var(--color-gold);
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
-  font-weight: var(--fw-bold);
+  font-weight: var(--fw-light, 300);
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
   margin-bottom: 10px;
@@ -352,8 +448,8 @@
 .srvCtaText {
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: rgba(255, 255, 255, 0.85);
   margin: 0 0 16px;
 }
@@ -368,7 +464,7 @@
   border-radius: 10px;
   font-family: var(--font-body);
   font-size: var(--fs-button);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   text-decoration: none;
   box-shadow: 0 4px 16px rgba(212, 166, 74, 0.35);
   transition: all 0.25s ease;
@@ -420,7 +516,7 @@
 
   .srvItemDesc {
     font-size: var(--fs-body);
-    line-height: var(--lh-body);
+    line-height: 1.6;
   }
 
   .srvFeatureItem {

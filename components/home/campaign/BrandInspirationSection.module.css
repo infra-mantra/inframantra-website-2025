@@ -740,6 +740,12 @@
   box-sizing: border-box;
 }
 
+.card2Overlay .playPulse {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+
 .playBadge {
   align-self: flex-start;
   display: inline-flex;
@@ -781,32 +787,6 @@
   height: 100%;
   border: none;
   display: block;
-}
-
-.closeVideoBtn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 30;
-  background: rgba(15, 23, 42, 0.92);
-  color: #f8fafc;
-  border: 1px solid rgba(220, 170, 76, 0.55);
-  border-radius: 999px;
-  padding: 4px 12px;
-  font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(8px);
-  transition: all 0.2s ease;
-}
-
-.closeVideoBtn:hover {
-  background: #0f172a;
-  border-color: var(--theme-accent, #e7b554);
-  color: #ffffff;
-  transform: scale(1.05);
 }
 
 /* Header Close Button: positioned outside the iframe for guaranteed visibility */
@@ -1279,18 +1259,43 @@
   color: #5c6470;
   font-size: 12px;
 }
-.videoNavigation button {
+.videoStage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  --video-arrow-size: clamp(27px, 3vw, 34px);
+}
+
+.videoStage:has(.videoArrows) {
+  padding-inline: calc(var(--video-arrow-size) + 5px);
+}
+
+.videoArrows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.videoArrows button {
+  display: grid;
+  place-items: center;
+  width: var(--video-arrow-size);
+  height: var(--video-arrow-size);
+  padding: 0;
   border: 1px solid #e2d5bb;
   border-radius: 999px;
-  padding: 5px 12px;
   background: var(--theme-surface, #fff);
-  color: #172033;
-  font: inherit;
-  font-weight: 600;
+  color: var(--theme-ink, #172033);
+  font: 600 22px/1 var(--font-body, sans-serif);
   cursor: pointer;
+  pointer-events: auto;
 }
-.videoNavigation button:hover { background: #f8f2e6; border-color: #c49332; }
-.videoNavigation button:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
+.videoArrows button:hover { border-color: #c49332; }
+.videoArrows button:focus-visible { outline: 3px solid #b78320; outline-offset: 2px; }
 
 /* Align the two embedded video panels with a subtle vertical separator. */
 @media (min-width: 1121px) {
@@ -1418,19 +1423,6 @@
     height: 176px !important;
     aspect-ratio: auto;
   }
-  .campaignGridStacked .videoNavigation {
-    position: absolute;
-    z-index: 30;
-    right: 8px;
-    bottom: 18px;
-    gap: 6px;
-    margin: 0;
-    padding: 3px 5px;
-    border-radius: 999px;
-    background: rgba(11, 17, 30, 0.9);
-    color: #fff;
-  }
-  .campaignGridStacked .videoNavigation button { padding: 3px 8px; font-size: 11px; }
 }
 
 
@@ -1450,64 +1442,33 @@
     overflow-y: auto;
     background: var(--theme-surface, #fff);
   }
-  .campaignGridStacked .videoNavigation { right: 8px; bottom: 8px; }
 }
 
 @media (max-width: 1120px) {
-  .campaignGridStacked .card1VideoLayoutPlaying .card1SideStack { display: none !important; }
-  .card1MainFrame .videoNavigation {
-    position: absolute;
-    z-index: 30;
-    right: 8px;
-    bottom: 8px;
-    margin: 0;
-    padding: 3px 5px;
-    border-radius: 999px;
-    background: rgba(11, 17, 30, 0.9);
-    color: #fff;
+  .campaignGridStacked .card1VideoLayoutPlaying {
+    height: auto !important;
+    aspect-ratio: auto;
+  }
+
+  .campaignGridStacked .card1VideoLayoutPlaying .card1MainFrame {
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+  }
+
+  .campaignGridStacked .card1VideoLayoutPlaying .card1SideStack {
+    flex-direction: row;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+  }
+
+  .campaignGridStacked .card1VideoLayoutPlaying .videoTab {
+    flex: 0 0 200px;
+    scroll-snap-align: start;
   }
 }
 
-
-/* Player navigation sits at the sides without covering YouTube controls. */
-.campaignGridStacked .card1MainFrame .videoNavigation {
-  position: absolute;
-  inset: 0;
-  z-index: 30;
-  display: block;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  pointer-events: none;
-}
-.campaignGridStacked .card1MainFrame .videoNavigation button {
-  position: absolute;
-  top: 50%;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 50%;
-  background: rgba(11, 17, 30, 0.78);
-  color: #fff;
-  font-size: 22px;
-  line-height: 1;
-  transform: translateY(-50%);
-  pointer-events: auto;
-}
-.campaignGridStacked .card1MainFrame .videoNavigation button:first-child { left: 6px; }
-.campaignGridStacked .card1MainFrame .videoNavigation button:last-child { right: 6px; }
-.campaignGridStacked .card1MainFrame .videoNavigation button:hover { background: #c49332; color: var(--theme-ink, #111); }
-.campaignGridStacked .card1MainFrame .videoNavigation span {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  transform: translateX(-50%);
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(11, 17, 30, 0.8);
-  color: #fff;
-}
 
 /* Mask the decorative gold strip baked into the ambassador artwork. */
 .campaignGridStacked .cardMedia:not(.cardMediaPlaying) picture::after {

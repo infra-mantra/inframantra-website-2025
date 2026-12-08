@@ -124,11 +124,11 @@ const AboutUsPageHeader = () => {
               <ul className={styles.storyFeatureList}>
                 <li className={styles.storyFeatureItem}>
                   <span className={styles.storyFeatureCheck}>✔</span>
-                  <span>Co-founded by proven leaders in proptech innovation, sales, and operations</span>
+                  <span>Co-founded by proven leaders in proptech innovation, sales, and operations.</span>
                 </li>
                 <li className={styles.storyFeatureItem}>
                   <span className={styles.storyFeatureCheck}>✔</span>
-                  <span>14+ years financial and wealth management acumen across tier-1 banking institutions</span>
+                  <span>14+ years financial and wealth management acumen across tier-1 banking institutions.</span>
                 </li>
               </ul>
 

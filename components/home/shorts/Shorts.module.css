@@ -48,13 +48,10 @@
 }
 
 .shrtChip {
-  /* Size is shared with .cityTab in premium-picks/PremiumPicks.module.css. The two
-     pill rows sit a few hundred pixels apart on the same page, so they are kept
-     identical deliberately — change one and change the other. */
   gap: 6px;
   border: 1px solid #e8e1d3;
   background: var(--color-surface);
-  border-radius: 999px;
+  border-radius: 10px;
   font-family: var(--font-body);
   padding: 8px 15px;
   font-size: 13px;

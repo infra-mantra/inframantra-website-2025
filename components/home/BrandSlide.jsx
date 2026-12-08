@@ -216,7 +216,7 @@ const Heart = () => (
   </svg>
 );
 
-// [G 4.3 ★★★★☆ 109 reviews | ♥ 3,500+ happy customers]
+// Live Google rating and company customer count.
 // The rating part appears only once the API has answered with real numbers.
 function Badge({ customers }) {
   const g = useGoogleRating();
@@ -246,19 +246,19 @@ function Badge({ customers }) {
 const cityOf = (label) => ({ slug: label.toLowerCase() });
 
 /*
-  "Gurgaon" swaps with the other cities we sell in, every 2.4s: the new word
+  "Gurgaon" swaps with the other cities we sell in: the new word
   slides up in a box as wide as the longest one, so nothing moves. Static
   "Gurgaon" before hydration and with reduced motion. Once a city is picked
   in the search bar (SearchOptions.jsx event), it stays on that city.
 */
 // The city in the headline, "typed": letters appear one by one, the word
-// holds, then is erased just before the next city (CITY_MS in useCity).
+// holds, then is erased just before the next city on the carousel clock.
 // Hidden copies of every city keep the box as wide as the longest one, so the
 // headline never moves. Before hydration (and when a city is picked) the full
 // word shows with no typing.
 const TYPE_MS = 90; // per letter while typing
 const ERASE_MS = 45; // per letter while erasing
-const CITY_MS = 2800; // keep in step with the interval in useCity
+export const BRAND_CITY_MS = 2800;
 
 function RotatingWord({ words, word, typing }) {
   const [shown, setShown] = useState(word);
@@ -272,7 +272,7 @@ function RotatingWord({ words, word, typing }) {
     const later = (ms, text) => timers.push(setTimeout(() => setShown(text), ms));
     setShown("");
     for (let i = 1; i <= word.length; i++) later(i * TYPE_MS, word.slice(0, i)); // type
-    const eraseAt = CITY_MS - word.length * ERASE_MS - 120;
+    const eraseAt = BRAND_CITY_MS - word.length * ERASE_MS - 120;
     for (let i = word.length - 1; i >= 0; i--) {
       later(eraseAt + (word.length - i) * ERASE_MS, word.slice(0, i)); // erase
     }
@@ -299,12 +299,10 @@ function RotatingWord({ words, word, typing }) {
 
 // The city shown in the headline (rotating, or the one picked in the search
 // bar) and its real number of projects (undefined until known).
-function useCity(words) {
+function useCity(words, cycle) {
   const hydrated = useHydrated();
   const loaded = useAfterLoad();
-  const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
-  const [paused, setPaused] = useState(false); // while the pointer is on the headline
 
   useEffect(() => {
     const onCity = (e) => setPicked(words.includes(e.detail) ? e.detail : null);
@@ -312,20 +310,17 @@ function useCity(words) {
     return () => window.removeEventListener("inframantra:city", onCity);
   }, [words]);
 
-  useEffect(() => {
-    if (!hydrated || picked || paused) return undefined; // reduced motion: instant swaps (CSS)
-    const timer = setInterval(() => setIndex((i) => (i + 1) % words.length), CITY_MS);
-    return () => clearInterval(timer);
-  }, [hydrated, picked, paused, words.length]);
-
-  const word = picked || words[index];
+  const word = picked || words[cycle.index];
   const counts = useCounts(
     null,
     words.map((w) => ({ id: w, params: {}, city: cityOf(w) })),
     loaded
   );
-  const hover = { onPointerEnter: () => setPaused(true), onPointerLeave: () => setPaused(false) };
-  const typing = hydrated && !picked && !paused; // typewriter only while cycling
+  const hover = {
+    onPointerEnter: () => cycle.onHover?.(true),
+    onPointerLeave: () => cycle.onHover?.(false),
+  };
+  const typing = hydrated && !picked && cycle.running;
   return { word, hydrated, typing, count: counts[word], hover };
 }
 
@@ -366,8 +361,8 @@ function RotatingLine({ lines, city, run }) {
 
 // Desktop: badge, headline, live count, rotating line, partners on the left.
 // Phones/tablets: badge, headline and the partners loop in the band above the photo.
-export function BrandCopy({ p }) {
-  const city = useCity(p.places);
+export function BrandCopy({ p, cycle = { index: 0, running: false } }) {
+  const city = useCity(p.places, cycle);
   const logos = (hidden) =>
     p.partners.map((d) => (
       <li key={hidden ? `${d.k}-copy` : d.k} aria-hidden={hidden || undefined}>

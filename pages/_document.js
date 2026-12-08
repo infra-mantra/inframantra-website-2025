@@ -1,8 +1,12 @@
 import Document, { Html, Head, Main, NextScript } from "next/document";
 import { AVAILABLE_THEMES, THEME_STORAGE_KEY } from "../utils/websiteThemes";
+import {
+  CONCERT_BANNER_DESKTOP_SIZES,
+  CONCERT_BANNER_DESKTOP_SRCSET,
+  CONCERT_BANNER_MOBILE_SRCSET,
+} from "../components/home/heroProjects";
 
 const themeValues = JSON.stringify(AVAILABLE_THEMES.map(({ value }) => value));
-import { PHOTO_VERSION } from "../components/home/heroProjects";
 
 /**
  * Custom document, added for one reason: to preload the home page hero as real
@@ -40,28 +44,12 @@ class MyDocument extends Document {
             }}
           />
           {isHomePage && (
-            // Slide 1's photo (BrandSlide.jsx): 6:5 "m" files up to 1180px, 3:1 "d" above.
             <>
-              <link
-                rel="preload"
-                as="image"
-                type="image/avif"
-                imageSrcSet={`/banner/hero/brand-m780.avif${PHOTO_VERSION} 780w, /banner/hero/brand-m1170.avif${PHOTO_VERSION} 1170w`}
-                imageSizes="100vw"
-                media="(max-width: 1180px)"
-                fetchpriority="high"
-              />
-              <link
-                rel="preload"
-                as="image"
-                type="image/avif"
-                imageSrcSet={[1440, 1920, 2560]
-                  .map((w) => `/banner/hero/brand-d${w}.avif${PHOTO_VERSION} ${w}w`)
-                  .join(", ")}
-                imageSizes="100vw"
-                media="(min-width: 1181px)"
-                fetchpriority="high"
-              />
+              <link rel="preload" as="image" type="image/avif" media="(max-width: 768px)"
+                imageSrcSet={CONCERT_BANNER_MOBILE_SRCSET} imageSizes="100vw" fetchpriority="high" />
+              <link rel="preload" as="image" type="image/avif" media="(width > 768px)"
+                imageSrcSet={CONCERT_BANNER_DESKTOP_SRCSET} imageSizes={CONCERT_BANNER_DESKTOP_SIZES}
+                fetchpriority="high" />
             </>
           )}
         </Head>

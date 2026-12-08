@@ -13,25 +13,26 @@ const TopAmenities = ({ propertyData }) => {
   const [itemsPerRow, setItemsPerRow] = useState(4);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const amenities = [...propertyData?.amenities, ...propertyData.exclusiveAmenities] || [];
+  const amenities = [
+    ...(propertyData?.amenities || []),
+    ...(propertyData?.exclusiveAmenities || []),
+  ];
+  const hasAmenities = amenities.length > 0;
 
   useEffect(() => {
-    if (!gridRef.current) return;
-
     const grid = gridRef.current;
-    const item = grid.querySelector(".amenity-item");
-    if (!item) return;
+    if (!grid) return;
 
     const calculate = () => {
-      const gridWidth = grid.offsetWidth;
-      const itemWidth = item.offsetWidth;
-      setItemsPerRow(Math.floor(gridWidth / itemWidth));
+      const columns = window.getComputedStyle(grid).gridTemplateColumns;
+      setItemsPerRow(columns === "none" ? 1 : columns.trim().split(/\s+/).length);
     };
 
     calculate();
-    window.addEventListener("resize", calculate);
-    return () => window.removeEventListener("resize", calculate);
-  }, [amenities]);
+    const observer = new ResizeObserver(calculate);
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, [hasAmenities]);
 
   const maxVisible = itemsPerRow * 2;
   const hasExtra = amenities.length > maxVisible;
@@ -40,7 +41,7 @@ const TopAmenities = ({ propertyData }) => {
 
   const remainingCount = amenities.length - (maxVisible - 1);
 
-  if (!amenities.length) return null;
+  if (!hasAmenities) return null;
 
   return (
     <div className={s["amenities-container"]}>

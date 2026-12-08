@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import styles from "./ReviewVideos.module.css";
+import { CUSTOMER_COUNT_LABEL } from "../../lib/siteConfig.js";
 
 const CUSTOMER_VIDEOS = [
   {
@@ -98,6 +99,18 @@ export default function ReviewVideos({ items, title = "Hear It From Homeowners" 
 
   return (
     <div className={styles.rvidCard}>
+      {isPlaying && (
+        <div className={styles.rvidPlayerToolbar}>
+          <button
+            type="button"
+            className={styles.rvidCloseHeaderBtn}
+            onClick={() => setIsPlaying(false)}
+            aria-label="Close video"
+          >
+            ✕ Close
+          </button>
+        </div>
+      )}
       {/* Main video and story list stay together in the same grid during playback. */}
       <div
         className={`${styles.rvidVideoLayout} ${
@@ -119,14 +132,6 @@ export default function ReviewVideos({ items, title = "Hear It From Homeowners" 
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />
-              <button
-                type="button"
-                className={styles.rvidFloatingClose}
-                onClick={() => setIsPlaying(false)}
-                aria-label="Close video"
-              >
-                ✕ Close
-              </button>
             </div>
           ) : (
             <button
@@ -170,13 +175,14 @@ export default function ReviewVideos({ items, title = "Hear It From Homeowners" 
                     isSelected ? styles.rvidSideTabActive : ""
                   }`}
                   onClick={() => handleSelectTab(item)}
+                  aria-pressed={isSelected}
                   title={`Play ${item.label}`}
                 >
                   <div className={styles.rvidThumbWrap}>
                     <img
                       className={styles.rvidThumbImg}
                       src={item.thumb || `https://i.ytimg.com/vi/${item.id}/maxresdefault.jpg`}
-                      alt={item.label}
+                      alt=""
                       width={52}
                       height={32}
                       loading="lazy"
@@ -205,7 +211,7 @@ export default function ReviewVideos({ items, title = "Hear It From Homeowners" 
       {/* Card Footer with Link to /testimonials Page */}
       <div className={styles.rvidCardFooter}>
         <p className={styles.rvidFooterText}>
-          Over 3,500+ happy families trust Inframantra with their dream home.
+          {CUSTOMER_COUNT_LABEL} happy families trust Inframantra with their dream home.
         </p>
         <Link href="/testimonials">
           <a className={styles.rvidTestimonialsBtn} title="Explore all verified testimonials">

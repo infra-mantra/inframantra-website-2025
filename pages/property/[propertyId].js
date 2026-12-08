@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/router";
 import dynamic from "next/dynamic";
 // Wrapper MUST server-render. It wraps every section of this page, so ssr:false
@@ -28,8 +29,33 @@ import PropertyBrandStory from "../../components/property-detail/PropertyBrandSt
 import Developer from "../../components/property-detail/Developer.jsx";
 import FaqSection from "../../components/property-detail/Faq.jsx";
 import CtaForHome from "../../components/shared/forms/SinglePropertyCta.jsx";
-// Only mounts after 50% scroll, so it is never part of the initial render.
-const PopUpForm = dynamic(() => import("../../components/shared/forms/CTANEW.jsx"), { ssr: false });
+const CustomBackdrop = dynamic(() => import("../../components/shared/Backdrop.jsx"));
+const PropertyPageFloatingContact = dynamic(
+  () => import("../../components/property-detail/PropertyPageFloatingContact.jsx")
+);
+
+const DEFAULT_PROPERTY_FAQS = [
+  {
+    question: "How can I check the latest price and availability?",
+    answer:
+      "Use the enquiry form on this page to ask an advisor for current availability and pricing for your preferred unit type.",
+  },
+  {
+    question: "Can I schedule a site visit?",
+    answer:
+      "Leave your contact details in the enquiry form. When an advisor gets in touch, share your preferred date and ask about visiting times and the meeting point.",
+  },
+  {
+    question: "Where can I get the brochure and floor plans?",
+    answer:
+      "Ask an advisor for the project brochure and the floor plans for the configurations you are considering.",
+  },
+  {
+    question: "How can I find out about payment plans and booking requirements?",
+    answer:
+      "Ask an advisor for the current payment schedule, booking amount, and documents required for the unit you are interested in.",
+  },
+];
 
 const PropertyDetail = ({ allData }) => {
   const router = useRouter();
@@ -43,13 +69,22 @@ const PropertyDetail = ({ allData }) => {
   const [locoScroll, setLocoScroll] = useState(null);
   const [propertyData, setPropertyData] = useState(allData.propertyData.data);
   const [popForm, setPopForm] = useState(false);
+  const propertyFaqs = Array.isArray(propertyData.faqs)
+    ? propertyData.faqs.filter(
+        (item) =>
+          typeof item?.question === "string" &&
+          item.question.trim() &&
+          typeof item.answer === "string" &&
+          item.answer.trim()
+      )
+    : [];
+  const faqs = propertyFaqs.length ? propertyFaqs : DEFAULT_PROPERTY_FAQS;
 
   // =========================
   // CLOSE HANDLER
   // =========================
-  const onClickOff = (val) => {
-    setPopForm(val);
-  };
+  const closeEnquiry = () => setPopForm(false);
+  const openEnquiry = () => setPopForm(true);
 
   // =========================
   // 60% SCROLL POPUP (REFRESH SAFE FINAL FIX)
@@ -183,7 +218,7 @@ const PropertyDetail = ({ allData }) => {
       keyword={propertyData.metaKeywords}
       image={schemaInfo.image}
       schema={schemaInfo}
-      faq={propertyData.faqs}
+      faq={faqs}
       preloadImage={schemaInfo.image}
     >
       <div className="propertyPageWrapper" ref={setWrapperEl}>
@@ -197,7 +232,7 @@ const PropertyDetail = ({ allData }) => {
             #Highlights sections, and a second #Highlights here made the tab bar
             scroll to (and highlight) the wrong place. */}
         <div className="property-header-block">
-          <PropertyHeader propertyData={propertyData} name={schemaInfo.name} />
+          <PropertyHeader propertyData={propertyData} name={schemaInfo.name} onEnquire={openEnquiry} />
         </div>
 
         <PropertySectionNavbar locoScroll={locoScroll} />
@@ -222,7 +257,7 @@ const PropertyDetail = ({ allData }) => {
             </section>
 
             <section id="FAQ's">
-              <FaqSection propertyData={propertyData} name={schemaInfo.name} />
+              <FaqSection faqs={faqs} name={schemaInfo.name} onEnquire={openEnquiry} />
             </section>
           </div>
 
@@ -239,19 +274,24 @@ const PropertyDetail = ({ allData }) => {
               <section id="About Developer" className="property-sidebar-developer">
                 <Developer propertyData={propertyData} />
               </section>
-              <div className="property-sidebar-form"><CtaForHome name={schemaInfo.name} id="propertyIndividualRightForm" /></div>
+              <div className="property-sidebar-form">
+                <CtaForHome name={schemaInfo.name} id="propertyIndividualRightForm" showEnquiryArtwork />
+              </div>
               <div className="property-sidebar-related"><PropertyAdvisorPanel property={propertyData} properties={related.properties} city={schemaInfo.city} /></div>
             </div>
           </div>
         </div>
 
-        <PopUpForm
-          popUpenable={popForm}
-          onClickOff={onClickOff}
-          text="To Connect With Our Property Advisor"
-          name={schemaInfo.name}
-          id="propertyIndividualPopUp"
-        />
+        {popForm && typeof document !== "undefined" &&
+          createPortal(
+            <CustomBackdrop open onClose={closeEnquiry}>
+              <PropertyPageFloatingContact
+                name={schemaInfo.name}
+                onClose={closeEnquiry}
+              />
+            </CustomBackdrop>,
+            document.body
+          )}
       </div>
     </Wrapper>
   );

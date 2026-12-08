@@ -18,8 +18,9 @@ import style from "./CtaForHome.module.css";
 import Ajax1 from "../../lib/ajax1.js";
 import { useRouter } from "next/router";
 import { FaWhatsapp } from "react-icons/fa";
+import PropertyEnquiryArtwork from "../../property-detail/PropertyEnquiryArtwork.jsx";
 
-function App({ name, id = "defaultId", countryCode = "in" }) {
+function App({ name, id = "defaultId", countryCode = "in", showEnquiryArtwork = false }) {
   const [isDesktop, setIsDesktop] = useState(true);
 
   const [isMobile, setIsMobile] = useState(true);
@@ -126,20 +127,14 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
   };
 
   return (
-    <div className={style.homeApp}>
+    <div className={showEnquiryArtwork ? `${style.homeApp} ${style.propertySidebarCta}` : style.homeApp}>
       <div className={`${style.homeCtaMainWrapper} ${style.pt}`}>
         <div className={style.homeCtaInnerWrapper} style={{ width: "100%" }}>
           <form onSubmit={handleSubmit} id={id}>
+            {showEnquiryArtwork && <PropertyEnquiryArtwork inline compact />}
             {/* HEADING */}
             <div className={ctaStyle.headingForm}>
-              <p
-                style={{
-                  marginTop: "0px",
-                }}
-                className={style.homePopUpHead}
-              >
-                Please share your contact details
-              </p>
+              <p className={style.homePopUpHead}>Please share your contact details</p>
 
               <p className={style.homePopUpHead2}>To Unlock Exclusive Deals</p>
             </div>
@@ -201,9 +196,9 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
               style={{
                 display: "flex",
                 alignItems: "flex-start",
-                gap: "10px",
-                marginBottom: "15px",
-                marginTop: "10px",
+                gap: showEnquiryArtwork ? "7px" : "10px",
+                marginBottom: showEnquiryArtwork ? "10px" : "15px",
+                marginTop: showEnquiryArtwork ? "5px" : "10px",
               }}
             >
               <input
@@ -223,8 +218,8 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
               <label
                 htmlFor="whatsappConsent"
                 style={{
-                  fontSize: "13px",
-                  lineHeight: "1.5",
+                  fontSize: showEnquiryArtwork ? "11px" : "13px",
+                  lineHeight: showEnquiryArtwork ? "1.45" : "1.5",
                   color: "#444",
                   cursor: "pointer",
                 }}
@@ -233,7 +228,7 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
                   style={{
                     color: "green",
                     marginRight: "6px",
-                    fontSize: "16px",
+                    fontSize: showEnquiryArtwork ? "12px" : "16px",
                     verticalAlign: "middle",
                   }}
                 />
@@ -261,7 +256,7 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
             <p
               className={style.homePropertyPageHeaderContactUsDisclaimer}
               style={{
-                padding: "10px",
+                padding: showEnquiryArtwork ? "6px 0 0" : "10px",
               }}
             >
               *By submitting, I accept Inframantra{" "}
@@ -289,24 +284,24 @@ function App({ name, id = "defaultId", countryCode = "in" }) {
             </p>
           </form>
 
-          {/* FOOTER */}
-          <div className={style.homePagePropertyPageHeaderContactIconContainer2}>
-            <hr width="100%" color="#DCAA4C" size="1" />
+          {!showEnquiryArtwork && (
+            <div className={style.homePagePropertyPageHeaderContactIconContainer2}>
+              <hr width="100%" color="#DCAA4C" size="1" />
 
-            <div className={style.homeCtaCallRow}>
-              <div className={style.homeCtaText}>
-                <p className={style.hometextForm}>Give us a call and book your visit now!</p>
+              <div className={style.homeCtaCallRow}>
+                <div className={style.homeCtaText}>
+                  <p className={style.hometextForm}>Give us a call and book your visit now!</p>
+                </div>
+                <img
+                  src="https://inframantra.com/guruCollection/guru_call.png"
+                  alt="Guru Randhawa, Inframantra brand ambassador"
+                  className="callImage"
+                  width="146"
+                  height="115"
+                />
               </div>
-
-              <img
-                src="https://inframantra.com/guruCollection/guru_call.png"
-                alt="Guru Randhawa, Inframantra brand ambassador"
-                className="callImage"
-                width="146"
-                height="115"
-              />
             </div>
-          </div>
+          )}
         </div>
       </div>
     </div>

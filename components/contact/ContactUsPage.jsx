@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { CUSTOMER_COUNT_LABEL, DEVELOPER_PARTNER_COUNT_LABEL } from "../lib/siteConfig.js";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import PhoneInput from "react-phone-input-2";
@@ -16,59 +17,46 @@ const MobileBannerImage = "/banner/banner-750x436.webp";
 
 // Proven Track Record Metrics
 const STATS_DATA = [
-  { value: "3,500+", label: "Happy Homeowners", desc: "Settled in verified luxury homes" },
-  { value: "50+", label: "Developer Partners", desc: "Direct tier-1 builder inventory" },
-  { value: "₹1,500+ Cr", label: "Transaction Value", desc: "Transparent property advisory" },
+  { value: CUSTOMER_COUNT_LABEL, label: "Happy Homeowners", desc: "Settled in verified luxury homes" },
+  { value: DEVELOPER_PARTNER_COUNT_LABEL, label: "Developer Partners", desc: "Direct tier-1 builder inventory" },
+  { value: "₹5,000+ Cr", label: "Transaction Value", desc: "Transparent property advisory" },
   { value: "9+ Years", label: "Market Leadership", desc: "Fiduciary proptech expertise" },
 ];
 
 // Why Choose Us Pillars (Service Card Architecture)
 const WHY_CHOOSE_US_DATA = [
   {
-    id: "unbiased-advisory",
-    tag: "01 • Transparent Advisory",
-    title: "Zero Brokerage & Fiduciary Guidance",
-    desc: "We work exclusively in your best interest. Enjoy direct developer pricing, preferential payment schedules, and 100% free consultation on all fresh residential bookings.",
-    features: [
-      "Zero brokerage fees on direct builder transactions with no hidden charges",
-      "Fiduciary advice focused strictly on your lifestyle, budget, and capital safety",
-    ],
+    id: "expert-guidance",
+    title: "Expert Guidance, Every Step",
+    desc: "Get personalised advice to find a property that matches your needs, preferences and budget.",
     img: "/services/ai-consultancy-640.webp",
-    alt: "Inframantra Zero Brokerage Property Advisory",
+    alt: "Inframantra property consultancy",
   },
   {
-    id: "rera-verified",
-    tag: "02 • Due Diligence & Safety",
-    title: "100% RERA Registered & Legal Verification",
-    desc: "Peace of mind is non-negotiable. Every residential and commercial project in our curated portfolio undergoes legal title checks, land due diligence, and statutory clearance audits.",
-    features: [
-      "Stringent legal review of builder approvals, master plans, and escrow compliance",
-      "Pre-screened inventory ensuring zero risk of disputed or delayed projects",
-    ],
-    img: "/services/documentation-paperwork-640.webp",
-    alt: "Inframantra RERA Verified Property Portfolio",
-  },
-  {
-    id: "dedicated-advisor",
-    tag: "03 • Personalized Guidance",
-    title: "Dedicated Senior Property Advisor",
-    desc: "From your first inquiry to final registry, you work with a senior relationship manager who understands micro-market dynamics, infrastructure trends, and family needs.",
-    features: [
-      "Personalized property shortlisting tailored to lifestyle and investment criteria",
-      "Transparent micro-market intelligence on connectivity, appreciation, and rental yields",
-    ],
+    id: "developer-access",
+    title: `Access to ${DEVELOPER_PARTNER_COUNT_LABEL} Developers`,
+    desc: "Explore a wide range of residential and commercial properties through our extensive developer network.",
     img: "/services/developer-coordination-640.webp",
-    alt: "Inframantra Dedicated Real Estate Consultant",
+    alt: "Inframantra developer coordination",
   },
   {
-    id: "smooth-handover",
-    tag: "04 • Move-in Assistance",
-    title: "From First Tour to Celebratory Handover",
-    desc: "We stand by you throughout your homeownership journey, managing loan sanctions, documentation, pre-delivery snagging, and celebratory move-in ceremony.",
-    features: [
-      "Fast-track doorstep mortgage approvals with premier banking partners",
-      "Rigorous pre-delivery inspection ensuring builder delivery matches contract commitments",
-    ],
+    id: "zero-brokerage",
+    title: "Zero Brokerage, 100% Trust",
+    desc: "Make your property journey more rewarding with zero brokerage, transparent dealings and a customer-first approach.",
+    img: "/services/ai-site-visit-640.webp",
+    alt: "Inframantra guided property visit",
+  },
+  {
+    id: "transparency",
+    title: "Transparency at Every Step",
+    desc: "Enjoy honest advice, clear communication and complete clarity throughout your property journey.",
+    img: "/services/documentation-paperwork-640.webp",
+    alt: "Inframantra documentation assistance",
+  },
+  {
+    id: "post-sales-support",
+    title: "Support Beyond the Purchase",
+    desc: "From your first enquiry to post-sales assistance, we're here to make your experience seamless.",
     img: "/services/key-handover-640.webp",
     alt: "Inframantra Key Handover and Move-in Experience",
   },
@@ -223,52 +211,29 @@ export default function ContactUsPage() {
       {/* ================= 2. CONSULTATION FORM & BRAND AMBASSADOR ================= */}
       <section className={styles.formSectionContainer} aria-label="Contact Consultation Form">
         {/* Guru Randhawa Brand Ambassador Side */}
-        <div className={styles.guruMediaWrapper}>
+        <figure className={styles.guruMediaWrapper}>
           <picture className={styles.guruPicture}>
-            <source
-              type="image/avif"
-              media="(max-width: 430px)"
-              srcSet="/guruCollection/guru-solo-landscape-640.avif"
-            />
-            <source
-              type="image/avif"
-              srcSet="/guruCollection/guru-solo-landscape-640.avif 640w, /guruCollection/guru-solo-landscape-960.avif 960w, /guruCollection/guru-solo-landscape-1264.avif 1264w"
-              sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1100px) 45vw, 490px"
-            />
-            <source
-              type="image/webp"
-              srcSet="/guruCollection/guru-solo-landscape.webp"
-            />
             <img
-              src="/guruCollection/guru-solo-landscape.jpg"
+              src="/guruCollection/guru-consultation-640.webp"
+              srcSet="/guruCollection/guru-consultation-640.webp 640w, /guruCollection/guru-consultation-1280.webp 1280w"
+              sizes="(max-width: 767px) calc(100vw - 24px), (max-width: 1100px) 45vw, 490px"
               alt="Guru Randhawa - Official Brand Ambassador InfraMantra"
               className={styles.guruImg}
-              width={1264}
-              height={848}
+              width={1280}
+              height={960}
               loading="eager"
               fetchpriority="high"
             />
           </picture>
 
-          {/* Floating Top Luxury Trust Chip */}
-          <div className={styles.guruFloatingTopBadge}>
-            <span className={styles.guruTopBadgeStar}>✦</span>
-            <span>Official Brand Ambassador</span>
-          </div>
-
-          {/* Glassmorphic Endorsement Card */}
-          <div className={styles.guruBadgeOverlay}>
-            <div className={styles.guruBadgeContent}>
-              <span className={styles.guruName}>Guru Randhawa</span>
-              <span className={styles.guruTag}>
-                <span className={styles.guruVerifiedDot} /> Official Brand Ambassador
-              </span>
-              <p className={styles.guruEndorsement}>
-                &ldquo;Guiding your journey to India&apos;s most prestigious residential &amp; investment addresses.&rdquo;
-              </p>
-            </div>
-          </div>
-        </div>
+          <figcaption className={styles.guruCaption}>
+            <span className={styles.guruName}>Guru Randhawa</span>
+            <span className={styles.guruTag}>Official Brand Ambassador</span>
+            <p className={styles.guruEndorsement}>
+              &ldquo;Guiding your journey to India&apos;s most prestigious residential &amp; investment addresses.&rdquo;
+            </p>
+          </figcaption>
+        </figure>
 
         {/* Clean Luxury Consultation Form Card */}
         <div id="consultation-form" className={styles.formCard}>
@@ -396,14 +361,9 @@ export default function ContactUsPage() {
       {/* ================= 5. WHY CHOOSE US SECTION (SERVICE CARD ARCHITECTURE) ================= */}
       <section className={styles.whySectionWrapper} aria-labelledby="why-heading">
         <div className={styles.sectionHeaderCommon}>
-          <span className={styles.sectionEyebrow}>Our Value Proposition • Client First</span>
           <h2 id="why-heading" className={styles.sectionMainHeading}>
             Why Choose InfraMantra?
           </h2>
-          <p className={styles.sectionSubDesc}>
-            We combine deep real estate intelligence, fiduciary advisory, and complete end-to-end
-            assistance to deliver a seamless property acquisition experience.
-          </p>
         </div>
 
         <div className={styles.whyCardList}>
@@ -426,20 +386,9 @@ export default function ContactUsPage() {
                   />
                 </div>
 
-                {/* Content Side with Tag, Title, Desc, Features & Action Button */}
                 <div className={styles.whyContent}>
-                  <span className={styles.whyTag}>{item.tag}</span>
                   <h3 className={styles.whyCardTitle}>{item.title}</h3>
                   <p className={styles.whyCardDesc}>{item.desc}</p>
-
-                  <ul className={styles.whyFeatureList}>
-                    {item.features.map((feat, fIdx) => (
-                      <li key={fIdx} className={styles.whyFeatureItem}>
-                        <span className={styles.whyFeatureCheck}>✔</span>
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
 
                   <button
                     type="button"
@@ -459,7 +408,7 @@ export default function ContactUsPage() {
       {/* ================= 6. TIER-1 DEVELOPER PARTNERS TRUST BANNER ================= */}
       <section className={styles.partnersSectionWrapper} aria-labelledby="partners-heading">
         <div className={styles.sectionHeaderCommon}>
-          <span className={styles.sectionEyebrow}>Direct Builder Network • 50+ Partners</span>
+          <span className={styles.sectionEyebrow}>Direct Builder Network • {DEVELOPER_PARTNER_COUNT_LABEL} Partners</span>
           <h2 id="partners-heading" className={styles.sectionMainHeading}>
             Trusted by India&apos;s Leading Developers
           </h2>

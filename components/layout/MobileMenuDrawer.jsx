@@ -55,7 +55,7 @@ const MobileMenuDrawer = ({ toggleDrawer, handleNavigation, isActive, shortlistC
     >
       <img
         className="navLogoOnSurface"
-        src="/logos/nav-black-compact.webp"
+        src="/logos/inframantra-original-dark.webp"
         alt="Inframantra Logo"
         width={150}
         height={30}

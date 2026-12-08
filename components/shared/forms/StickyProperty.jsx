@@ -10,6 +10,7 @@ import "react-phone-input-2/lib/style.css";
 
 import Ajax1 from "../../lib/ajax1.js";
 import { downloadBrochure } from "../../lib/downloadBrochurePdf.js";
+import PropertyEnquiryArtwork from "../../property-detail/PropertyEnquiryArtwork.jsx";
 
 import ctaStyle from "./Cta.module.css";
 import fld from "./formFields.module.css";
@@ -36,6 +37,7 @@ function StickyProperty({
   phone = "",
   id = "defaultId",
   countryCode = "in",
+  showEnquiryArtwork = false,
 }) {
   const router = useRouter();
 
@@ -167,27 +169,32 @@ function StickyProperty({
   return (
     <div className={ctaStyle.stickyPropertyForm}>
       {/* TOP */}
-      <div className={ctaStyle.imageContainer}>
-        <img src="/logos/pop-up-logo.png" alt="Inframantra-logo" />
+      {(!showEnquiryArtwork || onClickOff) && (
+        <div className={ctaStyle.imageContainer}>
+          {!showEnquiryArtwork && <img src="/logos/pop-up-logo.png" alt="Inframantra-logo" />}
 
-        {onClickOff && (
-          <button
-            type="button"
-            className={ctaStyle.crossBtn}
-            onClick={handleClose}
-            aria-label="Close"
-          >
-            <RxCross2 />
-          </button>
-        )}
-      </div>
+          {onClickOff && (
+            <button
+              type="button"
+              className={ctaStyle.crossBtn}
+              onClick={handleClose}
+              aria-label="Close"
+            >
+              <RxCross2 />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* HEADING */}
-      <div className={ctaStyle.headingForm}>
-        <p className={ctaStyle.popUpHead}>Please share your contact details</p>
-
-        <p className={ctaStyle.popUpHead2}>{text || "To Unlock Exclusive Deals"}</p>
-      </div>
+      {showEnquiryArtwork ? (
+        <PropertyEnquiryArtwork inline compact />
+      ) : (
+        <div className={ctaStyle.headingForm}>
+          <p className={ctaStyle.popUpHead}>Please share your contact details</p>
+          <p className={ctaStyle.popUpHead2}>{text || "To Unlock Exclusive Deals"}</p>
+        </div>
+      )}
 
       {/* FORM */}
       <form onSubmit={handleSubmit} id={id}>

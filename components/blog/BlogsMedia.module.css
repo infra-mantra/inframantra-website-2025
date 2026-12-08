@@ -13,7 +13,7 @@
 /* ---------- Section header ---------- */
 .bmHead {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   margin-bottom: clamp(20px, 2.5vw, 32px);
@@ -31,14 +31,21 @@
   color: var(--color-gold-dark);
 }
 .bmViewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   flex-shrink: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--theme-border, #e8e1d4);
+  border-radius: 10px;
   font-family: var(--font-body);
   font-size: var(--fs-button);
   font-weight: var(--fw-semibold);
-  color: var(--color-gold-dark);
+  color: var(--theme-accent-text, #895b10);
   text-decoration: none;
   white-space: nowrap;
 }
+.bmViewAll:hover { background: var(--theme-soft, #faf7f0); }
 .bmViewAll span,
 .bmRead span {
   display: inline-block;
@@ -55,7 +62,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
+  gap: clamp(12px, 1.6vw, 20px);
 }
 /* 8 posts are fetched; desktop shows one clean row of 4 */
 .bmItem:nth-child(n + 5) {
@@ -68,39 +75,30 @@
   height: 100%; /* equal heights in a row */
   background: var(--color-surface);
   border: 1px solid var(--theme-border, #efe9dd);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
-  box-shadow: 0 4px 16px rgba(26, 26, 26, 0.06);
   transition:
-    transform 0.25s ease,
     box-shadow 0.25s ease,
     border-color 0.25s ease;
 }
 .bmCard:hover {
-  transform: translateY(-4px);
   border-color: var(--color-gold);
-  box-shadow: 0 14px 30px rgba(26, 26, 26, 0.12);
+  box-shadow: 0 5px 16px rgb(26 26 26 / 8%);
 }
-.bmCard:focus-visible {
+.bmCard:focus-visible,
+.bmViewAll:focus-visible {
   outline: 3px solid var(--color-gold-light);
   outline-offset: 2px;
 }
 
-/* 12:5 (2.4:1) image: close to the banners' own shape, so their baked-in text is not
-   clipped. The card's overflow:hidden rounds its top corners. */
 .bmImg {
   position: relative;
-  aspect-ratio: 12 / 5;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
-  background: #f4efe6;
-}
-.bmImg img {
-  transition: transform 0.5s ease;
-}
-.bmCard:hover .bmImg img {
-  transform: scale(1.05);
+  border-bottom: 1px solid var(--theme-border, #efe9dd);
+  background: var(--theme-soft, #f4efe6);
 }
 
 /* Small category chip on the image */
@@ -113,53 +111,44 @@
 
 .bmChip {
   padding: 2px 9px;
-  border-radius: 999px;
-  background: #fbf3e2;
-  color: #8a6410 !important;
+  border-radius: 6px;
+  background: var(--theme-soft, #fbf3e2);
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: var(--fw-semibold);
-  color: var(--color-ink);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--theme-accent-text, #8a6410);
 }
 
 .bmBody {
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 8px;
-  padding: 16px 18px 18px;
+  gap: 10px;
+  padding: 12px 14px;
 }
 .bmDate {
   font-family: var(--font-body);
-  font-size: var(--fs-small);
+  font-size: 11px;
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink-muted);
 }
 .bmCardTitle {
   margin: 0;
   font-family: var(--font-body);
-  font-size: var(--fs-card-title);
-  font-weight: var(--fw-semibold);
-  line-height: 1.35;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--color-ink);
-  /* 2-line clamp, with the space reserved so rows line up */
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.7em;
-  transition: color 0.2s ease;
-}
-.bmCard:hover .bmCardTitle {
-  color: var(--color-gold-dark);
+  overflow-wrap: anywhere;
 }
 .bmRead {
   margin-top: auto;
-  padding-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--theme-border, #efe9dd);
   font-family: var(--font-body);
-  font-size: var(--fs-button);
-  font-weight: var(--fw-semibold);
-  color: var(--color-gold-dark);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--theme-accent-text, #895b10);
 }
 .bmCard:hover .bmRead span {
   transform: translateX(4px);
@@ -211,15 +200,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .bmCard,
-  .bmImg img,
   .bmCardTitle,
   .bmRead span,
   .bmViewAll span {
     transition: none;
-  }
-  .bmCard:hover,
-  .bmCard:hover .bmImg img {
-    transform: none;
   }
 }
 

@@ -453,7 +453,7 @@
 /* ---------------- Responsive ---------------- */
 @media (max-width: 1024px) {
   .rwInner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
   }
 }
@@ -549,15 +549,52 @@
 .rwBadge:hover { transform: none; box-shadow: none; }
 
 @media (max-width: 768px) {
-  .rwWall { padding: 24px 16px; }
-  .rwInner { gap: 18px; }
+  .rwWall {
+    padding: var(--home-gallery-section-padding, 24px 16px);
+    padding-inline: 0;
+  }
+  .rwInner {
+    width: calc(100% - 32px);
+    margin-inline: auto;
+    gap: 18px;
+  }
   .rwEyebrow { margin-bottom: 8px; }
-  .rwHeading { margin-bottom: 8px; line-height: 1.2; }
-  .rwRatingRow { margin-bottom: 10px; }
-  .rwBadges { margin-bottom: 8px; }
+  .rwLeft { text-align: center; }
+  .rwHeading { margin: 0 auto 8px; line-height: 1.2; }
+  .rwRatingRow { justify-content: center; margin-bottom: 10px; }
+  .rwBadges { justify-content: center; margin-bottom: 8px; }
   .rwBadge { padding: 5px 9px; }
   .rwColumns { height: 390px; }
   .rwCard { margin-bottom: 8px; }
 }
 
 .rwHeading, .rwHeading span { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; }
+
+@media (max-width: 640px) {
+  .rwHeading,
+  .rwHeading span {
+    font-size: clamp(18px, 4.8vw, 24px);
+  }
+
+  .rwRatingRow {
+    flex-wrap: wrap;
+    column-gap: 10px;
+    row-gap: 4px;
+  }
+
+  .rwRatingText {
+    overflow-wrap: anywhere;
+  }
+
+  .rwBadges {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rwBadge {
+    justify-content: center;
+    min-width: 0;
+    padding-inline: 6px;
+    white-space: normal;
+  }
+}

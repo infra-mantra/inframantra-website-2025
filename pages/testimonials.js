@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import Wrapper from "../components/shared/Wrapper.jsx";
+import { CUSTOMER_COUNT_LABEL } from "../components/lib/siteConfig.js";
 import Ajax1 from "../components/lib/ajax1.js";
 import styles from "../components/home/testimonials/TestimonialsBanner.module.css";
 import TestimonialsBanner from "../components/home/testimonials/TestimonialsBaner.jsx";
@@ -130,7 +131,7 @@ const TestiMonials = () => {
   return (
     <Wrapper
       title="Client Testimonials & Homeowner Reviews | Inframantra"
-      description="3500+ Homebuyers Rely on Inframantra. Rated 4.3 on Google with 109+ verified reviews. Watch real customer video testimonials and honest homebuyer experiences."
+      description={`${CUSTOMER_COUNT_LABEL} Homebuyers Rely on Inframantra. Rated 4.3 on Google with 109+ verified reviews. Watch real customer video testimonials and honest homebuyer experiences.`}
     >
       <div className={styles.testimonialsPageWrapper}>
         <div className={styles.testimonialsWrapper}>

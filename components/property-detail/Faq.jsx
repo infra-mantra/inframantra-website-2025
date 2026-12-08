@@ -2,28 +2,26 @@ import React, { useState } from "react";
 import styles from "./Faq.module.css";
 import PopUpForm from "../shared/forms/CTANEW.jsx";
 
-function FaqSection({ propertyData, name }) {
+function FaqSection({ propertyData, faqs = propertyData?.faqs || [], name, onEnquire }) {
   const [activeIndex, setActiveIndex] = useState(null);
-
-  const faqData = propertyData.faqs || [];
 
   const [popForm, setPopForm] = useState(false);
   const toggleFAQ = (index) => {
     setActiveIndex(activeIndex === index ? null : index);
   };
   const onClickOff = (val) => setPopForm(val);
-  const handleform = () => setPopForm(true);
+  const handleform = onEnquire || (() => setPopForm(true));
 
   return (
     <section className={styles.faqSection}>
-      {faqData.length > 0 && (
+      {faqs.length > 0 && (
         <h2 className={styles.faqHeading}>
           Frequently Asked <span>Questions</span>
         </h2>
       )}
 
       <div className={styles.faqContainer}>
-        {faqData.map((item, index) => (
+        {faqs.map((item, index) => (
           <div
             key={index}
             className={`${styles.faqItem} ${activeIndex === index ? styles.active : ""}`}
@@ -41,7 +39,7 @@ function FaqSection({ propertyData, name }) {
         ))}
       </div>
 
-      {faqData.length > 0 && (
+      {faqs.length > 0 && (
         <div className={styles.faqCta}>
           <div className={styles.faqCtaLeft}>
             <div className={styles.faqCtaIcon}>💬</div>
@@ -56,13 +54,15 @@ function FaqSection({ propertyData, name }) {
           </button>
         </div>
       )}
-      <PopUpForm
-        popUpenable={popForm}
-        onClickOff={onClickOff}
-        text="OUR EXPERT TEAM IS HERE TO HELP YOU WITH YOUR QUERY."
-        id="propertyIndividualFaq"
-        name={name}
-      />
+      {!onEnquire && (
+        <PopUpForm
+          popUpenable={popForm}
+          onClickOff={onClickOff}
+          text="OUR EXPERT TEAM IS HERE TO HELP YOU WITH YOUR QUERY."
+          id="propertyIndividualFaq"
+          name={name}
+        />
+      )}
     </section>
   );
 }

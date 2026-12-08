@@ -17,15 +17,17 @@
 .compactHome :global(.shrtChips) { margin-bottom: 14px; }
 .compactHome :global(.blogsMediaSectionWrapper) { padding-block: clamp(22px, 2.5vw, 34px); }
 .compactHome :global(.bmHead) { margin-bottom: 20px; }
-.compactHome :global(.statisticalInsightsSectionGridContainer) { padding-block: 24px; }
 .compactHome :global(.igGallery) { padding-block: 24px 28px; }
-.compactHome :global(.igHeader) { margin-bottom: 16px; }
 .compactHome :global(.rwWall) { padding-block: 24px 28px; }
 .compactHome :global(.rwInner) { gap: 22px; }
 .compactHome :global(.ctaInner) { padding-block: clamp(28px, 3.5vw, 44px); }
 .compactHome :global(.ctaHeader) { margin-bottom: clamp(18px, 2vw, 28px); }
 
 @media (max-width: 768px) {
+  .compactHome {
+    --home-gallery-section-padding: 20px 16px;
+  }
+
   .compactHome :global(.premiumPicksContainer) { padding-top: 40px; padding-bottom: 2px; }
   .compactHome :global(.premiumHeaderRow) { margin-bottom: 14px; }
 
@@ -44,10 +46,6 @@
   .compactHome :global(.shrtRail .shrtRow) { padding-left: 0; }
   .compactHome :global(.blogsMediaSectionWrapper) { padding-block: 18px; }
   .compactHome :global(.bmHead) { margin-bottom: 14px; }
-  .compactHome :global(.statisticalInsightsSectionGridContainer) { padding-block: 18px; }
-  .compactHome :global(.igGallery) { padding-block: 20px; }
-  .compactHome :global(.igHeader) { margin-bottom: 14px; }
-  .compactHome :global(.rwWall) { padding-block: 18px 22px; }
   .compactHome :global(.rwInner) { gap: 14px; }
   .compactHome :global(.ctaInner) { padding-block: 24px; }
   .compactHome :global(.ctaHeader) { margin-bottom: 18px; }
@@ -156,17 +154,6 @@
 
 :global([data-theme="onyx"]) .compactHome :global(.serviceCardIconWrapper) {
   color: var(--color-gold-light);
-}
-
-:global([data-theme="onyx"]) .compactHome :global(.statisticalInsightsSectionWrapper) {
-  background: #15120e;
-  border-block: 1px solid var(--color-border);
-}
-
-:global([data-theme="onyx"]) .compactHome :global(.statisticalInsightsContainer .statIcon) {
-  background: #2b2114;
-  color: var(--color-gold-light);
-  border-color: var(--color-border);
 }
 
 @media (min-width: 1181px) {

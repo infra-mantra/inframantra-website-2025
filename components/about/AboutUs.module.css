@@ -718,3 +718,35 @@
 }
 
 .headingTitleAbout, .headingTitleStory, .headingTitleDektop, .headingTitlemobile { font-size: clamp(18px, 1.25vw, 20px); font-weight: 500; line-height: 1.25; }
+
+.aboutPage {
+  width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  font-weight: var(--fw-light, 300);
+}
+
+.aboutPage h3 {
+  font-size: var(--fs-h2);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.aboutPage :is(p, .storyText_about) {
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
+}
+
+.aboutPage :is(.storyText, .storyText_about, .storyCardDesc),
+.aboutPage :global(.coreItemDesc),
+.aboutPage :global(.achievementDescription),
+.aboutPage :global(.developerSlideSubtext) {
+  font-size: var(--fs-body);
+}
+
+.aboutPage :is(a, button, li),
+.aboutPage :is(.storyCardTag, .storyBadgeTag, .storyBadgeTitle, .highlightName),
+.aboutPage :global(.coreItemTag),
+.aboutPage :global(.achievementReraBadge) {
+  font-weight: var(--fw-light, 300);
+}

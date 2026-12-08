@@ -244,7 +244,7 @@ function Footer() {
       <div className={styles.footerFirstSectionContainer}>
         <div className={styles.footerFirstSectionCompanyDetailsWrapper}>
           <img
-            src="/logos/logo-white.webp"
+            src="/logos/inframantra-original-white.webp"
             alt="Inframantra"
             width={260}
             height={52}

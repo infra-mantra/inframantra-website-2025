@@ -81,7 +81,6 @@ export default function BottomCta({ name = "Form Submitted from Bottom Bar" }) {
           <CustomBackdrop open onClose={() => setEnquiryOpen(false)}>
             <PropertyPageFloatingContact
               name={leadName}
-              heroImage="/guruCollection/guru_call.png"
               onClose={() => setEnquiryOpen(false)}
             />
           </CustomBackdrop>,

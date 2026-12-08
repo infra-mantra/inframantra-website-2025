@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { FaStar } from "react-icons/fa";
+import { CUSTOMER_COUNT_LABEL } from "../../lib/siteConfig.js";
 import styles from "./ReviewsWall.module.css";
 import { currentReviews } from "./currentReviews.js";
 import ReviewVideos from "./ReviewVideos.jsx";
@@ -198,7 +199,7 @@ function ReviewsWall({ current = [], videos }) {
             Verified Homeowner Trust
           </span>
           <h2 className={styles.rwHeading}>
-            3500+ Homebuyers Rely on <span>Inframantra</span>
+            {CUSTOMER_COUNT_LABEL} Homebuyers Rely on <span>Inframantra</span>
           </h2>
           <div className={styles.rwRatingRow}>
             {ratingValue && <RatingStars value={ratingValue} />}

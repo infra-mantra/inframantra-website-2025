@@ -1,4 +1,5 @@
 export const redirects = [
+  { source: "/calculator/:path*", destination: "/calculators/:path*", permanent: true },
   { source: "/media", destination: "/blog", permanent: true },
   { source: "/developers", destination: "/developer", permanent: true },
   { source: "/home-loans", destination: "/", permanent: true },

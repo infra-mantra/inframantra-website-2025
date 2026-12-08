@@ -90,7 +90,7 @@
   border-radius: 12px;
   font-family: var(--font-body);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: #16a34a;
   letter-spacing: 0.02em;
   width: fit-content;
@@ -112,7 +112,7 @@
   border-radius: 12px;
   font-family: var(--font-body);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: var(--theme-accent-text, #1a73e8);
   letter-spacing: 0.02em;
   width: fit-content;
@@ -128,7 +128,7 @@
   background: var(--theme-surface, #ffffff);
   border: 1px solid #d2e3fc;
   color: #4285f4;
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
   font-size: 9px;
   line-height: 1;
 }
@@ -144,7 +144,7 @@
   border-radius: 20px;
   font-family: var(--font-body);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -158,7 +158,7 @@
 .tstVideoPill {
   font-family: var(--font-body);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: #8c826e;
   background: var(--theme-soft, #fbf7ee);
   border: 1px solid rgba(212, 166, 74, 0.25);
@@ -208,7 +208,7 @@
   border-radius: 20px;
   font-family: var(--font-body);
   font-size: 0.68rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: #f3d489;
   letter-spacing: 0.03em;
   text-transform: uppercase;
@@ -295,7 +295,7 @@
 .tstCardDurationHint {
   font-family: var(--font-body);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: #ffffff;
   background: rgba(18, 18, 22, 0.72);
   backdrop-filter: blur(8px);
@@ -318,9 +318,9 @@
 
 .tstVideoDesc {
   font-family: var(--font-body);
-  font-size: 0.8125rem;
-  font-weight: 300;
-  line-height: 1.45;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   margin: 0 0 10px;
 }
@@ -330,49 +330,11 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   white-space: pre-line;
   overflow-wrap: anywhere;
-}
-
-/* Line clamp when collapsed */
-.tstClamped {
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Read More / Show Less Button */
-.tstReadMore {
-  align-self: flex-start;
-  margin-top: 10px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-family: var(--font-body);
-  font-size: var(--fs-subtitle);
-  font-weight: var(--fw-semibold);
-  color: var(--color-gold-dark);
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.tstReadMore:hover {
-  color: var(--color-gold);
-  transform: translateX(3px);
-  text-decoration: none;
-}
-
-.tstReadMore:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
-  border-radius: 4px;
 }
 
 /* ================= AUTHOR FOOTER ================= */
@@ -413,7 +375,7 @@
   box-shadow: 0 3px 8px rgba(212, 166, 74, 0.35);
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 700;
+  font-weight: var(--fw-light, 300);
   color: var(--theme-on-accent, #ffffff);
   letter-spacing: 0.05em;
 }
@@ -466,7 +428,7 @@
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: 600;
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   cursor: pointer;
   transition: all 0.2s ease;
@@ -499,7 +461,7 @@
 .tstClientRole {
   font-family: var(--font-body);
   font-size: var(--fs-small);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink-muted);
   margin-top: 2px;
 }
@@ -508,17 +470,6 @@
 @media (max-width: 640px) {
   .tstCard {
     padding: 16px 14px;
-  }
-
-  .tstText,
-  .tstVideoDesc {
-    font-size: 0.8125rem;
-    font-weight: 300;
-    line-height: 1.45;
-  }
-
-  .tstClamped {
-    -webkit-line-clamp: 4;
   }
 
   .tstAvatarWrapper {

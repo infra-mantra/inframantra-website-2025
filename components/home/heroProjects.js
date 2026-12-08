@@ -43,7 +43,21 @@
 // Added to every banner photo URL. Bump it when any photo is regenerated under
 // the same file name, so browsers download the new file instead of a cached one.
 // (pages/_document.js uses it too, for the preload of the first photo.)
+import { CUSTOMER_COUNT, CUSTOMER_COUNT_LABEL, DEVELOPER_PARTNER_COUNT, DEVELOPER_PARTNER_COUNT_LABEL } from "../lib/siteConfig.js";
+
 export const PHOTO_VERSION = "?v=14";
+export const CONCERT_BANNER_SRC = "/banner/hero/sirra-era-concert.avif?v=2";
+export const CONCERT_BANNER_MOBILE_SRCSET = [
+  "/banner/hero/sirra-era-concert-mobile-480.avif 480w",
+  "/banner/hero/sirra-era-concert-mobile-600.avif 600w",
+  "/banner/hero/sirra-era-concert-mobile.avif?v=2 780w",
+].join(", ");
+export const CONCERT_BANNER_DESKTOP_SRCSET = [
+  "/banner/hero/sirra-era-concert-900.avif 900w",
+  "/banner/hero/sirra-era-concert-1200.avif 1200w",
+  `${CONCERT_BANNER_SRC} 1440w`,
+].join(", ");
+export const CONCERT_BANNER_DESKTOP_SIZES = "100vw";
 
 /*
   Slide 1 of the home banner: Inframantra itself (not a project), drawn by
@@ -59,7 +73,7 @@ export const BRAND = {
   isBrand: true,
   name: "Inframantra",
   href: "/about-us",
-  customers: 3500, // badge count-up; the Google rating comes live from /api/google-reviews
+  customers: CUSTOMER_COUNT,
   eyebrow: "Inframantra × Guru Randhawa",
   head: "Find your home", // + "in <city>" on the next line
   accent: "Gurgaon",
@@ -72,7 +86,7 @@ export const BRAND = {
     "Site visits, home loans and paperwork, handled end to end",
     "Brand ambassador Guru Randhawa",
   ],
-  partnersCount: 50,
+  partnersCount: DEVELOPER_PARTNER_COUNT,
   partnersLabel: "developer partners",
   partners: [
     { k: "tulip-w", name: "Tulip", w: 322 },
@@ -83,8 +97,8 @@ export const BRAND = {
     { k: "vatika-c", name: "Vatika", w: 181 },
   ],
   stats: [
-    { value: "3,500+", label: "Happy customers" },
-    { value: "50+", label: "Developer partners" },
+    { value: CUSTOMER_COUNT_LABEL, label: "Happy customers" },
+    { value: DEVELOPER_PARTNER_COUNT_LABEL, label: "Developer partners" },
     { value: "50+", label: "Awards" },
     { value: "9+", label: "Years" },
   ],

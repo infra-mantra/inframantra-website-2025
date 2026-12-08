@@ -1305,8 +1305,6 @@ const PropertyListingPage = ({
       <CustomBackdrop open={backdropOpen} onClose={handleClose}>
         <PropertyPageFloatingContact
           name={selectedProperty?.name || selectedPropertyName}
-          configuration={selectedProperty?.configuration}
-          propertyType={selectedProperty?.unitType || selectedProperty?.propertyType}
           onClose={handleClose}
         />
       </CustomBackdrop>

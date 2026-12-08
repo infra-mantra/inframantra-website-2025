@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import REVIEW_VIDEOS from "../reviews/reviewVideosData.js";
 import styles from "./TestimonialsBanner.module.css";
+import { CUSTOMER_COUNT_LABEL } from "../../lib/siteConfig.js";
 
 const embedFor = (id) =>
   `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
@@ -37,7 +38,7 @@ const TestimonialsBanner = ({ count = 0, onSelectCategory }) => {
         </div>
 
         <h1 className={styles.tstHeroTitle}>
-          3500+ Homebuyers Rely on <span className={styles.tstAccent}>Inframantra</span>
+          {CUSTOMER_COUNT_LABEL} Homebuyers Rely on <span className={styles.tstAccent}>Inframantra</span>
         </h1>
 
         {/* Rating Row with Fractional Stars */}

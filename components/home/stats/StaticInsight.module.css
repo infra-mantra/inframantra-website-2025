@@ -1,230 +1,81 @@
-.statisticalInsightsSectionWrapper {
-  position: relative;
-  height: auto;
+﻿.statisticalInsightsSectionWrapper {
   width: 100%;
   box-sizing: border-box;
-  background:
-    radial-gradient(58% 80% at 14% 18%, rgba(231, 181, 84, 0.1), transparent 60%),
-    radial-gradient(55% 75% at 86% 88%, rgba(217, 162, 60, 0.08), transparent 60%),
-    linear-gradient(180deg, var(--theme-surface, #ffffff), var(--theme-soft, #fbf7ee), var(--theme-surface, #ffffff));
-  overflow: hidden;
+  padding: 16px 4%;
+  background: var(--theme-page, var(--color-surface));
 }
 
-/* Single row of four */
 .statisticalInsightsSectionGridContainer {
-  position: relative;
-  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: auto;
-  max-width: none;
-  width: 100%;
-  margin: 0 auto;
-  padding: 32px 5%;
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  max-width: 1440px;
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--theme-border, var(--color-border));
+  border-radius: 14px;
+  background: var(--theme-border, var(--color-border));
 }
 
-/* Icon and text side by side */
 .statisticalInsightsContainer {
   display: flex;
-  flex-direction: row;
-  justify-content: center;
   align-items: center;
-  gap: 14px;
-  text-align: left;
-  position: relative;
-  /* Hidden until revealed */
-  opacity: 0;
-  transform: translateY(34px);
+  gap: clamp(10px, 1.3vw, 18px);
+  min-width: 0;
+  padding: clamp(12px, 1.8vw, 24px);
+  background: var(--theme-surface, var(--color-surface));
 }
 
-/*
-  The icons used to be bare 36px gold glyphs sitting beside gold numbers, so the
-  whole band was one flat sheet of gold with nothing leading the eye. Seating each
-  glyph in a tinted chip gives the row a repeating anchor and lets the number stay
-  the brightest thing in each item.
-
-  Scoped to the container: HomeSkeletons.module.css declares its own global
-  .statIcon (a 56px circle) and module names are not hashed in this build.
-*/
 .statisticalInsightsContainer .statIcon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
-  font-size: 25px;
-  color: #c08722;
-
-  background: linear-gradient(180deg, #fdf6e8 0%, #f8e9cd 100%);
-  border: 1px solid rgba(231, 181, 84, 0.4);
-  box-shadow: 0 4px 12px rgba(201, 143, 43, 0.13);
+  display: grid;
+  place-items: center;
+  flex: 0 0 38px;
+  height: 38px;
+  border: 1px solid var(--theme-border, var(--color-border));
+  border-radius: 50%;
+  background: var(--theme-accent, #dcaa4c);
+  color: var(--theme-on-accent, #211508);
+  font-size: 18px;
 }
 
 .statText {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  display: grid;
+  gap: 4px;
   min-width: 0;
-}
-
-/* Vertical gold divider between items (desktop) */
-.statisticalInsightsContainer:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  right: -12px;
-  top: 26%;
-  height: 48%;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(231, 181, 84, 0.3), transparent);
-}
-
-.statisticalInsightsContainer.in {
-  animation: statIn 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-}
-
-@keyframes statIn {
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* The container carries the reveal animation with fill-mode forwards, so a hover
-   transform there would never take effect — the chip is what moves. */
-.statisticalInsightsContainer .statIcon {
-  transition:
-    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.statisticalInsightsContainer:hover .statIcon {
-  transform: translateY(-3px);
-  border-color: rgba(231, 181, 84, 0.75);
-  box-shadow: 0 9px 20px rgba(201, 143, 43, 0.26);
+  font-family: var(--font-body, sans-serif);
 }
 
 .statisticalInsightValues {
-  font-family: var(--font-body);
-  font-size: 30px;
+  color: var(--theme-accent-text, #c49332);
+  font-size: clamp(22px, 2vw, 30px);
   font-weight: 700;
-  letter-spacing: -0.6px;
+  font-variant-numeric: tabular-nums;
   line-height: 1.05;
-  background: linear-gradient(
-    100deg,
-    var(--color-gold) 0%,
-    var(--color-gold-dark) 50%,
-    #c98f2b 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: var(--color-gold-dark);
 }
 
 .statisticalInsightTitle {
-  margin: 4px 0 0;
-  font-family: var(--font-body);
+  color: var(--theme-muted, var(--color-ink-muted));
+  font-size: clamp(11px, 1.05vw, 13px);
   font-weight: 500;
-  font-size: 13.5px;
-  line-height: 1.3;
-  letter-spacing: 0.1px;
-  color: var(--theme-muted, #707070);
-  text-align: left;
+  line-height: 1.4;
 }
 
-/* ---------------- Responsive ---------------- */
-@media (min-width: 760px) and (max-width: 1100px) {
-  .statisticalInsightsContainer .statIcon {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-    font-size: 21px;
-  }
-  .statisticalInsightValues {
-    font-size: 26px;
-  }
-  .statisticalInsightTitle {
-    font-size: 12px;
-  }
-  .statisticalInsightsContainer {
-    gap: 10px;
-  }
-}
-
-/* Below tablet: tidy 2 x 2, still side by side */
 @media (max-width: 760px) {
+  .statisticalInsightsSectionWrapper { padding: 12px 16px; }
+
   .statisticalInsightsSectionGridContainer {
-    grid-template-columns: repeat(2, 1fr);
-    max-width: 520px;
-    padding: 24px 16px;
-    gap: 20px 14px;
-  }
-  /*
-    No dividers at this size. A hairline between two columns that are already
-    separated by a 14px gutter adds a line for every pair and reads as clutter,
-    which is most of what made the 2x2 look busy.
-  */
-  .statisticalInsightsContainer::before {
-    display: none !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /*
-    Left-aligned inside each cell rather than centred. Centring puts each item
-    wherever its own text width lands, so "50+ / Developer Partners" and
-    "3,500+ / Happy Customers" started at different x — four items on four
-    different left edges. Aligned, the two columns read as two columns.
-  */
   .statisticalInsightsContainer {
-    justify-content: flex-start;
-    gap: 11px;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 9px;
   }
-  .statisticalInsightsContainer .statIcon {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-    font-size: 17px;
-  }
-  .statisticalInsightValues {
-    font-size: 21px;
-  }
-  .statisticalInsightTitle {
-    font-size: 12px;
-    line-height: 1.3;
-    margin-top: 3px;
-  }
-}
 
-@media (max-width: 400px) {
-  .statisticalInsightsContainer {
-    gap: 10px;
-  }
   .statisticalInsightsContainer .statIcon {
-    width: 32px;
-    height: 32px;
-    border-radius: 9px;
-    font-size: 14px;
-  }
-  .statisticalInsightValues {
-    font-size: 18px;
-    letter-spacing: -0.3px;
-  }
-  .statisticalInsightTitle {
-    font-size: 11px;
-    line-height: 1.25;
+    flex-basis: 30px;
+    height: 30px;
+    font-size: 15px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .statisticalInsightsContainer .statIcon {
-    transition: none;
-  }
-  .statisticalInsightsContainer:hover .statIcon {
-    transform: none;
-  }
-}
-/* imageGallerySection.css */

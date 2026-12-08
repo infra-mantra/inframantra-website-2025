@@ -1,29 +1,19 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiMapPin } from "react-icons/fi";
 import styles from "./AdsBanner.module.css";
-import hero from "../Banner.module.css";
-import { PROJECTS } from "../heroProjects";
-import { HeroSlide, SlideArrow, slideClasses } from "../BannerVideo.jsx";
+import { PHOTO_VERSION, PROJECTS } from "../heroProjects";
 
 /*
-  Home "Featured Project" card: the same slides as the hero banner (data in
-  ../heroProjects.js, same order as the API), in a rounded card.
+  Home "Featured Project" card, using the photography and project details
+  from the homepage hero.
   Changes every 5s, but only while the card is on screen (it waits on the
   first slide until the visitor scrolls to it). Hovering, or holding a finger
   on it, pauses it. Arrows and swipe work too.
 */
 
 const SLIDE_MS = 5000;
-
-const StarIcon = () => (
-  <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true">
-    <path
-      d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"
-      fill="currentColor"
-    />
-  </svg>
-);
 
 function AdsBanner() {
   // `active` = slide on screen, `prev` = slide fading out underneath it (-1 = none).
@@ -67,14 +57,15 @@ function AdsBanner() {
 
   // Auto-advance every 5s while on screen; paused while hovered or held.
   const [paused, setPaused] = useState(false);
+  const [hasFocus, setHasFocus] = useState(false);
   useEffect(() => {
-    if (!onScreen || paused) return;
+    if (!onScreen || paused || hasFocus) return;
     const timer = setTimeout(() => {
       if (!document.hidden) goTo(active + 1);
     }, SLIDE_MS);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [onScreen, paused, active]);
+  }, [onScreen, paused, hasFocus, active]);
 
   // Swipe left/right on touch screens. A swipe must not also open the project.
   const touch = useRef({ startX: 0, swiped: false });
@@ -97,59 +88,109 @@ function AdsBanner() {
     }
   };
 
+  const project = PROJECTS[active];
+  const { logo, dev } = project.place;
+  const developerVariant = dev.v || "c";
+
   return (
     <section className={styles.imgContainer} aria-label="Featured projects">
-      <div className={styles.sectionHeader}>
-        <div>
-          <span className={styles.eyebrow}>CURATED FOR YOU</span>
-          <h2 className={styles.title}>Featured <span>Projects</span></h2>
-        </div>
-        <a className={styles.projectLink} href={`/property/${PROJECTS[active].slug}`}>
-          Explore project
-        </a>
-      </div>
+      <h2 className={styles.title}>Featured <span>Projects</span></h2>
       <div
-        ref={cardRef}
-        className={`${styles.adCard} ${hero.inCard}`}
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
+        className={styles.projectCard}
         onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
         onPointerLeave={(e) => e.pointerType === "mouse" && setPaused(false)}
+        onFocus={() => setHasFocus(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setHasFocus(false);
+        }}
       >
-        {PROJECTS.map((p, index) =>
-          !allMounted && index > 0 ? null : (
-            <a
-              key={p.key}
-              href={`/property/${p.slug}`}
-              onClick={onSlideClick}
-              className={slideClasses(index, active, prev)}
-              style={{ "--mbg": p.mobile.bg }}
-              aria-hidden={index !== active}
-              tabIndex={index === active ? 0 : -1}
-              aria-label={`${p.name}, explore project`}
-            >
-              <HeroSlide p={p} />
-            </a>
-          )
-        )}
-
-        <span className={styles.adTag}>
-          <StarIcon />
-          Featured Project
-        </span>
-
-        <SlideArrow
-          direction="prev"
-          label="Previous featured project"
-          className={hero.heroArrowLeft}
-          onClick={() => goTo(active - 1)}
-        />
-        <SlideArrow
-          direction="next"
-          label="Next featured project"
-          className={hero.heroArrowRight}
-          onClick={() => goTo(active + 1)}
-        />
+        <div
+          ref={cardRef}
+          className={styles.projectMedia}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEnd}
+          onTouchCancel={() => setPaused(false)}
+        >
+          {PROJECTS.map((p, index) =>
+            !allMounted && index > 0 ? null : (
+              <a
+                key={p.key}
+                href={`/property/${p.slug}`}
+                onClick={onSlideClick}
+                className={`${styles.projectSlide} ${index === active ? styles.activeSlide : ""} ${index === prev ? styles.previousSlide : ""}`}
+                aria-hidden={index !== active}
+                tabIndex={index === active ? 0 : -1}
+                aria-label={`${p.name}, explore project`}
+              >
+                <picture>
+                  <source
+                    media="(max-width: 640px)"
+                    srcSet={`/banner/hero/${p.key}-m780.webp${PHOTO_VERSION} 780w, /banner/hero/${p.key}-m1170.webp${PHOTO_VERSION} 1170w`}
+                    sizes="calc(100vw - 32px)"
+                  />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/banner/hero/${p.key}-d1440.webp${PHOTO_VERSION}`}
+                    alt=""
+                    width={1440}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
+                </picture>
+              </a>
+            )
+          )}
+          <div className={styles.projectBranding}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className={styles.projectLogo}
+              src={`/banner/hero/pl-${project.key}-${logo.v}.webp`}
+              alt={`${project.name} logo`}
+              width={logo.w}
+              height={logo.h}
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div className={styles.projectDetails}>
+          <h3 className={styles.projectName}>{project.name}</h3>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className={`${styles.developerLogo} ${developerVariant === "w" ? styles.lightDeveloperLogo : ""}`}
+            src={`/banner/hero/dv-${dev.k}-${developerVariant}.webp`}
+            alt={`${project.developer} logo`}
+            width={dev.w}
+            height={dev.h}
+            loading="lazy"
+          />
+          <p className={styles.projectLocation}><FiMapPin aria-hidden="true" /> {project.location}</p>
+          <dl className={styles.projectFacts}>
+            <div>
+              <dt>Configurations</dt>
+              <dd>{project.place.head}</dd>
+            </div>
+            <div>
+              <dt>Starting at</dt>
+              <dd>₹{project.price}</dd>
+            </div>
+          </dl>
+          <a className={styles.projectLink} href={`/property/${project.slug}`}>
+            Explore project <FiArrowUpRight aria-hidden="true" />
+          </a>
+          <div className={styles.projectNavigation} role="group" aria-label="Featured project navigation">
+            <button type="button" aria-label="Previous featured project" onClick={() => goTo(active - 1)}>
+              <FiChevronLeft aria-hidden="true" />
+            </button>
+            <span aria-label={`Project ${active + 1} of ${PROJECTS.length}`}>
+              {active + 1} / {PROJECTS.length}
+            </span>
+            <button type="button" aria-label="Next featured project" onClick={() => goTo(active + 1)}>
+              <FiChevronRight aria-hidden="true" />
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -11,12 +11,12 @@ const AMBASSADOR_VIDEOS = [
 ];
 
 const CATEGORIES = [
-  { id: "all", label: "All", count: 12 },
-  { id: "culture", label: "Culture", count: 2 },
-  { id: "events", label: "Events", count: 2 },
-  { id: "review", label: "Reviews", count: 3 },
-  { id: "hosting", label: "Hosting", count: 3 },
-  { id: "awards", label: "Awards", count: 2 },
+  { id: "all", label: "All" },
+  { id: "culture", label: "Culture" },
+  { id: "events", label: "Events" },
+  { id: "review", label: "Reviews" },
+  { id: "hosting", label: "Hosting" },
+  { id: "awards", label: "Awards" },
 ];
 
 const ALL_CULTURE_VIDEOS = [
@@ -115,31 +115,48 @@ const ALL_CULTURE_VIDEOS = [
   },
 ];
 
-export default function BrandInspirationSection({ onOpenEnquiry, embedded = false }) {
+function VideoStage({ count, onChange, children }) {
+  return (
+    <div className={styles.videoStage}>
+      {children}
+      {count > 1 && (
+        <div className={styles.videoArrows} role="group" aria-label="Video navigation">
+          <button type="button" onClick={() => onChange(-1)} aria-label="Previous video">
+            <span aria-hidden="true">‹</span>
+          </button>
+          <button type="button" onClick={() => onChange(1)} aria-label="Next video">
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function BrandInspirationSection({ onOpenEnquiry, embedded = false, cultureVideos, ambassadorVideos }) {
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [activeVideoId, setActiveVideoId] = useState(null);
   const [isCulturePlaying, setIsCulturePlaying] = useState(false);
   const [isGuruPlaying, setIsGuruPlaying] = useState(false);
   const [ambassadorIndex, setAmbassadorIndex] = useState(0);
-  const ambassadorVideo = AMBASSADOR_VIDEOS[ambassadorIndex];
+  const culture = cultureVideos || ALL_CULTURE_VIDEOS;
+  const ambassadors = ambassadorVideos || AMBASSADOR_VIDEOS;
+  const ambassadorVideo = ambassadors[ambassadorIndex] || ambassadors[0];
+  const categories = CATEGORIES.map(({ id, label }) => ({
+    id,
+    label,
+    count: id === "all" ? culture.length : culture.filter((video) => video.category === id).length,
+  })).filter(({ count }) => count > 0);
 
-  // Filter videos for the clicked category
-  const categoryVideos =
-    selectedCategory === "all"
-      ? ALL_CULTURE_VIDEOS
-      : ALL_CULTURE_VIDEOS.filter((v) => v.category === selectedCategory);
-
-  // Main frame video: activeVideoId if matches current category list, else first video
-  const mainVideo =
-    categoryVideos.find((v) => v.id === activeVideoId) || categoryVideos[0] || ALL_CULTURE_VIDEOS[0];
+  const categoryVideos = selectedCategory === "all"
+    ? culture
+    : culture.filter((video) => video.category === selectedCategory);
+  const selectedVideo = categoryVideos.find((video) => video.id === activeVideoId) || categoryVideos[0] || culture[0];
+  const mainVideo = { ...selectedVideo, tag: categories.find((cat) => cat.id === selectedVideo.category)?.label };
 
   const handleCategoryClick = (catId) => {
     setSelectedCategory(catId);
-    const targetVideos =
-      catId === "all" ? ALL_CULTURE_VIDEOS : ALL_CULTURE_VIDEOS.filter((v) => v.category === catId);
-    if (targetVideos.length > 0) {
-      setActiveVideoId(targetVideos[0].id);
-    }
+    setActiveVideoId(null);
     setIsCulturePlaying(false);
   };
 
@@ -147,6 +164,10 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
     const currentIndex = categoryVideos.findIndex((video) => video.id === mainVideo.id);
     const nextIndex = (currentIndex + offset + categoryVideos.length) % categoryVideos.length;
     setActiveVideoId(categoryVideos[nextIndex].id);
+  };
+
+  const changeAmbassadorVideo = (offset) => {
+    setAmbassadorIndex((index) => (index + offset + ambassadors.length) % ambassadors.length);
   };
 
   const handleSelectVideoTab = (videoObj) => {
@@ -195,7 +216,7 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
 
           {/* Category Selector Pills Row */}
           <div className={styles.categoryPillsRow}>
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat.id}
                 type="button"
@@ -220,6 +241,7 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
             }`}
           >
             {/* Main Frame (Shows Clicked Video) */}
+            <VideoStage count={categoryVideos.length} onChange={changeVideo}>
             <div
               className={`${styles.card1MainFrame} ${
                 isCulturePlaying ? styles.card1MainFramePlaying : ""
@@ -234,14 +256,6 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                   />
-                  <button
-                    type="button"
-                    className={styles.closeVideoBtn}
-                    onClick={() => setIsCulturePlaying(false)}
-                    aria-label="Close video player"
-                  >
-                    ✕ Close
-                  </button>
                 </div>
               ) : (
                 <button
@@ -271,74 +285,68 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
                   </div>
                 </button>
               )}
+            </div>
+            </VideoStage>
+
+            {/* Keep the category choices available during playback. */}
+            <div
+              className={styles.card1SideStack}
+              role="group"
+              aria-label="Category videos"
+            >
+              {categoryVideos.map((item) => {
+                const isSelected = mainVideo.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`${styles.videoTab} ${
+                      isSelected ? styles.videoTabActive : ""
+                    }`}
+                    onClick={() => handleSelectVideoTab(item)}
+                    aria-pressed={isSelected}
+                    title={`Play ${item.title}`}
+                  >
+                    <div className={styles.videoTabThumbWrap}>
+                      <img
+                        className={styles.videoTabImg}
+                        src={item.thumb}
+                        alt={item.title}
+                        width={68}
+                        height={42}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className={styles.videoTabPlayOverlay} aria-hidden="true">
+                        {isSelected && isCulturePlaying ? "❚❚" : "▶"}
+                      </span>
+                    </div>
+                    <div className={styles.videoTabMeta}>
+                      <div className={styles.videoTabTopRow}>
+                        <span className={styles.videoTabTag}>
+                          <span className={styles.videoBadgeIconSm}>▶</span>
+                          {categories.find((cat) => cat.id === item.category)?.label}
+                        </span>
+                        {isSelected && (
+                          <span className={styles.nowPlayingBadge}>
+                            {isCulturePlaying ? "Playing" : "Selected"}
+                          </span>
+                        )}
+                      </div>
+                      <p className={styles.videoTabTitle}>{item.title}</p>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
           {isCulturePlaying && categoryVideos.length > 1 && (
-            <div className={styles.videoNavigation} aria-label="Video navigation">
-              <button type="button" onClick={() => changeVideo(-1)} aria-label="Play previous video">
-                &lt;
-              </button>
+            <div className={styles.videoNavigation}>
               <span aria-live="polite">
                 {categoryVideos.findIndex((video) => video.id === mainVideo.id) + 1} / {categoryVideos.length}
               </span>
-              <button type="button" onClick={() => changeVideo(1)} aria-label="Play next video">
-                &gt;
-              </button>
             </div>
           )}
-            </div>
-
-            {/* Side Video Tabs - hidden during playback so video has full screen size */}
-            {(!isCulturePlaying || embedded) && (
-              <div
-                className={styles.card1SideStack}
-                role="group"
-                aria-label="Category videos"
-              >
-                {categoryVideos.map((item) => {
-                  const isSelected = mainVideo.id === item.id;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      className={`${styles.videoTab} ${
-                        isSelected ? styles.videoTabActive : ""
-                      }`}
-                      onClick={() => handleSelectVideoTab(item)}
-                      title={`Play ${item.title}`}
-                    >
-                      <div className={styles.videoTabThumbWrap}>
-                        <img
-                          className={styles.videoTabImg}
-                          src={item.thumb}
-                          alt={item.title}
-                          width={68}
-                          height={42}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <span className={styles.videoTabPlayOverlay} aria-hidden="true">
-                          {isSelected && isCulturePlaying ? "❚❚" : "▶"}
-                        </span>
-                      </div>
-                      <div className={styles.videoTabMeta}>
-                        <div className={styles.videoTabTopRow}>
-                          <span className={styles.videoTabTag}>
-                            <span className={styles.videoBadgeIconSm}>▶</span>
-                            {item.tag}
-                          </span>
-                          {isSelected && (
-                            <span className={styles.nowPlayingBadge}>
-                              {isCulturePlaying ? "Playing" : "Selected"}
-                            </span>
-                          )}
-                        </div>
-                        <p className={styles.videoTabTitle}>{item.title}</p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
 
         </div>
 
@@ -372,6 +380,7 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
           </div>
 
           <div className={styles.ambassadorGrid}>
+          <VideoStage count={ambassadors.length} onChange={changeAmbassadorVideo}>
           <div
             className={`${styles.cardMedia} ${
               isGuruPlaying ? styles.cardMediaPlaying : ""
@@ -386,14 +395,6 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
-                <button
-                  type="button"
-                  className={styles.closeVideoBtn}
-                  onClick={() => setIsGuruPlaying(false)}
-                  aria-label="Close video player"
-                >
-                  ✕ Close
-                </button>
               </div>
             ) : (
               <button
@@ -402,32 +403,14 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
                 onClick={() => setIsGuruPlaying(true)}
                 aria-label="Watch Guru Randhawa x InfraMantra Brand Reveal Video"
               >
-                {ambassadorIndex === 0 ? (
-                <picture>
-                  <source
-                    type="image/webp"
-                    srcSet="/banner/campaign-advisory-deals.webp"
-                  />
-                  <img
-                    className={styles.cardImg}
-                    src="/banner/campaign-advisory-deals.jpg"
-                    alt="#RealEstateKeRealExperts - Guru Randhawa Brand Ambassador Video"
-                    loading="lazy"
-                    decoding="async"
-                    width={960}
-                    height={416}
-                  />
-                </picture>
-                ) : (
-                  <img
-                    className={styles.cardImg}
-                    src={ambassadorVideo.thumb}
-                    alt="Guru Randhawa with InfraMantra"
-                    width={480}
-                    height={360}
-                    loading="lazy"
-                  />
-                )}
+                <img
+                  className={styles.cardImg}
+                  src={ambassadorVideo.thumb}
+                  alt="Guru Randhawa with InfraMantra"
+                  width={480}
+                  height={360}
+                  loading="lazy"
+                />
                 <div className={styles.card2Overlay}>
                   <span className={styles.videoTagPill}>
                     <span className={styles.videoBadgeIcon}>▶</span>
@@ -438,14 +421,15 @@ export default function BrandInspirationSection({ onOpenEnquiry, embedded = fals
                   </span>
                   <span className={styles.playBadge}>
                     <span className={styles.playBadgeDot} />
-                    {ambassadorIndex === 0 ? "Watch Guru Randhawa Reveal" : `Watch ${ambassadorVideo.label}`}
+                    {ambassadorVideo.id === AMBASSADOR_VIDEOS[0].id ? "Watch Guru Randhawa Reveal" : `Watch ${ambassadorVideo.label}`}
                   </span>
                 </div>
               </button>
             )}
           </div>
+          </VideoStage>
           <div className={styles.ambassadorChoices} role="group" aria-label="Brand ambassador videos">
-            {AMBASSADOR_VIDEOS.map((video, index) => (
+            {ambassadors.map((video, index) => (
               <button
                 key={video.id}
                 type="button"

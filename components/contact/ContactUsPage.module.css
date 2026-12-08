@@ -50,146 +50,69 @@
   box-sizing: border-box;
 }
 
-.guruMediaWrapper {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 400px;
-  max-height: 480px;
-  border-radius: 22px;
-  overflow: hidden;
-  background: #100f14;
-  border: 1px solid rgba(212, 166, 74, 0.48);
-  box-shadow:
-    0 24px 54px -20px rgba(24, 20, 10, 0.32),
-    0 6px 18px rgba(0, 0, 0, 0.08);
+.guruMediaWrapper,
+.formCard {
+  min-width: 0;
+  border: 1px solid var(--theme-border, #e8dfce);
+  border-radius: 14px;
+  background: var(--theme-surface, #fff);
   box-sizing: border-box;
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
 }
 
-.guruMediaWrapper:hover {
-  transform: translateY(-2px);
-  border-color: rgba(212, 166, 74, 0.6);
-  box-shadow:
-    0 18px 40px -10px rgba(212, 166, 74, 0.2),
-    0 4px 12px rgba(0, 0, 0, 0.08);
+.guruMediaWrapper {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin: 0;
+  overflow: hidden;
 }
 
 .guruPicture {
-  width: 100%;
-  height: 100%;
   display: block;
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (width > 768px) {
+  .guruPicture {
+    contain: size;
+  }
 }
 
 .guruImg {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
-  display: block;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.guruMediaWrapper:hover .guruImg {
-  transform: scale(1.025);
-}
-
-/* Floating Top Luxury Trust Chip */
-.guruFloatingTopBadge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
+.guruCaption {
+  display: grid;
   gap: 4px;
-  padding: 7px 12px;
-  background: rgba(14, 14, 18, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(212, 166, 74, 0.45);
-  border-radius: 20px;
-  font-family: var(--font-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  color: #f3d489;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-}
-
-.guruTopBadgeStar {
-  color: var(--color-gold);
-  font-size: 0.72rem;
-}
-
-/* Glassmorphic Endorsement Card */
-.guruBadgeOverlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 2;
-  padding: 30px 22px 20px;
-  background: linear-gradient(
-    180deg,
-    transparent 0%,
-    rgba(10, 10, 14, 0.76) 26%,
-    rgba(10, 10, 14, 0.97) 100%
-  );
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border-top: 1px solid rgba(212, 166, 74, 0.25);
-  box-sizing: border-box;
-}
-
-.guruBadgeContent {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  text-align: left;
+  padding: 13px 16px;
+  border-top: 2px solid var(--theme-accent, #dcaa4c);
+  background: var(--theme-soft, #faf7f0);
 }
 
 .guruName {
   font-family: var(--font-body);
-  font-size: 1.35rem;
-  font-weight: var(--fw-semibold);
-  color: #ffffff;
-  letter-spacing: 0.02em;
-  line-height: 1.2;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--theme-ink, #172033);
+  line-height: 1.25;
 }
 
 .guruTag {
-  font-family: var(--font-body);
-  font-size: 0.66rem;
-  font-weight: 600;
-  color: #d4a64a;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.guruVerifiedDot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--color-gold);
-  box-shadow: 0 0 6px var(--color-gold);
+  color: var(--theme-accent-text, #895b10);
+  font-size: 0.75rem;
+  font-weight: var(--fw-light, 300);
 }
 
 .guruEndorsement {
-  margin: 3px 0 0;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: var(--fw-light);
-  color: #e5e2db;
-  font-style: italic;
+  margin: 2px 0 0;
+  color: var(--theme-muted, #645a4b);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-light, 300);
   line-height: 1.45;
 }
 
@@ -197,22 +120,8 @@
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  background: var(--theme-surface, #ffffff);
-  border: 1px solid rgba(212, 166, 74, 0.36);
-  border-radius: 22px;
-  padding: 30px 32px;
-  box-shadow: 0 24px 54px -24px rgba(24, 20, 10, 0.2), 0 5px 18px rgba(24, 20, 10, 0.04);
-  box-sizing: border-box;
   width: 100%;
-  transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.formCard:hover {
-  border-color: rgba(212, 166, 74, 0.55);
-  box-shadow: 0 14px 40px -10px rgba(212, 166, 74, 0.14);
+  padding: 30px 32px;
 }
 
 .formHeaderBlock {
@@ -229,7 +138,7 @@
   border-radius: 20px;
   font-family: var(--font-body);
   font-size: 0.65rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -259,7 +168,7 @@
 .formHeading {
   font-family: var(--font-body);
   font-size: 1.22rem;
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   line-height: 1.25;
   letter-spacing: var(--ls-heading);
   text-transform: none;
@@ -276,8 +185,8 @@
 .formSubText {
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: var(--fw-light);
-  line-height: 1.55;
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   margin: 0;
 }
@@ -299,13 +208,13 @@
 .fieldLabel {
   font-family: var(--font-body);
   font-size: 0.82rem;
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink);
 }
 
 .requiredMark {
   color: var(--theme-error, #dc2626);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
 }
 
 .inputField {
@@ -316,7 +225,7 @@
   padding: 0 12px;
   font-family: var(--font-body);
   font-size: 0.85rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink);
   background: var(--theme-surface, #ffffff);
   border: 1px solid rgba(212, 166, 74, 0.3);
@@ -328,7 +237,7 @@
 .inputField::placeholder,
 .phoneInput::placeholder {
   color: var(--theme-muted, #626b77);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
 }
 
 .inputField:hover {
@@ -354,7 +263,7 @@
   background: var(--theme-surface, #ffffff) !important;
   font-family: var(--font-body) !important;
   font-size: 0.85rem !important;
-  font-weight: var(--fw-light) !important;
+  font-weight: var(--fw-light, 300) !important;
   color: var(--color-ink) !important;
   padding-left: 48px !important;
   box-sizing: border-box !important;
@@ -406,30 +315,24 @@
   width: 100%;
   height: 50px;
   padding: 0 20px;
-  background: linear-gradient(
-    135deg,
-    var(--theme-accent, #e7b554),
-    var(--color-gold-light, #f0c76c)
-  );
+  background: var(--theme-accent, #dcaa4c);
   color: var(--theme-on-accent);
   border: none;
   border-radius: 11px;
   font-family: var(--font-body);
   font-size: 0.9rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   letter-spacing: 0.02em;
   cursor: pointer;
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  box-shadow: 0 10px 24px rgba(212, 166, 74, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease;
   margin-top: 2px;
 }
 
 .submitButton:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(212, 166, 74, 0.45);
+  background: var(--color-gold-light, #f0c76c);
 }
 
 .submitButton:disabled {
@@ -485,7 +388,7 @@
   display: inline-block;
   font-family: var(--font-body);
   font-size: var(--fs-eyebrow);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   letter-spacing: var(--ls-eyebrow);
   text-transform: uppercase;
   color: var(--color-gold-dark);
@@ -495,7 +398,7 @@
 .sectionMainHeading {
   font-family: var(--font-body);
   font-size: var(--fs-h2);
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   line-height: var(--lh-tight);
   letter-spacing: var(--ls-heading);
   text-transform: none;
@@ -518,8 +421,8 @@
 .sectionSubDesc {
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   text-align: left;
   margin: 0.75rem 0 0;
@@ -569,7 +472,7 @@
 .statValue {
   font-family: var(--font-body);
   font-size: 1.75rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   line-height: 1.15;
   margin-bottom: 4px;
@@ -578,7 +481,7 @@
 .statLabel {
   font-family: var(--font-body);
   font-size: 0.88rem;
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink);
   margin-bottom: 3px;
 }
@@ -586,7 +489,7 @@
 .statDesc {
   font-family: var(--font-body);
   font-size: 0.75rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink-muted);
 }
 
@@ -635,7 +538,7 @@
 .processStepNumber {
   font-family: var(--font-body);
   font-size: 1.25rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   line-height: 1;
 }
@@ -643,7 +546,7 @@
 .processStepTag {
   font-family: var(--font-body);
   font-size: 0.65rem;
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--color-gold-dark);
@@ -656,7 +559,7 @@
 .processCardTitle {
   font-family: var(--font-body);
   font-size: 1.02rem;
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   line-height: var(--lh-tight);
   color: var(--color-ink);
   margin: 0 0 8px;
@@ -665,8 +568,8 @@
 .processCardDesc {
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
   margin: 0 0 14px;
 }
@@ -688,14 +591,14 @@
   gap: 6px;
   font-family: var(--font-body);
   font-size: 0.8rem;
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-light, 300);
   color: var(--theme-body, #3b362e);
   line-height: 1.35;
 }
 
 .processPointCheck {
   color: var(--color-gold-dark);
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   font-size: 0.72rem;
   margin-top: 2px;
   flex-shrink: 0;
@@ -799,7 +702,7 @@
   border-radius: 6px;
   font-family: var(--font-body);
   font-size: 0.7rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -810,7 +713,7 @@
   margin: 0 0 6px;
   font-family: var(--font-body);
   font-size: var(--fs-h3);
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   line-height: var(--lh-tight);
   color: var(--color-ink);
 }
@@ -819,8 +722,8 @@
   margin: 0 0 10px;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
 }
 
@@ -840,7 +743,7 @@
   gap: 8px;
   font-family: var(--font-body);
   font-size: 0.84rem;
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-light, 300);
   color: var(--theme-body, #3b362e);
 }
 
@@ -854,7 +757,7 @@
   background: rgba(212, 166, 74, 0.18);
   color: var(--color-gold-dark);
   font-size: 0.65rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   flex-shrink: 0;
 }
 
@@ -868,7 +771,7 @@
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: var(--fs-button);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   color: var(--color-gold-dark);
   text-decoration: none;
   transition: all 0.2s ease;
@@ -975,7 +878,7 @@
 .addressCityBadge {
   font-family: var(--font-body);
   font-size: 0.65rem;
-  font-weight: var(--fw-semibold);
+  font-weight: var(--fw-light, 300);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--color-gold-dark);
@@ -984,7 +887,7 @@
 .addressCityName {
   font-family: var(--font-body);
   font-size: 1.25rem;
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   line-height: var(--lh-tight);
   color: var(--color-ink);
   margin: 0;
@@ -993,7 +896,7 @@
 .addressStreet {
   font-family: var(--font-body);
   font-size: 0.88rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   line-height: 1.35;
   color: var(--color-body);
   margin: 0 0 3px;
@@ -1002,7 +905,7 @@
 .addressLandmark {
   font-family: var(--font-body);
   font-size: 0.8rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink-muted);
   margin: 0 0 6px;
 }
@@ -1026,17 +929,17 @@
 
 .detailKey {
   color: var(--color-ink-muted);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
 }
 
 .detailVal {
   color: var(--color-ink);
-  font-weight: var(--fw-regular);
+  font-weight: var(--fw-light, 300);
 }
 
 .detailPhoneLink {
   color: var(--color-gold-dark);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   text-decoration: none;
 }
 
@@ -1061,7 +964,7 @@
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 0.82rem;
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   text-decoration: none;
   box-shadow: 0 3px 12px rgba(212, 166, 74, 0.3);
   transition: all 0.2s ease;
@@ -1084,7 +987,7 @@
   border-radius: 8px;
   font-family: var(--font-body);
   font-size: 0.82rem;
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   text-decoration: none;
   transition: all 0.2s ease;
   white-space: nowrap;
@@ -1138,15 +1041,16 @@
 
 .faqQuestionText {
   font-family: var(--font-body);
-  font-size: 0.98rem;
-  font-weight: var(--fw-medium);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.45;
   color: var(--color-ink);
 }
 
 .faqToggleIcon {
   font-size: 1.25rem;
   color: var(--color-gold-dark);
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   line-height: 1;
   flex-shrink: 0;
 }
@@ -1159,8 +1063,8 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-light);
-  line-height: var(--lh-body);
+  font-weight: var(--fw-light, 300);
+  line-height: 1.6;
   color: var(--color-body);
 }
 
@@ -1197,7 +1101,7 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: 1.2rem;
-  font-weight: var(--fw-semibold);
+  font-weight: 500;
   color: var(--color-gold-dark);
 }
 
@@ -1205,8 +1109,9 @@
   margin: 0;
   font-family: var(--font-body);
   font-size: 0.82rem;
-  font-weight: var(--fw-light);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink-muted);
+  line-height: 1.6;
 }
 
 .contactChannelsRow {
@@ -1222,7 +1127,7 @@
   gap: 8px;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  font-weight: var(--fw-medium);
+  font-weight: var(--fw-light, 300);
   color: var(--color-ink);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -1282,13 +1187,7 @@
     padding: 0 0.75rem;
   }
 
-  .guruMediaWrapper {
-    height: 280px;
-    min-height: 280px;
-    width: 100%;
-    border-radius: 14px;
-    margin-bottom: 0;
-  }
+  .guruPicture { aspect-ratio: 16 / 9; }
 
   .guruImg {
     width: 100%;
@@ -1311,6 +1210,7 @@
 
   .formSubText {
     text-align: left;
+    line-height: 1.6;
   }
 
   .sectionHeaderCommon {
@@ -1319,7 +1219,7 @@
 
   .sectionMainHeading {
     font-size: 1.35rem;
-    font-weight: var(--fw-semibold);
+    font-weight: 500;
   }
 
   .statsSectionWrapper,
@@ -1340,7 +1240,7 @@
 
   .statValue {
     font-size: 1.45rem;
-    font-weight: var(--fw-semibold);
+    font-weight: var(--fw-light, 300);
   }
 
   .statLabel {
@@ -1373,13 +1273,13 @@
 
   .whyCardTitle {
     font-size: 1.125rem;
-    font-weight: var(--fw-semibold);
+    font-weight: 500;
     margin-bottom: 6px;
   }
 
   .whyCardDesc {
     font-size: var(--fs-body);
-    line-height: var(--lh-body);
+    line-height: 1.6;
     margin-bottom: 8px;
   }
 
@@ -1411,10 +1311,6 @@
     padding: 16px 18px;
   }
 
-  .faqQuestionText {
-    font-size: 0.95rem;
-  }
-
   .faqAnswerBody {
     padding: 0 18px 16px;
   }
@@ -1434,10 +1330,6 @@
 }
 
 @media (max-width: 440px) {
-  .guruMediaWrapper {
-    height: 190px;
-    min-height: 190px;
-  }
   .guruName {
     font-size: 0.96rem;
   }

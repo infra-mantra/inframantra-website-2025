@@ -1,0 +1,19 @@
+.featurePreview {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.featurePreview .featurePreviewList { margin: 0; }
+
+.featurePreviewMore summary {
+  padding-block: 6px;
+  color: var(--theme-accent-text, #79531b);
+  font-size: 0.8125rem;
+  font-weight: var(--fw-light, 300);
+  cursor: pointer;
+}
+
+.featurePreviewShowLess,
+.featurePreviewMore[open] .featurePreviewShowMore { display: none; }
+
+.featurePreviewMore[open] .featurePreviewShowLess { display: inline; }

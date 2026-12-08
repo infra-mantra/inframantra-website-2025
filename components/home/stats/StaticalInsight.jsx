@@ -3,20 +3,21 @@ import StatisticalInsight from "./StatisticalInsighData.jsx";
 import { FaRegLaugh, FaHandshake, FaAward } from "react-icons/fa";
 import { GrGroup } from "react-icons/gr";
 import styles from "./StaticInsight.module.css";
+import { CUSTOMER_COUNT, DEVELOPER_PARTNER_COUNT } from "../../lib/siteConfig.js";
 
 function StatisticalInsightsSection() {
   const [homePageInsightsSection] = useState([
     {
       title: "Developer Partners",
       icon: <FaHandshake />,
-      end: "50",
+      end: DEVELOPER_PARTNER_COUNT,
       suffix: "+",
       duration: 2.2,
     },
     {
       title: "Happy Customers",
       icon: <FaRegLaugh />,
-      end: "3500",
+      end: CUSTOMER_COUNT,
       suffix: "+",
       duration: 2.2,
     },
@@ -40,12 +41,19 @@ function StatisticalInsightsSection() {
   const refEntries = useRef([]);
 
   useEffect(() => {
+    const targets = [...refEntries.current];
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible((prev) => prev.map(() => true));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            const index = refEntries.current.findIndex((ref) => ref === entry.target);
+            const index = targets.indexOf(entry.target);
             setIsVisible((prev) => prev.map((visible, i) => (i === index ? true : visible)));
+            observer.unobserve(entry.target);
           }
         });
       },
@@ -56,15 +64,11 @@ function StatisticalInsightsSection() {
       }
     );
 
-    refEntries.current.forEach((ref) => {
+    targets.forEach((ref) => {
       if (ref) observer.observe(ref);
     });
 
-    return () => {
-      refEntries.current.forEach((ref) => {
-        if (ref) observer.unobserve(ref);
-      });
-    };
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -73,13 +77,10 @@ function StatisticalInsightsSection() {
         {homePageInsightsSection.map((val, index) => (
           <div
             ref={(el) => (refEntries.current[index] = el)}
-            className={`${styles.statisticalInsightsContainer} ${
-              isVisible[index] ? styles.in : ""
-            }`}
-            style={{ animationDelay: `${index * 0.12}s` }}
-            key={index}
+            className={styles.statisticalInsightsContainer}
+            key={val.title}
           >
-            <div className={styles.statIcon}>{val.icon}</div>
+            <div className={styles.statIcon} aria-hidden="true">{val.icon}</div>
             <div className={styles.statText}>
               <StatisticalInsight
                 suffix={val.suffix}

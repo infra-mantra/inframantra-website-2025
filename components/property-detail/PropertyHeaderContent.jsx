@@ -7,13 +7,13 @@ import CompareToggle from "../compare/CompareToggle.jsx";
 import HeartButton from "../shared/shortlist/HeartButton.jsx";
 import { optimizedSrc } from "../lib/imageUrl.js";
 
-function PropertyHeaderHigh({ propertyData, name }) {
+function PropertyHeaderHigh({ propertyData, name, onEnquire }) {
   const [isHighlightModalOpen, setIsHighlightModalOpen] = useState(false);
   const [showAll] = useState(false);
   const [isAboutModalOpen, setIsAboutModalOpen] = useState(false);
   const [popForm, setPopForm] = useState(false);
   const onClickOff = (val) => setPopForm(val);
-  const handleform = () => setPopForm(true);
+  const handleform = onEnquire || (() => setPopForm(true));
 
   const leftRef = useRef(null);
   const rightRef = useRef(null);
@@ -370,6 +370,7 @@ function PropertyHeaderHigh({ propertyData, name }) {
           title="Project Highlights"
           isOpen={isHighlightModalOpen}
           onClose={() => setIsHighlightModalOpen(false)}
+          onEnquire={onEnquire}
           name={name}
         >
           <ul className="ul-highlight full-list">
@@ -388,6 +389,7 @@ function PropertyHeaderHigh({ propertyData, name }) {
           title="About Project"
           isOpen={isAboutModalOpen}
           onClose={() => setIsAboutModalOpen(false)}
+          onEnquire={onEnquire}
           name={name}
           id="propertyIndividualHigh"
         >
@@ -401,13 +403,15 @@ function PropertyHeaderHigh({ propertyData, name }) {
         </ModalSlider>
       </div>
 
-      <PopUpForm
-        popUpenable={popForm}
-        onClickOff={onClickOff}
-        text="To Connect With Our Property Advisor"
-        name={name}
-        id="propertyIndividualHighlight"
-      />
+      {!onEnquire && (
+        <PopUpForm
+          popUpenable={popForm}
+          onClickOff={onClickOff}
+          text="To Connect With Our Property Advisor"
+          name={name}
+          id="propertyIndividualHighlight"
+        />
+      )}
     </>
   );
 }

@@ -212,9 +212,6 @@
   --imEnq-muted: var(--theme-muted, #6b7280);
   --imEnq-line: #d7dbe0;
 
-  /* The close button is absolutely positioned; without this it anchors to whatever
-     ancestor happens to be positioned (in a modal that is the panel, inline it could
-     be the page). Pin it to the form so it lands in the same place either way. */
   position: relative;
 
   display: flex;
@@ -233,23 +230,6 @@
   flex-direction: column;
   gap: 2px;
   text-align: left;
-}
-
-/*
-  Clear the close button, which is absolutely positioned at top-right and only
-  rendered when the form is in a modal (it takes an onClose). At narrow widths the
-  centred eyebrow wrapped to two lines and the second line ran underneath it.
-
-  Scoped with the sibling combinator so the inline form on the property page — which
-  has no close button — keeps the full width for its heading.
-*/
-.imEnqClose ~ .imEnqHead {
-  /* Right only. The close button is pinned to the top-RIGHT (right: 12px, 34px
-     wide), so the matching 40px on the left cleared nothing — it just took 40px
-     off an already narrow popup and wrapped both header lines a word early.
-     Symmetric padding was right when this header was centred; it is left-aligned
-     now. */
-  padding: 0 46px 0 0;
 }
 
 /* The gold line, under the heading. */
@@ -520,14 +500,6 @@
   gap: 12px;
 }
 
-.imEnqConsent {
-  margin: 0;
-  font-size: 11.5px;
-  line-height: 1.5;
-  color: var(--imEnq-muted);
-  text-align: center;
-}
-
 @media (max-width: 480px) {
   .imEnqForm {
     gap: 18px;
@@ -555,38 +527,133 @@
   }
 }
 
-/*
-  Brand-ambassador figure, shown only when a caller passes heroImage — the bottom
-  action bar does, the property and blog cards do not.
+.imEnqWithHero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
 
-  guru_call.png is a transparent cut-out, so it is CONTAINED on a tinted band and
-  never cropped. The other asset in that folder, guru-form-image.jpg, is 816x1140
-  — a portrait authored as the full-height side panel of the two-column layout on
-  /on-spot-offers. Cropping a 0.72:1 portrait into a wide header band cuts the
-  subject out of it, which is exactly what it did here.
-*/
 .imEnqHero {
-  /* .imEnqForm pads 4px 2px 8px, so this reaches the form edge, not past it. */
-  margin: -4px -2px 0;
-  border-radius: 12px 12px 0 0;
+  display: block;
+  position: relative;
+  aspect-ratio: 2 / 1;
+  border-radius: 12px;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--theme-surface, #fdf6e8) 0%, var(--theme-soft, #f8e9cd) 100%);
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+}
+
+.imEnqContactLinks {
+  display: none;
 }
 
 .imEnqHero img {
-  display: block;
-  width: auto;
-  height: 104px;
-  /* Contain, not cover: a cut-out has nothing to spare at its edges. */
-  object-fit: contain;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
-@media (max-width: 560px) {
-  .imEnqHero img {
-    height: 86px;
+.imEnqHeroInline {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.imEnqHeroCompact {
+  max-width: 172px;
+  margin-inline: auto;
+  margin-bottom: 6px;
+}
+
+.imEnqHero::before {
+  content: "";
+  position: absolute;
+  inset: 68% 0 0;
+  border-top: 1px solid var(--theme-border, #e8dfce);
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(var(--theme-soft, #faf7f0), transparent);
+}
+
+@media (max-width: 768px) {
+  .imEnqWithHero .imEnqHead {
+    gap: 4px;
+    text-align: center;
+  }
+
+  .imEnqWithHero .imEnqEyebrow {
+    font-size: 0.75rem;
+  }
+
+  .imEnqWithHero .imEnqClose {
+    z-index: 1;
+  }
+
+}
+
+@media (width > 768px) {
+  .imEnqWithHero {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 24px;
+  }
+
+  .imEnqMedia {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+
+  .imEnqContactLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .imEnqContactLinks a {
+    display: inline-flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 10px;
+    border: 1px solid var(--theme-border, #e8dfce);
+    border-radius: 8px;
+    color: var(--theme-ink, #1c1f24);
+    background: var(--theme-soft, #faf7f0);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .imEnqContactLinks a:hover {
+    border-color: var(--theme-accent, #dcaa4c);
+  }
+
+  .imEnqContactLinks a:first-child svg {
+    color: #16823a;
+  }
+
+  .imEnqWithHero .imEnqHead {
+    padding-inline-end: 46px;
+  }
+
+  .imEnqWithHero .imEnqClose {
+    top: 22px;
+    right: 32px;
+    z-index: 1;
+  }
+
+  .imEnqHero:not(.imEnqHeroInline) {
+    aspect-ratio: auto;
+  }
+
+  .imEnqHero:not(.imEnqHeroInline)::before {
+    content: none;
+  }
+
+  .imEnqHero:not(.imEnqHeroInline) img {
+    object-position: center 35%;
   }
 }
 
@@ -598,10 +665,12 @@
 .imEnqConsent {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 7px;
   margin: 2px 0 4px;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: left;
   color: var(--theme-body, #4b5563);
   cursor: pointer;
 }
@@ -617,9 +686,9 @@
 
 .imEnqConsent svg {
   color: #1a8a38;
-  font-size: 15px;
-  vertical-align: -2px;
-  margin-right: 4px;
+  font-size: 12px;
+  vertical-align: -1px;
+  margin-right: 3px;
 }
 
 .imEnqTerms {

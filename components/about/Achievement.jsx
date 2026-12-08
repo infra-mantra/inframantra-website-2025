@@ -3,10 +3,11 @@ import React, { useEffect, useRef, useState } from "react";
 import CountUp from "react-countup";
 import styles from "./HeroSection.module.css";
 import { FcApproval } from "react-icons/fc";
+import { CUSTOMER_COUNT, DEVELOPER_PARTNER_COUNT } from "../lib/siteConfig.js";
 
 const stats = [
-  { end: 50, suffix: "+", label: "Developer partners" },
-  { end: 3500, suffix: "+", label: "Happy Customers" },
+  { end: DEVELOPER_PARTNER_COUNT, suffix: "+", label: "Developer partners" },
+  { end: CUSTOMER_COUNT, suffix: "+", label: "Happy Customers" },
   { end: 170, suffix: "+", label: "Amazing Team Members" },
   { end: 50, suffix: "+", label: "Awards & Recognition" },
 ];

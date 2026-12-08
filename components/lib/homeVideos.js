@@ -50,6 +50,17 @@ const toReviewVideo = (v) => ({
 // A row with no video id would render a card with a broken thumbnail.
 const playable = (v) => Boolean(v.id || v.url);
 
+const campaignVideos = (rows, section) => rows
+  .filter((v) => v.section === section && v.platform === "youtube" &&
+    /^[A-Za-z0-9_-]{11}$/.test(v.videoId || "") && v.title)
+  .map((v) => ({
+    id: v.videoId,
+    title: v.title,
+    label: v.title,
+    category: v.category || "",
+    thumb: v.thumb || `https://i.ytimg.com/vi/${v.videoId}/hqdefault.jpg`,
+  }));
+
 /*
   A page regeneration waits on this. The /home call it runs beside has no
   timeout, but a hung video API must not be able to hold the whole home page
@@ -59,19 +70,19 @@ const playable = (v) => Boolean(v.id || v.url);
 const TIMEOUT_MS = 5000;
 
 /**
- * @returns {{ shorts: Array|null, testimonials: Array|null }}
+ * @returns {{ shorts: Array|null, testimonials: Array|null, culture: Array|null, ambassador: Array|null }}
  *   Each list is null when the API failed or returned nothing for that section,
  *   so the caller can fall back per rail rather than all-or-nothing.
  */
 export async function fetchHomeVideos() {
-  const empty = { shorts: null, testimonials: null };
+  const empty = { shorts: null, testimonials: null, culture: null, ambassador: null };
   if (!process.env.apiUrl1) return empty;
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
 
   try {
-    // One request for both rails; split here rather than calling twice.
+    // Keep every video rail in one request.
     const res = await fetch(`${process.env.apiUrl1}/video/get?isActive=true`, {
       signal: controller.signal,
     });
@@ -85,10 +96,14 @@ export async function fetchHomeVideos() {
       .filter((v) => v.section === "testimonial")
       .map(toReviewVideo)
       .filter(playable);
+    const culture = campaignVideos(rows, "culture");
+    const ambassador = campaignVideos(rows, "ambassador");
 
     return {
       shorts: shorts.length ? shorts : null,
       testimonials: testimonials.length ? testimonials : null,
+      culture: culture.length ? culture : null,
+      ambassador: ambassador.length ? ambassador : null,
     };
   } catch (err) {
     // Never fail the build over a video rail. The bundled lists render instead.

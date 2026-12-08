@@ -15,3 +15,8 @@ export const TEL_HREF = `tel:${PHONE_TEL}`;
 
 /** Plain WhatsApp chat link (no pre-filled text). */
 export const WHATSAPP_URL = `https://wa.me/${PHONE_DIGITS}`;
+
+export const CUSTOMER_COUNT = 10000;
+export const DEVELOPER_PARTNER_COUNT = 150;
+export const CUSTOMER_COUNT_LABEL = `${CUSTOMER_COUNT.toLocaleString("en-IN")}+`;
+export const DEVELOPER_PARTNER_COUNT_LABEL = `${DEVELOPER_PARTNER_COUNT.toLocaleString("en-IN")}+`;

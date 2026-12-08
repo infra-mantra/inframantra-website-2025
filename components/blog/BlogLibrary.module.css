@@ -1,15 +1,30 @@
+.journalTheme {
+  --journal-page: var(--theme-page, #fff);
+  --journal-surface: var(--theme-surface, var(--color-surface));
+  --journal-soft: var(--theme-soft, #faf7f0);
+  --journal-ink: var(--theme-ink, var(--color-ink));
+  --journal-body: var(--theme-body, var(--color-body));
+  --journal-muted: var(--theme-muted, var(--color-ink-muted));
+  --journal-line: var(--theme-border, var(--color-border));
+  --journal-accent: var(--theme-accent-text, #895b10);
+  --journal-heading: var(--font-body);
+  background: var(--journal-page);
+  color: var(--journal-ink);
+  font-family: var(--font-body);
+}
+
+:global(:root[data-theme="onyx"]) .journalTheme {
+  --journal-page: #0b0b0b;
+  --journal-surface: #151412;
+  --journal-soft: #1d1913;
+  --journal-line: #52432a;
+  --journal-heading: Georgia, "Times New Roman", serif;
+}
+
 .journalPage {
-  --journal-surface: var(--theme-surface, #fff);
-  --journal-soft: var(--theme-soft, #f6f1e7);
-  --journal-ink: var(--theme-ink, #201c17);
-  --journal-muted: var(--theme-muted, #645a4b);
-  --journal-line: var(--theme-border, #e3dbce);
-  --journal-accent: var(--theme-accent-text, #755016);
   width: min(100% - 48px, 1200px);
   margin-inline: auto;
   padding-block: 20px 48px;
-  color: var(--journal-ink);
-  font-family: var(--font-body, sans-serif);
 }
 
 .journalBrandingBanner {
@@ -44,6 +59,13 @@ img.journalBrandingBanner {
   justify-content: space-between;
 }
 
+.journalMasthead {
+  padding: 12px 16px;
+  border: 1px solid var(--journal-line);
+  border-radius: 14px;
+  background: var(--journal-soft);
+}
+
 .journalBrand > img {
   width: 150px;
   height: 30px;
@@ -57,18 +79,21 @@ img.journalBrandingBanner {
 
 .journalPage :is(h1, h2, h3) {
   margin: 0;
-  color: inherit;
+  color: var(--journal-ink);
   font-family: inherit;
   font-weight: var(--fw-semibold, 500);
-  line-height: 1.3;
+  line-height: var(--lh-tight);
 }
 
 .journalPage :is(h1, h2) {
+  font-family: var(--journal-heading);
   font-size: var(--fs-h2, 20px);
+  letter-spacing: var(--ls-heading);
 }
 
 .journalPage h3 {
-  font-size: var(--fs-card-title, 16px);
+  font-size: var(--fs-subtitle);
+  line-height: 1.45;
 }
 
 .journalPage :is(a, button):focus-visible {
@@ -134,7 +159,7 @@ img.journalBrandingBanner {
   background: transparent;
   color: var(--journal-ink);
   font: inherit;
-  font-size: 13px;
+  font-size: var(--fs-subtitle);
   cursor: pointer;
 }
 
@@ -146,7 +171,7 @@ img.journalBrandingBanner {
 
 .journalFilters button[aria-pressed="true"] {
   border-bottom-color: var(--journal-accent);
-  font-weight: 600;
+  font-weight: var(--fw-medium);
 }
 
 .journalFrontPage {
@@ -162,7 +187,7 @@ img.journalBrandingBanner {
 .journalHeadlines {
   overflow: hidden;
   border: 1px solid var(--journal-line);
-  border-radius: 9px;
+  border-radius: 14px;
   background: var(--journal-surface);
 }
 
@@ -198,9 +223,9 @@ img.journalBrandingBanner {
 
 .journalLead h2 {
   color: var(--journal-ink);
-  font-size: clamp(22px, 2.2vw, 32px);
-  font-weight: 650;
-  line-height: 1.15;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
 }
 
 .journalLead .journalFeatureLabel {
@@ -214,8 +239,8 @@ img.journalBrandingBanner {
   gap: 8px;
   margin-top: 4px;
   color: var(--journal-accent);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
 }
 
 .journalLead:is(:hover, :focus-visible) .journalReadStory {
@@ -232,8 +257,8 @@ img.journalBrandingBanner {
 .journalFeatureLabel,
 .journalMeta > span {
   color: var(--journal-accent);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 11px;
+  font-weight: var(--fw-medium);
 }
 
 .journalImage {
@@ -289,17 +314,14 @@ img.journalBrandingBanner {
   padding-block: 8px;
 }
 
-.journalHeadlines h3 {
-  font-size: 14px;
-}
-
 .journalMeta {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 2px 9px;
   color: var(--journal-muted);
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: var(--fw-light);
 }
 
 .journalFeedHeader {
@@ -309,7 +331,7 @@ img.journalBrandingBanner {
 .journalFeedHeader p {
   margin: 0;
   color: var(--journal-muted);
-  font-size: 12px;
+  font-size: var(--fs-small);
 }
 
 .journalGrid {
@@ -336,9 +358,10 @@ img.journalBrandingBanner {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   margin: 0;
-  color: var(--journal-muted);
-  font-size: 13px;
-  line-height: 1.45;
+  color: var(--journal-body);
+  font-size: var(--fs-subtitle);
+  font-weight: var(--fw-light);
+  line-height: var(--lh-body);
 }
 
 .journalEmpty,
@@ -366,7 +389,7 @@ img.journalBrandingBanner {
   background: var(--journal-surface);
   color: var(--journal-accent);
   font: inherit;
-  font-size: 14px;
+  font-size: var(--fs-button);
   cursor: pointer;
 }
 
@@ -377,13 +400,13 @@ img.journalBrandingBanner {
 }
 
 @media (max-width: 640px) {
-  .journalPage { width: calc(100% - 28px); padding-top: 14px; }
+  .journalPage { width: calc(100% - 32px); padding-top: 14px; }
   img.journalBrandingBanner { transform: scale(1.14); transform-origin: 28% 40%; }
-  .journalMasthead { flex-direction: column; align-items: stretch; gap: 10px; }
+  .journalMasthead { flex-direction: column; align-items: stretch; gap: 10px; padding: 12px; }
   .journalBrand > img { width: 118px; height: 25px; }
   .journalSearch { width: 100%; }
   .journalFilters { gap: 0; margin-block: 10px 14px; }
-  .journalFilters button { padding-inline: 6px; font-size: 12px; }
+  .journalFilters button { padding-inline: 6px; font-size: var(--fs-small); }
   .journalFrontPage,
   .journalGrid { grid-template-columns: minmax(0, 1fr); }
   .journalFrontPage { gap: 12px; margin-bottom: 16px; }

@@ -1,5 +1,6 @@
 import React from "react";
 import styles from "./WhyChooseUsSection.module.css";
+import { CUSTOMER_COUNT_LABEL, DEVELOPER_PARTNER_COUNT_LABEL } from "../../lib/siteConfig.js";
 
 const PILLARS = [
   {
@@ -80,9 +81,9 @@ const PILLARS = [
 ];
 
 const TRUST_STATS = [
-  { value: "10,000+", label: "Happy Homeowners", gold: true },
+  { value: CUSTOMER_COUNT_LABEL, label: "Happy Homeowners", gold: true },
   { value: "₹3,000+ Cr", label: "Property Delivered", gold: false },
-  { value: "150+", label: "Tier-1 Developers", gold: false },
+  { value: DEVELOPER_PARTNER_COUNT_LABEL, label: "Tier-1 Developers", gold: false },
   { value: "4.9 / 5.0", label: "★ Client Rating", gold: true },
   { value: "100%", label: "RERA Verified", gold: false },
 ];
@@ -100,7 +101,7 @@ export default function WhyChooseUsSection() {
             Why Choose <span className={styles.whyTitleHighlight}>Inframantra</span>
           </h2>
           <p className={styles.whySubtitle}>
-            Discover why over 10,000+ discerning homebuyers and investors choose us as India&apos;s most trusted luxury real estate advisory — with 100% transparency, zero brokerage, and expert guidance.
+            Discover why {CUSTOMER_COUNT_LABEL} discerning homebuyers and investors choose us as India&apos;s most trusted luxury real estate advisory — with 100% transparency, zero brokerage, and expert guidance.
           </p>
         </div>
 

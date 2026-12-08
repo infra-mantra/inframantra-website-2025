@@ -112,7 +112,7 @@ function Home({ allData, videos }) {
     <Wrapper
       title={"INFRAMANTRA - Making Realty A Reality For You"}
       description={
-        "INFRAMANTRA is a Real Estate Firm that helps to Build Value on Residential and Commercial properties. We work with the top Builders in Gurgaon, Pune, and Noida."
+        "INFRAMANTRA is a real estate proptech advisory firm that helps to Build Value on Residential and Commercial properties. We work with the top Builders in Gurgaon, Pune, and Noida."
       }
       keyword={
         "InfraMantra, Residential Properties, Commercial Properties,  Apartments, Flats, Buy flat in gurgaon, buy property in gurgaon,gurgaon property prices, Apartments for sale in gurugram, buy apartment in gurgaon, buy Properties in gurgaon, real estate in gurgaon, best property to buy in gurgaon, noida   apartment for sale, Pune property prices, buy property noida, buy residential property in pune, Property for purchase in gurugram"
@@ -157,7 +157,7 @@ function Home({ allData, videos }) {
         <StatisticalInsightsSection />
       </LazyOnVisible>
       <LazyOnVisible minHeight={[640, 680, 560]} placeholder={<GallerySkeleton />}>
-        <ImageGallerySection />
+        <ImageGallerySection cultureVideos={videos.culture} ambassadorVideos={videos.ambassador} />
       </LazyOnVisible>
       <LazyOnVisible minHeight={[935, 1012, 660]} placeholder={<ReviewsSkeleton />}>
         <ReviewsWall current={allData.testimonial} videos={videos.testimonials} />

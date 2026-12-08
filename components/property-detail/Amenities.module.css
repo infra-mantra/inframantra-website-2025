@@ -237,10 +237,10 @@
 }
 
 /* Compact amenity tiles without shrinking labels below a readable size. */
-.amenities-container .amenities-grid { gap: 8px; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); }
+.amenities-container .amenities-grid { gap: 8px; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 .amenities-container .amenities-grid .amenity-item { gap: 6px; padding: 9px 6px; border-radius: 12px; }
 .amenities-container .amenity-item :global(.amenity-icon) { width: 44px; height: 44px; padding: 8px; }
 .amenities-container .amenity-item :global(.amenity-label) { font-size: 12px; line-height: 1.25; }
 @media (max-width: 768px) {
-  .amenities-container .amenities-grid { width: 100%; grid-template-columns: repeat(auto-fit, minmax(82px, 1fr)); gap: 7px; }
+  .amenities-container .amenities-grid { width: 100%; grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 7px; }
 }

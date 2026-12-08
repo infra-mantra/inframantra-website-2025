@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import PropertyWrapper from "./PropertyWrapper.jsx";
+import PropertyEnquiryArtwork from "./PropertyEnquiryArtwork.jsx";
 import ReCAPTCHA from "react-google-recaptcha";
 import PhoneInput from "react-phone-input-2";
 import "react-phone-input-2/lib/style.css";
@@ -10,8 +11,9 @@ import fld from "../shared/forms/formFields.module.css";
 import Ajax1 from "../lib/ajax1.js";
 import { toast } from "react-toastify";
 import { useRouter } from "next/router";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { useRecaptchaEnabled } from "../lib/recaptcha.js";
+import { PHONE_TEL, TEL_HREF, WHATSAPP_URL } from "../lib/siteConfig.js";
 
 const contactFormStyles = {
   textField: {
@@ -32,44 +34,6 @@ const contactFormStyles = {
   },
 };
 
-// The CMS stores configuration as one free-text string per project, and the
-// feed is inconsistent: "3/4 BHK", " 3.5/4.5/5.5 BHK   ", "5.5 BHK",
-// "2/3/4 BHK/Penthouse". Only the final segment usually carries the unit, so
-// split on "/", then give the bare numbers the unit the last one declared.
-// Non-numeric segments (Penthouse, Villa) are labels in their own right.
-const DEFAULT_CONFIGURATIONS = ["2BHK", "3BHK", "4BHK", "5BHK", "Penthouse"];
-
-export function parseConfigurations(configuration) {
-  if (typeof configuration !== "string" || !configuration.trim()) {
-    return DEFAULT_CONFIGURATIONS;
-  }
-
-  const parts = configuration
-    .split("/")
-    .map((x) => x.trim())
-    .filter(Boolean);
-  if (!parts.length) return DEFAULT_CONFIGURATIONS;
-
-  // Take the unit from the first segment that actually pairs a number with a
-  // word ('4 BHK'), NOT from the end of the string — in '2/3/4 BHK/Penthouse'
-  // the trailing word is a separate label and would turn '2' into '2 Penthouse'.
-  const unitSource = parts.find((x) => /^[d.]+s*[a-zA-Z]/.test(x));
-  const unit = unitSource ? unitSource.replace(/^[d.]+s*/, "").trim() : "BHK";
-
-  const out = [];
-  for (const part of parts) {
-    if (/^[d.]+$/.test(part)) {
-      out.push(part + " " + unit); // '3'   -> '3 BHK'
-    } else if (/^[d.]+s*[a-zA-Z]/.test(part)) {
-      out.push(part.replace(/s+/g, " ")); // '4 BHK' -> '4 BHK'
-    } else {
-      out.push(part); // 'Penthouse'
-    }
-  }
-
-  const unique = [...new Set(out)];
-  return unique.length ? unique : DEFAULT_CONFIGURATIONS;
-}
 /*
   `name` does two jobs: it is the heading AND the projectName sent with the
   lead. That is fine when it is a property name, but a caller whose lead label
@@ -79,11 +43,6 @@ export function parseConfigurations(configuration) {
 */
 function PropertyPageFloatingContact({
   name,
-  heroImage,
-  propertyType,
-  // Raw CMS string for this project, e.g. "3.5/4.5 BHK". Falls back to the
-  // generic 2/3/4 BHK set when the feed omits it.
-  configuration,
   // Supplied when this form is shown inside the enquiry modal. Rendered inline
   // on the property page, where there is nothing to close, it stays undefined.
   onClose,
@@ -116,8 +75,6 @@ function PropertyPageFloatingContact({
     configuration: "",
   });
 
-  const [selectedConfigurations, setSelectedConfigurations] = useState([]);
-
   /*
     This form collected a phone number with no consent capture at all, while
     CtaForHome, SinglePropertyCta, CTANEW, POPUPCTA and StickyProperty all take
@@ -142,14 +99,6 @@ function PropertyPageFloatingContact({
     });
   };
 
-  const handleCheckboxChange = (e) => {
-    const { value, checked } = e.target;
-
-    setSelectedConfigurations((prev) =>
-      checked ? [...prev, value] : prev.filter((item) => item !== value)
-    );
-  };
-
   const handleCaptchaChange = (token) => {
     setCaptchaToken(token);
   };
@@ -172,7 +121,6 @@ function PropertyPageFloatingContact({
         url: "/enquiry/project",
         data: {
           ...formData,
-          configuration: selectedConfigurations.join(", "),
           message: whatsappConsent,
           captchaToken: token,
         },
@@ -194,27 +142,31 @@ function PropertyPageFloatingContact({
   };
 
   return (
-    <PropertyWrapper>
-      <form className={styles.imEnqForm} onSubmit={handleSubmit}>
-        {onClose && (
-          <button
-            type="button"
-            className={styles.imEnqClose}
-            onClick={onClose}
-            aria-label="Close enquiry form"
-          >
-            &times;
-          </button>
-        )}
-
-        {/* Opt-in: only callers that pass heroImage get the band, so the compact
-            form the property and blog cards open is unchanged. */}
-        {heroImage && (
-          <div className={styles.imEnqHero}>
-            <img src={heroImage} alt="Guru Randhawa, Inframantra brand ambassador" />
+    <PropertyWrapper className={onClose ? styles.imEnqWithHero : undefined}>
+      {onClose && (
+        <div className={styles.imEnqMedia}>
+          <PropertyEnquiryArtwork />
+          <div className={styles.imEnqContactLinks}>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+              <FaWhatsapp aria-hidden="true" /> WhatsApp
+            </a>
+            <a href={TEL_HREF}>
+              <FaPhoneAlt aria-hidden="true" /> {PHONE_TEL.replace(/^(\+91)(\d{5})(\d{5})$/, "$1 $2 $3")}
+            </a>
           </div>
-        )}
-
+        </div>
+      )}
+      {onClose && (
+        <button
+          type="button"
+          className={styles.imEnqClose}
+          onClick={onClose}
+          aria-label="Close enquiry form"
+        >
+          &times;
+        </button>
+      )}
+      <form className={styles.imEnqForm} onSubmit={handleSubmit}>
         <header className={styles.imEnqHead}>
           <h2 className={styles.imEnqTitle}>Please share your contact details</h2>
           <p className={styles.imEnqEyebrow}>To unlock exclusive deals</p>
@@ -275,29 +227,6 @@ function PropertyPageFloatingContact({
             </label>
           </div>
         </div>
-
-        {propertyType != "Commercial" ? (
-          <fieldset style={{ border: 0, padding: 0, margin: 0 }}>
-            <legend className={fld.imFldGroupLabel}>I&rsquo;m looking for</legend>
-            <div className={fld.imFldChips}>
-              {parseConfigurations(configuration).map((cfg) => (
-                <label className={fld.imFldChip} key={cfg}>
-                  {/* The pill is the control. A drawn checkbox square sat inside it
-                        before, which is what most dated these forms; the input is now
-                        off-screen but still focusable, and its :checked state styles
-                        the pill. */}
-                  <input
-                    type="checkbox"
-                    value={cfg}
-                    checked={selectedConfigurations.includes(cfg)}
-                    onChange={handleCheckboxChange}
-                  />
-                  <span className={fld.imFldChipText}>{cfg}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        ) : null}
 
         <div className={styles.imEnqFoot}>
           <div className="recaptcha-container">

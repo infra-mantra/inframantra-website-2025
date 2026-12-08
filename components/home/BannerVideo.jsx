@@ -2,12 +2,21 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import styles from "./Banner.module.css";
-import { BRAND, BRAND_AMBASSADOR, PROJECTS, PHOTO_VERSION } from "./heroProjects";
-import { BrandScene, BrandCopy } from "./BrandSlide";
+import {
+  BRAND,
+  BRAND_AMBASSADOR,
+  CONCERT_BANNER_DESKTOP_SIZES,
+  CONCERT_BANNER_DESKTOP_SRCSET,
+  CONCERT_BANNER_MOBILE_SRCSET,
+  CONCERT_BANNER_SRC,
+  PROJECTS,
+  PHOTO_VERSION,
+} from "./heroProjects";
+import { BrandScene, BrandCopy, BRAND_CITY_MS } from "./BrandSlide";
 
 /*
-  Home hero banner: an Inframantra brand slide first, then one slide per
-  project (data in ./heroProjects.js).
+  Home hero banner: concert artwork, then Inframantra brand and project slides
+  (project data in ./heroProjects.js).
 
   Each slide renders two layouts; CSS shows the right one for the screen:
     - Desktop (wider than 1180px): the 3:1 photo with the copy on it   <HeroOverlay>
@@ -20,10 +29,17 @@ import { BrandScene, BrandCopy } from "./BrandSlide";
 
 const SLIDE_MS = 5000; // default time per slide (a slide can set its own `durationMs`)
 const IMG = "/banner/hero";
-const SLIDES = [BRAND, BRAND_AMBASSADOR, ...PROJECTS];
+const CONCERT = {
+  key: "sirra-era-concert",
+  name: "Saregama Live’s Sirra Era concert with Guru Randhawa",
+  image: CONCERT_BANNER_SRC,
+  durationMs: 6000,
+  mobile: { bg: "#041b20" },
+};
+const SLIDES = [CONCERT, BRAND, BRAND_AMBASSADOR, ...PROJECTS];
 
 // Where a click on the banner goes for a slide.
-const slideLink = (p) => p.href || `/property/${p.slug}`;
+const slideLink = (p) => p.href || (p.slug ? `/property/${p.slug}` : undefined);
 
 const PinIcon = () => (
   <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
@@ -274,8 +290,13 @@ function BrandAmbassadorSlide({ p, priority }) {
     <div className={styles.brandAmbassadorSlide}>
       <picture className={styles.brandAmbassadorPicture}>
         <source
-          media="(max-width: 1180px)"
+          media="(min-width: 601px) and (max-width: 1180px)"
           srcSet={`/banner/banner-750x436.webp${PHOTO_VERSION}`}
+          sizes="100vw"
+        />
+        <source
+          media="(max-width: 600px)"
+          srcSet={`${IMG}/brand-ambassador-portrait-640.webp 640w, ${IMG}/brand-ambassador-portrait-1120.webp 1120w`}
           sizes="100vw"
         />
         <source
@@ -287,7 +308,7 @@ function BrandAmbassadorSlide({ p, priority }) {
           src={`${IMG}/brand-ambassador-d1920.webp${PHOTO_VERSION}`}
           srcSet={`${IMG}/brand-ambassador-d1920.webp${PHOTO_VERSION}`}
           sizes="100vw"
-          alt="Inframantra Real Estate Guidance Banner"
+          alt="Inframantra brand ambassador Guru Randhawa. Real value. Expert guidance. 0% brokerage. 100% trust."
           className={styles.brandAmbassadorImg}
           draggable="false"
           width="1920"
@@ -302,12 +323,38 @@ function BrandAmbassadorSlide({ p, priority }) {
 }
 
 // Everything inside one slide. Also used by the Featured Project card.
-export function HeroSlide({ p, priority = false }) {
+export function HeroSlide({ p, priority = false, brandCycle }) {
+  if (p.image) {
+    return (
+      <picture className={styles.concertArtwork}>
+        <source
+          media="(max-width: 768px)"
+          srcSet={CONCERT_BANNER_MOBILE_SRCSET}
+          sizes="100vw"
+          width={780}
+          height={650}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className={styles.concertBannerImg}
+          src={p.image}
+          srcSet={CONCERT_BANNER_DESKTOP_SRCSET}
+          sizes={CONCERT_BANNER_DESKTOP_SIZES}
+          alt="Saregama Live presents Sirra Era with Guru Randhawa. December 12, 2026, at JLN Stadium, New Delhi. Co-powered by Inframantra."
+          width={1440}
+          height={480}
+          draggable="false"
+          loading={priority ? "eager" : "lazy"}
+          fetchpriority={priority ? "high" : "low"}
+        />
+      </picture>
+    );
+  }
   if (p.isBrand) {
     return (
       <>
         <BrandScene priority={priority} />
-        <BrandCopy p={p} />
+        <BrandCopy p={p} cycle={brandCycle} />
       </>
     );
   }
@@ -339,6 +386,16 @@ export function slideClasses(index, active, prev) {
 const BannerVideo = () => {
   // `active` = slide on screen, `prev` = slide fading out underneath it (-1 = none).
   const [{ active, prev }, setSlide] = useState({ active: 0, prev: -1 });
+  const [cityIndex, setCityIndex] = useState(0);
+  const [cityPaused, setCityPaused] = useState(false);
+  const brandActive = SLIDES[active].isBrand;
+  const activeLink = slideLink(SLIDES[active]);
+  const arrowPosition = SLIDES[active].image ? styles.concertBannerArrow : "";
+  const brandCycle = {
+    index: cityIndex,
+    running: brandActive && !cityPaused,
+    onHover: setCityPaused,
+  };
 
   // Mount neighbouring slides after first paint so their images can load before autoplay.
   const [showSlides, setShowSlides] = useState(false);
@@ -366,6 +423,8 @@ const BannerVideo = () => {
 
   const goTo = (index) => {
     const next = (index + SLIDES.length) % SLIDES.length;
+    if (SLIDES[next].isBrand) setCityIndex(0);
+    setCityPaused(false);
     setShowSlides(true);
     setMounted((current) => current.has(next) ? current : new Set([...current, next]));
     setSlide(({ active: current }) => {
@@ -379,15 +438,21 @@ const BannerVideo = () => {
   const [restart, setRestart] = useState(0);
   const restartClock = () => setRestart((n) => n + 1);
   useEffect(() => {
-    if (document.hidden) {
+    if (document.hidden || (brandActive && cityPaused)) {
       return undefined;
     }
+    const duration = brandActive ? BRAND_CITY_MS : SLIDES[active].durationMs || SLIDE_MS;
     const timer = setTimeout(() => {
-      if (!document.hidden && !holding.current) goTo(active + 1);
-    }, SLIDES[active].durationMs || SLIDE_MS);
+      if (document.hidden || holding.current) return;
+      if (brandActive && cityIndex + 1 < BRAND.places.length) {
+        setCityIndex(cityIndex + 1);
+      } else {
+        goTo(active + 1);
+      }
+    }, duration);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active, restart]);
+  }, [active, restart, cityIndex, cityPaused]);
   useEffect(() => {
     const onVisible = () => !document.hidden && restartClock();
     document.addEventListener("visibilitychange", onVisible);
@@ -417,7 +482,7 @@ const BannerVideo = () => {
       touch.current.swiped = false;
       return;
     }
-    window.location.href = slideLink(SLIDES[active]);
+    if (activeLink) window.location.href = activeLink;
   };
 
   return (
@@ -426,22 +491,23 @@ const BannerVideo = () => {
         <div className={styles.slideshow}>
           {/* First slide, painted immediately (the page's main image). */}
           <div
-            className={`${styles.slideBase} bsLive bsBase`}
+            className={`${styles.slideBase} ${styles.concertBanner} bsLive bsBase`}
             style={{ "--mbg": SLIDES[0].mobile.bg }}
+            aria-hidden={active !== 0}
           >
             <HeroSlide p={SLIDES[0]} priority />
           </div>
 
           {showSlides &&
             SLIDES.map((p, index) =>
-              mounted.has(index) ? (
+              mounted.has(index) && !(index === 0 && active === 0 && prev === -1) ? (
                 <div
                   key={p.key}
-                  className={`${slideClasses(index, active, prev)} ${p.isBrandImage ? styles.slideBrandAmbassador : ""}`}
+                  className={`${slideClasses(index, active, prev)} ${p.isBrandImage ? styles.slideBrandAmbassador : ""} ${p.image ? styles.concertBanner : ""}`}
                   style={{ "--mbg": p.mobile.bg }}
                   aria-hidden={index !== active}
                 >
-                  <HeroSlide p={p} />
+                  <HeroSlide p={p} brandCycle={p.isBrand ? brandCycle : undefined} />
                 </div>
               ) : null
             )}
@@ -450,25 +516,25 @@ const BannerVideo = () => {
 
       {/* Tap/click area over the banner (stops above the search bar). */}
       <div
-        className={styles.clickLayer}
+        className={activeLink ? styles.clickLayer : `${styles.clickLayer} ${styles.clickLayerStatic}`}
         onClick={openProject}
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
         onTouchCancel={resumeAfterTouch}
-        role="link"
-        aria-label={`Open ${SLIDES[active].name}`}
+        role={activeLink ? "link" : undefined}
+        aria-label={activeLink ? `Open ${SLIDES[active].name}` : undefined}
       />
 
       <SlideArrow
         direction="prev"
         label="Previous slide"
-        className={styles.heroArrowLeft}
+        className={`${styles.heroArrowLeft} ${arrowPosition}`}
         onClick={() => goTo(active - 1)}
       />
       <SlideArrow
         direction="next"
         label="Next slide"
-        className={styles.heroArrowRight}
+        className={`${styles.heroArrowRight} ${arrowPosition}`}
         onClick={() => goTo(active + 1)}
       />
     </>

@@ -51,7 +51,7 @@ function BlogsMedia() {
 
   return (
     <section className={style.blogsMediaSectionWrapper} aria-labelledby="home-media-title">
-      {/* Section header: eyebrow + title on the left, "View all" on the right */}
+      {/* Section heading and link to the full story library. */}
       <div className={style.bmHead} data-reveal>
         <div>
           <h2 id="home-media-title" className={style.bmTitle}>
@@ -82,9 +82,9 @@ function BlogsMedia() {
                   <div className={style.bmImg}>
                     <Image
                       src={media?.source_url || "/placeholder.jpg"}
-                      alt={title}
+                      alt=""
                       layout="fill"
-                      objectFit="cover"
+                      objectFit="contain"
                       sizes="(max-width: 767px) 80vw, (max-width: 1023px) 45vw, 320px"
                     />
                   </div>

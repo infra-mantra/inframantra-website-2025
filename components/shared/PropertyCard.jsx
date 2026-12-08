@@ -196,7 +196,6 @@ export default function PropertyCard({ property }) {
           <CustomBackdrop open={enquiryOpen} onClose={() => setEnquiryOpen(false)}>
             <PropertyPageFloatingContact
               name={property.name}
-              configuration={property.configuration}
               onClose={() => setEnquiryOpen(false)}
             />
           </CustomBackdrop>,

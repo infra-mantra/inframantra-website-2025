@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import styles from "./TestimonialsCard.module.css";
 
-const MAX_CHARS = 240; // longer quotes get a "Read more" toggle
-
 const embedFor = (id) =>
   `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
 
@@ -47,7 +45,6 @@ const QuoteIcon = () => (
 );
 
 function TestimonialCard({ data }) {
-  const [expanded, setExpanded] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
   const [isPlayingVideo, setIsPlayingVideo] = useState(false);
 
@@ -140,7 +137,6 @@ function TestimonialCard({ data }) {
 
   // Standard Text or Google Review Card
   const text = (data.description || data.text || "").trim();
-  const isLong = text.length > MAX_CHARS;
   const showImage = data.image && !imageFailed;
   const isGoogle = data.source === "google";
   const initials = getInitials(data.name || "Client");
@@ -171,21 +167,9 @@ function TestimonialCard({ data }) {
       </div>
 
       {/* Testimonial Quote */}
-      <p className={`${styles.tstText} ${isLong && !expanded ? styles.tstClamped : ""}`}>
+      <p className={styles.tstText}>
         {text}
       </p>
-
-      {/* Read More / Show Less Toggle */}
-      {isLong && (
-        <button
-          type="button"
-          className={styles.tstReadMore}
-          onClick={() => setExpanded(!expanded)}
-          aria-expanded={expanded}
-        >
-          {expanded ? "Show less" : "Read full story →"}
-        </button>
-      )}
 
       {/* Author Footer */}
       <footer className={styles.tstAuthor}>
