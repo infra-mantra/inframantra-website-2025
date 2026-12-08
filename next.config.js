@@ -103,7 +103,7 @@ const nextConfig = {
 
   env: {
     apiUrl: 'https://api.inframantra.com/api',
-    apiUrl1:  'http://localhost:5001/api/v1',
+    apiUrl1: 'https://api.inframantra.com/api/v1',
     NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: 'AIzaSyDh6uhpwkkniyiztlDDWEHO7Ph_sBxuJFw',
   },
 
