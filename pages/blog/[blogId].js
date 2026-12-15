@@ -7,15 +7,28 @@ import Wrapper from "../../components/shared/Wrapper.jsx";
 import PageHeader from "../../components/shared/BlogPageHeader.jsx";
 import BlogContent from "../../components/blog/BlogContent.jsx";
 import ArticleSchema from "../../components/shared/ArticleSchema.jsx";
-import BrandingBanner from "../../components/shared/BrandingBanner.jsx";
 
 const BlogDetail = ({ allData }) => {
-  // getStaticProps deliberately returns `allData: null` as a soft fallback when
-  // the CMS fetch fails (rather than notFound), so this has to tolerate null —
-  // destructuring it directly threw "Cannot destructure property 'detail' of
-  // 'allData' as it is null" and failed the whole `next build`.
-  const { detail, recent, related, source } = allData || {};
   const router = useRouter();
+  const [recovered, setRecovered] = useState(null);
+  const blogId = router.query.blogId;
+  const retry = recovered?.slug === blogId ? recovered : null;
+  const { detail, recent } = allData || retry || {};
+
+  useEffect(() => {
+    if (allData || !router.isReady || !blogId) return;
+    const controller = new AbortController();
+    loadArticle(blogId, controller.signal)
+      .then((article) => {
+        if (!controller.signal.aborted && article) {
+          setRecovered({ ...article, slug: blogId, recent: [] });
+        }
+      })
+      .catch((error) => {
+        if (!controller.signal.aborted) console.warn("Article retry failed:", error.message);
+      });
+    return () => controller.abort();
+  }, [allData, blogId, router.isReady]);
 
   const { id, blogType, slug } = detail || {};
 
@@ -92,7 +105,6 @@ const BlogDetail = ({ allData }) => {
       >
         <ArticleSchema detail={detail} type="BlogPosting" path={`/blog/${slug}`} />
         <PageHeader data={{ ...headerData, image: headerData.image || headerData.thumbnail }} />
-        <BrandingBanner compact />
         <BlogContent
           detailContent={detail}
           name={detail.name}
@@ -119,29 +131,113 @@ export async function getStaticPaths() {
   return { paths: [], fallback: "blocking" };
 }
 
-export async function getStaticProps({ params }) {
-  const slug = params.blogId;
+async function loadWordPressArticle(slug, signal) {
+  const response = await fetch(
+    `https://cms.inframantra.com/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed`,
+    { signal }
+  );
+  if (!response.ok) throw new Error(`WordPress HTTP ${response.status}`);
+  const posts = await response.json();
+  if (!Array.isArray(posts)) throw new Error("Invalid WordPress response");
+  const post = posts.find((item) => item?.slug === slug);
+  if (!post) return null;
+  const media = post._embedded?.["wp:featuredmedia"]?.[0] || {};
+  const yoast = post.yoast_head_json || {};
 
-  // ---------------- CMS Fetch ----------------
+  return {
+    title: post.title?.rendered?.replace(/<[^>]*>/g, "") || "",
+    description:
+      (post.content?.rendered || "")
+        .replace(/id="h-([^"]+)"/g, 'id="$1"')
+        .replace(/href="#h-([^"]+)"/g, 'href="#$1"') || "",
+    metaTitle: yoast.title || post.title?.rendered || "",
+    metaDescription: yoast.description || post.excerpt?.rendered || "",
+    metaKeyword: post.meta?._yoast_wpseo_focuskw || "",
+    image: yoast.og_image?.[0]?.url || media.source_url || "",
+    thumbnail: yoast.og_image?.[0]?.url || media.source_url || "",
+    imageAlt: media.alt_text || "",
+    date: moment(post.date).format("DD MMM YYYY"),
+    name: post._embedded?.author?.[0]?.name || "",
+    id: post.categories?.[0] ?? null,
+    slug: post.slug,
+  };
+}
+
+// A missing sidebar feed must never discard an otherwise valid article.
+async function readFeed(url) {
   try {
-    const res = await fetch(`${process.env.apiUrl}/blog/pageDetail?slug=${slug}`);
+    const response = await fetch(url, { signal: AbortSignal.timeout(4000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    const items = Array.isArray(data) ? data : data?.result?.latestBlogList;
+    return Array.isArray(items)
+      ? items.filter((item) => item?.slug && (item.id ?? item._id) != null)
+      : [];
+  } catch (error) {
+    console.warn("Recent articles unavailable:", url, error.message);
+    return [];
+  }
+}
 
-    const cms = await res.json();
+async function loadRecent() {
+  const [cmsRecentArr, wpRecentArr] = await Promise.all([
+    readFeed(`${process.env.apiUrl}/blog/pageDetail?blogType=blogs&limit=8`),
+    readFeed("https://cms.inframantra.com/wp-json/wp/v2/posts?_embed&per_page=8"),
+  ]);
+
+  const cmsRecents = cmsRecentArr.map((e) => ({
+    id: e._id,
+    title: e.name || "",
+    image: e.file?.path || e.file?.thumbnail || "",
+    slug: e.slug,
+    date: moment(e.createdAt).format("DD MMM YYYY"),
+  }));
+
+  const wpRecents = wpRecentArr.map((x) => ({
+    id: x.id,
+    title: x.title?.rendered?.replace(/<[^>]*>/g, "") || "",
+    image:
+      x.yoast_head_json?.og_image?.[0]?.url ||
+      x._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+      "",
+    slug: x.slug,
+    date: moment(x.date).format("DD MMM YYYY"),
+  }));
+
+  const merged = Array.from(
+    new Map(
+      [...cmsRecents, ...wpRecents]
+        .sort((a, b) => new Date(b.date) - new Date(a.date))
+        .map((item) => [item.slug, item])
+    ).values()
+  );
+
+  return merged.slice(0, 4);
+}
+
+// Both sources publish under /blog. Keep CMS precedence for duplicate slugs.
+async function loadArticle(slug, signal) {
+  try {
+    const res = await fetch(`${process.env.apiUrl}/blog/pageDetail?slug=${encodeURIComponent(slug)}`, {
+      signal: signal || AbortSignal.timeout(5000),
+    });
+
+    const cms = res.ok ? await res.json() : null;
     const d = cms?.result?.detail?.[0];
 
-    if (d) {
+    if (d?.slug === slug) {
       const detail = {
-        title: d.name,
-        description: d.description,
-        metaTitle: d.metaTitle,
-        metaDescription: d.metaDescription,
-        metaKeyword: d.metaKeyword,
+        title: d.name || "",
+        description: d.description || "",
+        metaTitle: d.metaTitle || d.name || "",
+        metaDescription: d.metaDescription || "",
+        metaKeyword: d.metaKeyword || "",
         image: d.file?.path || "",
         thumbnail: d.file?.thumbnail || "",
         imageAlt: d.imageAlt || "Blog Image",
         date: moment(d.createdAt).format("DD MMM YYYY"),
-        name: d.writer_name,
-        blogType: d.blogType?.name,
+        name: d.writer_name || "",
+        blogType: d.blogType?.name || "",
         slug: d.slug,
       };
 
@@ -153,141 +249,29 @@ export async function getStaticProps({ params }) {
           slug: b.slug,
         })) || [];
 
-      const [cmsListRes, wpListRes] = await Promise.all([
-        fetch(`${process.env.apiUrl}/blog/pageDetail?blogType=blogs&limit=8`),
-        fetch("https://cms.inframantra.com/wp-json/wp/v2/posts?_embed&per_page=8"),
-      ]);
-
-      const cmsRecentArr = (await cmsListRes.json()).result?.latestBlogList || [];
-      const wpRecentArr = await wpListRes.json();
-
-      const cmsRecents = cmsRecentArr.map((e) => ({
-        id: e._id,
-        title: e.name,
-        image: e.file?.path || e.file?.thumbnail || "",
-        slug: e.slug,
-        date: moment(e.createdAt).format("DD MMM YYYY"),
-      }));
-
-      const wpRecents = wpRecentArr.map((x) => ({
-        id: x.id,
-        title: x.title?.rendered?.replace(/<[^>]*>/g, "") || "",
-        image: x._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "",
-        slug: x.slug,
-        date: moment(x.date).format("DD MMM YYYY"),
-      }));
-
-      const merged = Array.from(
-        new Map(
-          [...cmsRecents, ...wpRecents]
-            .sort((a, b) => new Date(b.date) - new Date(a.date))
-            .map((item) => [item.slug, item])
-        ).values()
-      );
-
-      return {
-        props: {
-          allData: {
-            detail,
-            recent: merged.slice(0, 4),
-            related,
-            source: "cms",
-          },
-        },
-        revalidate: 60,
-      };
+      return { detail, related, source: "cms" };
     }
   } catch (err) {
-    console.warn("CMS detail fetch error:", err.message);
+    if (signal?.aborted) return null;
+    console.warn("CMS detail fetch error:", slug, err.message);
   }
 
-  // ---------------- WordPress Fallback ----------------
   try {
-    const wpArr = await fetch(
-      `https://cms.inframantra.com/wp-json/wp/v2/posts?slug=${slug}&_embed`
-    ).then((r) => r.json());
-    const post = Array.isArray(wpArr) && wpArr[0];
-
-    const id = wpArr[0].categories[0];
-
-    if (post) {
-      const media = post._embedded?.["wp:featuredmedia"]?.[0] || {};
-      const yoast = post.yoast_head_json || {};
-
-      const detail = {
-        title: post.title?.rendered?.replace(/<[^>]*>/g, ""),
-        description:
-          post.content?.rendered
-            .replace(/id="h-([^"]+)"/g, 'id="$1"')
-            .replace(/href="#h-([^"]+)"/g, 'href="#$1"') || "",
-        metaTitle: yoast.title || post.title.rendered,
-        metaDescription: yoast.description || post.excerpt?.rendered,
-        metaKeyword: post.meta?._yoast_wpseo_focuskw || "",
-        image: yoast.og_image?.[0]?.url || media.source_url || "",
-        thumbnail: yoast.og_image?.[0]?.url || media.source_url || "",
-        imageAlt: media.alt_text || "",
-        date: moment(post.date).format("DD MMM YYYY"),
-        name: post._embedded?.author?.[0]?.name || "",
-        id: wpArr[0].categories[0],
-        slug: post.slug,
-      };
-
-      const [cmsListRes, wpListRes] = await Promise.all([
-        fetch(`${process.env.apiUrl}/blog/pageDetail?blogType=blogs&limit=8`),
-        fetch("https://cms.inframantra.com/wp-json/wp/v2/posts?_embed&per_page=8"),
-      ]);
-
-      const cmsRecentArr = (await cmsListRes.json()).result?.latestBlogList || [];
-      const wpRecentArr = await wpListRes.json();
-
-      const cmsRecents = cmsRecentArr.map((e) => ({
-        id: e._id,
-        title: e.name,
-        image: e.file?.path || e.file?.thumbnail || "",
-        slug: e.slug,
-        date: moment(e.createdAt).format("DD MMM YYYY"),
-      }));
-
-      const wpRecents = wpRecentArr.map((x) => ({
-        id: x.id,
-        title: x.title?.rendered?.replace(/<[^>]*>/g, "") || "",
-        image:
-          x.yoast_head_json?.og_image?.[0]?.url ||
-          x._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-          "",
-        slug: x.slug,
-        date: moment(x.date).format("DD MMM YYYY"),
-      }));
-
-      const merged = Array.from(
-        new Map(
-          [...cmsRecents, ...wpRecents]
-            .sort((a, b) => new Date(b.date) - new Date(a.date))
-            .map((item) => [item.slug, item])
-        ).values()
-      );
-
-      return {
-        props: {
-          allData: {
-            detail,
-            recent: merged.slice(0, 4),
-            related: [],
-            source: "wordpress",
-          },
-        },
-        revalidate: 10,
-      };
-    }
+    const detail = await loadWordPressArticle(slug, signal || AbortSignal.timeout(8000));
+    if (detail) return { detail, related: [], source: "wordpress" };
   } catch (err) {
-    console.warn("WP detail fetch error:", err.message);
+    if (!signal?.aborted) console.warn("WP detail fetch error:", slug, err.message, err.cause?.code);
   }
+  return null;
+}
 
-  // ---------------- Soft Fallback ----------------
+export async function getStaticProps({ params }) {
+  const article = await loadArticle(params.blogId);
+  if (!article) return { props: { allData: null }, revalidate: 30 };
+
+  const recent = await loadRecent();
   return {
-    props: {
-      allData: null, // <-- no poisoning with notFound:true
-    },
-    revalidate: 30,
+    props: { allData: { ...article, recent } },
+    revalidate: article.source === "cms" ? 60 : 10,
   };
 }

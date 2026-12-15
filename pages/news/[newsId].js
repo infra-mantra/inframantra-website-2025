@@ -4,7 +4,6 @@ import Wrapper from "../../components/shared/Wrapper.jsx";
 import PageHeader from "../../components/shared/PageHeaderNews.jsx";
 import BlogContentNews from "../../components/blog/BlogContentNews.jsx";
 import ArticleSchema from "../../components/shared/ArticleSchema.jsx";
-import BrandingBanner from "../../components/shared/BrandingBanner.jsx";
 import moment from "moment";
 
 const FLYOVER_SLUG = "shiv-murti-to-ambience-mall-2-7-km-flyover-planned-to-ease-gurgaon-traffic";
@@ -79,7 +78,6 @@ const BlogDetail = ({ allData }) => {
           data={detail}
           illustration={slug === FLYOVER_SLUG ? FLYOVER_BANNER : null}
         />
-        <BrandingBanner compact />
         <BlogContentNews
           detailContent={allData.detail}
           name={allData.detail.name}
