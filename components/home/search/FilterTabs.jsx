@@ -60,14 +60,15 @@ const activeIndex = (f) =>
     )
   );
 
-export default function FilterTabs({ filters, onChange }) {
+export default function FilterTabs({ filters, onChange, eagerCounts = false }) {
   const active = activeIndex(filters);
   const listRef = useRef(null);
   const [pill, setPill] = useState(null); // { x, w } of the active tab
-  // counts load the first time the row is hovered, focused or touched
-  const [wantCounts, setWantCounts] = useState(false);
+  // Show counts immediately on mobile. Desktop waits for interaction.
+  const [requestedCounts, setRequestedCounts] = useState(false);
+  const wantCounts = eagerCounts || requestedCounts;
   const counts = useCounts(filters.city, COUNT_ITEMS, wantCounts);
-  const askCounts = () => setWantCounts(true);
+  const askCounts = () => setRequestedCounts(true);
 
   // slide the gold pill behind the active tab (measured, then a CSS transform)
   useLayoutEffect(() => {

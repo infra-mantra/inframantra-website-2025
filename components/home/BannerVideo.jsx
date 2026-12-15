@@ -5,17 +5,13 @@ import styles from "./Banner.module.css";
 import {
   BRAND,
   BRAND_AMBASSADOR,
-  CONCERT_BANNER_DESKTOP_SIZES,
-  CONCERT_BANNER_DESKTOP_SRCSET,
-  CONCERT_BANNER_MOBILE_SRCSET,
-  CONCERT_BANNER_SRC,
   PROJECTS,
   PHOTO_VERSION,
 } from "./heroProjects";
 import { BrandScene, BrandCopy, BRAND_CITY_MS } from "./BrandSlide";
 
 /*
-  Home hero banner: concert artwork, then Inframantra brand and project slides
+  Home hero banner: Inframantra brand and project slides
   (project data in ./heroProjects.js).
 
   Each slide renders two layouts; CSS shows the right one for the screen:
@@ -29,14 +25,7 @@ import { BrandScene, BrandCopy, BRAND_CITY_MS } from "./BrandSlide";
 
 const SLIDE_MS = 5000; // default time per slide (a slide can set its own `durationMs`)
 const IMG = "/banner/hero";
-const CONCERT = {
-  key: "sirra-era-concert",
-  name: "Saregama Live’s Sirra Era concert with Guru Randhawa",
-  image: CONCERT_BANNER_SRC,
-  durationMs: 6000,
-  mobile: { bg: "#041b20" },
-};
-const SLIDES = [CONCERT, BRAND, BRAND_AMBASSADOR, ...PROJECTS];
+const SLIDES = [BRAND, BRAND_AMBASSADOR, ...PROJECTS];
 
 // Where a click on the banner goes for a slide.
 const slideLink = (p) => p.href || (p.slug ? `/property/${p.slug}` : undefined);
@@ -324,32 +313,6 @@ function BrandAmbassadorSlide({ p, priority }) {
 
 // Everything inside one slide. Also used by the Featured Project card.
 export function HeroSlide({ p, priority = false, brandCycle }) {
-  if (p.image) {
-    return (
-      <picture className={styles.concertArtwork}>
-        <source
-          media="(max-width: 768px)"
-          srcSet={CONCERT_BANNER_MOBILE_SRCSET}
-          sizes="100vw"
-          width={780}
-          height={650}
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className={styles.concertBannerImg}
-          src={p.image}
-          srcSet={CONCERT_BANNER_DESKTOP_SRCSET}
-          sizes={CONCERT_BANNER_DESKTOP_SIZES}
-          alt="Saregama Live presents Sirra Era with Guru Randhawa. December 12, 2026, at JLN Stadium, New Delhi. Co-powered by Inframantra."
-          width={1440}
-          height={480}
-          draggable="false"
-          loading={priority ? "eager" : "lazy"}
-          fetchpriority={priority ? "high" : "low"}
-        />
-      </picture>
-    );
-  }
   if (p.isBrand) {
     return (
       <>
@@ -390,7 +353,6 @@ const BannerVideo = () => {
   const [cityPaused, setCityPaused] = useState(false);
   const brandActive = SLIDES[active].isBrand;
   const activeLink = slideLink(SLIDES[active]);
-  const arrowPosition = SLIDES[active].image ? styles.concertBannerArrow : "";
   const brandCycle = {
     index: cityIndex,
     running: brandActive && !cityPaused,
@@ -491,11 +453,11 @@ const BannerVideo = () => {
         <div className={styles.slideshow}>
           {/* First slide, painted immediately (the page's main image). */}
           <div
-            className={`${styles.slideBase} ${styles.concertBanner} bsLive bsBase`}
+            className={`${styles.slideBase} bsLive bsBase`}
             style={{ "--mbg": SLIDES[0].mobile.bg }}
             aria-hidden={active !== 0}
           >
-            <HeroSlide p={SLIDES[0]} priority />
+            <HeroSlide p={SLIDES[0]} priority brandCycle={prev === -1 && brandActive ? brandCycle : undefined} />
           </div>
 
           {showSlides &&
@@ -503,7 +465,7 @@ const BannerVideo = () => {
               mounted.has(index) && !(index === 0 && active === 0 && prev === -1) ? (
                 <div
                   key={p.key}
-                  className={`${slideClasses(index, active, prev)} ${p.isBrandImage ? styles.slideBrandAmbassador : ""} ${p.image ? styles.concertBanner : ""}`}
+                  className={`${slideClasses(index, active, prev)} ${p.isBrandImage ? styles.slideBrandAmbassador : ""}`}
                   style={{ "--mbg": p.mobile.bg }}
                   aria-hidden={index !== active}
                 >
@@ -528,13 +490,13 @@ const BannerVideo = () => {
       <SlideArrow
         direction="prev"
         label="Previous slide"
-        className={`${styles.heroArrowLeft} ${arrowPosition}`}
+        className={styles.heroArrowLeft}
         onClick={() => goTo(active - 1)}
       />
       <SlideArrow
         direction="next"
         label="Next slide"
-        className={`${styles.heroArrowRight} ${arrowPosition}`}
+        className={styles.heroArrowRight}
         onClick={() => goTo(active + 1)}
       />
     </>

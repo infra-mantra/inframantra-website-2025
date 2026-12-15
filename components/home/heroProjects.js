@@ -42,23 +42,9 @@
 */
 // Added to every banner photo URL. Bump it when any photo is regenerated under
 // the same file name, so browsers download the new file instead of a cached one.
-// (pages/_document.js uses it too, for the preload of the first photo.)
 import { CUSTOMER_COUNT, CUSTOMER_COUNT_LABEL, DEVELOPER_PARTNER_COUNT, DEVELOPER_PARTNER_COUNT_LABEL } from "../lib/siteConfig.js";
 
 export const PHOTO_VERSION = "?v=14";
-export const CONCERT_BANNER_SRC = "/banner/hero/sirra-era-concert.avif?v=2";
-export const CONCERT_BANNER_MOBILE_SRCSET = [
-  "/banner/hero/sirra-era-concert-mobile-480.avif 480w",
-  "/banner/hero/sirra-era-concert-mobile-600.avif 600w",
-  "/banner/hero/sirra-era-concert-mobile.avif?v=2 780w",
-].join(", ");
-export const CONCERT_BANNER_DESKTOP_SRCSET = [
-  "/banner/hero/sirra-era-concert-900.avif 900w",
-  "/banner/hero/sirra-era-concert-1200.avif 1200w",
-  `${CONCERT_BANNER_SRC} 1440w`,
-].join(", ");
-export const CONCERT_BANNER_DESKTOP_SIZES = "100vw";
-
 /*
   Slide 1 of the home banner: Inframantra itself (not a project), drawn by
   BrandSlide.jsx from the photos brand-d<width> and brand-m<width> (Guru Randhawa

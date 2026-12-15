@@ -71,6 +71,7 @@ const SearchOptions = () => {
     return (
       <div className={styles.searchOptionsWrapper}>
         <FilterTabs
+          eagerCounts
           filters={filters}
           onChange={(f) => {
             setFilters(f);
