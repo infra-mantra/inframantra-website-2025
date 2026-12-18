@@ -154,7 +154,7 @@ export const PROJECTS = [
   name: "Westin Residences Gurugram",
   developer: "Whiteland Corporations",
   location: "Sector 103, Dwarka Expressway",
-  price: "7 Cr.",
+  price: "7.21 Cr.",
   // logo: [466, 180],
   // place: {
   //   head: "3 & 4 BHK",
@@ -189,7 +189,7 @@ export const PROJECTS = [
     name: "Ambience Creacions",
     developer: "Ambience Group",
     location: "Sector 22, Old Gurgaon",
-    price: "5.95 Cr.",
+    price: "5.97 Cr.",
     logo: [371, 180],
     place: {
       head: "3, 4 & 5 BHK",
